@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>TON Clicker 💎</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+    user-select: none;
+  }
+  .app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    position: relative;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+  .logo span { color: #0088cc; }
+  .balance-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .balance-box .ton-icon { color: #0088cc; font-size: 18px; }
+
+  /* Stats */
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-card .label { font-size: 11px; opacity: 0.7; text-transform: uppercase; }
+  .stat-card .value { font-size: 15px; font-weight: 700; margin-top: 2px; color: #4fc3f7; }
+
+  /* Clicker zone */
+  .clicker-zone {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 300px;
+  }
+  .ton-coin {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #5ee0ff, #0088cc 60%, #004b73);
+    box-shadow: 0 0 60px rgba(0,136,204,0.5), inset 0 -8px 20px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+    position: relative;
+    border: 4px solid rgba(255,255,255,0.3);
+  }
+  .ton-coin:active { transform: scale(0.92); }
+  .ton-coin::after {
+    content: 'TON';
+    position: absolute;
+    bottom: 22px;
+    font-size: 22px;
+    letter-spacing: 4px;
+    opacity: 0.8;
+    font-weight: 800;
+  }
+  .click-hint {
+    margin-top: 20px;
+    font-size: 13px;
+    opacity: 0.6;
+    text-align: center;
+  }
+
+  /* Floating text */
+  .float-text {
+    position: absolute;
+    pointer-events: none;
+    font-weight: 800;
+    font-size: 22px;
+    color: #7fffd4;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    animation: floatUp 0.9s ease-out forwards;
+    z-index: 100;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-90px) scale(1.2); opacity: 0; }
+  }
+
+  /* Navigation */
+  .nav {
+    display: flex;
+    gap: 6px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 18px;
+    padding: 6px;
+    margin-top: 10px;
+  }
+  .nav button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 4px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+  .nav button.active {
+    background: linear-gradient(135deg, #0088cc, #005a8c);
+    box-shadow: 0 4px 12px rgba(0,136,204,0.4);
+  }
+
+  /* Panels */
+  .panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 20px;
+  }
+  .panel.active { display: flex; }
+  .panel-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 6px 0;
+  }
+  .panel-title small { font-size: 12px; opacity: 0.6; font-weight: 400; display: block; }
+
+  /* Cards */
+  .card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.1s;
+  }
+  .card:active { transform: scale(0.98); }
+  .card .emoji { font-size: 32px; width: 44px; text-align: center; flex-shrink: 0; }
+  .card .info { flex: 1; min-width: 0; }
+  .card .info h4 { font-size: 15px; margin-bottom: 2px; }
+  .card .info p { font-size: 12px; opacity: 0.65; }
+  .card .buy-btn {
+    background: linear-gradient(135deg, #0088cc, #005a8c);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: opacity 0.2s;
+  }
+  .card .buy-btn:disabled {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.4);
+    cursor: not-allowed;
+  }
+  .card.owned { border-color: rgba(79,195,247,0.5); background: rgba(0,136,204,0.15); }
+  .card .owned-tag { font-size: 11px; color: #4fc3f7; font-weight: 700; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #0088cc;
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* Reset */
+  .reset-btn {
+    margin-top: 20px;
+    background: rgba(255,60,60,0.15);
+    border: 1px solid rgba(255,60,60,0.4);
+    color: #ff6b6b;
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+  }
+
+  /* Particles */
+  .spark {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: #7fffd4;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: spark 0.6s ease-out forwards;
+    z-index: 99;
+  }
+  @keyframes spark {
+    to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="logo">TON<span>Clicker</span> 💎</div>
+    <div class="balance-box">
+      <span class="ton-icon">◈</span>
+      <span id="balance">0</span>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="label">За клик</div>
+      <div class="value" id="perClick">1</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">В секунду</div>
+      <div class="value" id="perSecond">0</div>
+    </div>
+  </div>
+
+  <!-- Clicker -->
+  <div class="panel active" id="panel-click">
+    <div class="clicker-zone" id="clickerZone">
+      <div class="ton-coin" id="coin">💎</div>
+      <div class="click-hint">Тапай по монете, чтобы заработать TON</div>
+    </div>
+  </div>
+
+  <!-- Upgrades -->
+  <div class="panel" id="panel-upgrades">
+    <div class="panel-title">Улучшения <small>Увеличивай доход</small></div>
+    <div id="upgradesList"></div>
+  </div>
+
+  <!-- Gifts -->
+  <div class="panel" id="panel-gifts">
+    <div class="panel-title">Подарки <small>Коллекция предметов</small></div>
+    <div id="giftsList"></div>
+  </div>
+
+  <div class="nav">
+    <button class="active" data-panel="click">👆 Клик</button>
+    <button data-panel="upgrades">⚡ Апгрейды</button>
+    <button data-panel="gifts">🎁 Подарки</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ ИГРОВЫЕ ДАННЫЕ ============ */
+const DEFAULT_STATE = {
+  balance: 0,
+  perClickLevel: 0,
+  autoLevel: 0,
+  totalClicks: 0,
+  ownedGifts: [],
+};
+
+let state = loadState();
+
+// Улучшения
+const UPGRADES = [
+  {
+    id: 'perClick',
+    emoji: '👆',
+    name: 'Сила клика',
+    desc: 'Увеличивает доход за клик',
+    baseCost: 25,
+    costMult: 1.6,
+    levelKey: 'perClickLevel',
+    effect: (lvl) => `+${lvl} за клик`,
+  },
+  {
+    id: 'auto',
+    emoji: '🤖',
+    name: 'Автокликер',
+    desc: 'Пассивный доход в секунду',
+    baseCost: 100,
+    costMult: 1.55,
+    levelKey: 'autoLevel',
+    effect: (lvl) => `+${lvl} TON/сек`,
+  },
+];
+
+// Подарки (от дешёвых к дорогим)
+const GIFTS = [
+  { id: 'heart', emoji: '❤️', name: 'Сердечко', cost: 50, rarity: 'Обычный' },
+  { id: 'star', emoji: '⭐', name: 'Звезда', cost: 150, rarity: 'Обычный' },
+  { id: 'rose', emoji: '🌹', name: 'Роза', cost: 300, rarity: 'Необычный' },
+  { id: 'bear', emoji: '🧸', name: 'Мишка', cost: 750, rarity: 'Необычный' },
+  { id: 'cake', emoji: '🎂', name: 'Тортик', cost: 1500, rarity: 'Редкий' },
+  { id: 'ring', emoji: '💍', name: 'Кольцо', cost: 5000, rarity: 'Редкий' },
+  { id: 'trophy', emoji: '🏆', name: 'Кубок', cost: 12000, rarity: 'Эпический' },
+  { id: 'rocket', emoji: '🚀', name: 'Ракета', cost: 30000, rarity: 'Эпический' },
+  { id: 'diamond', emoji: '💎', name: 'Алмаз', cost: 80000, rarity: 'Легендарный' },
+  { id: 'crown', emoji: '👑', name: 'Корона', cost: 250000, rarity: 'Легендарный' },
+];
+
+/* ============ ЛОГИКА ============ */
+function loadState() {
+  try {
+    const saved = localStorage.getItem('tonClickerSave');
+    if (saved) return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+  } catch (e) {}
+  return { ...DEFAULT_STATE };
+}
+
+function saveState() {
+  localStorage.setItem('tonClickerSave', JSON.stringify(state));
+}
+
+function calcPerClick() {
+  return 1 + state.perClickLevel;
+}
+
+function calcPerSecond() {
+  return state.autoLevel * 1;
+}
+
+function upgradeCost(u) {
+  return Math.floor(u.baseCost * Math.pow(u.costMult, state[u.levelKey]));
+}
+
+function formatNum(n) {
+  if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+  if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+  return Math.floor(n).toString();
+}
+
+function updateUI() {
+  document.getElementById('balance').textContent = formatNum(state.balance);
+  document.getElementById('perClick').textContent = '+' + calcPerClick();
+  document.getElementById('perSecond').textContent = formatNum(calcPerSecond());
+  renderUpgrades();
+  renderGifts();
+}
+
+/* ============ КЛИК ============ */
+const coin = document.getElementById('coin');
+const clickerZone = document.getElementById('clickerZone');
+
+function spawnFloatingText(x, y, text) {
+  const el = document.createElement('div');
+  el.className = 'float-text';
+  el.textContent = text;
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  clickerZone.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
+
+function spawnSparks(x, y) {
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 40 + Math.random() * 60;
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    s.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+    clickerZone.appendChild(s);
+    setTimeout(() => s.remove(), 600);
+  }
+}
+
+function handleClick(e) {
+  const gain = calcPerClick();
+  state.balance += gain;
+  state.totalClicks++;
+  saveState();
+
+  const rect = clickerZone.getBoundingClientRect();
+  let x, y;
+  if (e.touches) {
+    x = e.touches[0].clientX - rect.left;
+    y = e.touches[0].clientY - rect.top;
+  } else {
+    x = e.clientX - rect.left;
+    y = e.clientY - rect.top;
+  }
+
+  spawnFloatingText(x - 20, y - 20, '+' + formatNum(gain));
+  spawnSparks(x, y);
+  updateUI();
+}
+
+coin.addEventListener('click', handleClick);
+coin.addEventListener('touchstart', (e) => { e.preventDefault(); handleClick(e); }, { passive: false });
+
+/* ============ ПАССИВНЫЙ ДОХОД ============ */
+setInterval(() => {
+  const income = calcPerSecond();
+  if (income > 0) {
+    state.balance += income;
+    saveState();
+    updateUI();
+  }
+}, 1000);
+
+/* ============ РЕНДЕР УЛУЧШЕНИЙ ============ */
+function renderUpgrades() {
+  const list = document.getElementById('upgradesList');
+  list.innerHTML = '';
+  UPGRADES.forEach(u => {
+    const cost = upgradeCost(u);
+    const lvl = state[u.levelKey];
+    const canBuy = state.balance >= cost;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="emoji">${u.emoji}</div>
+      <div class="info">
+        <h4>${u.name} <span style="color:#4fc3f7">ур.${lvl}</span></h4>
+        <p>${u.desc} · ${u.effect(lvl + 1)}</p>
+      </div>
+      <button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(cost)}</button>
+    `;
+    card.querySelector('.buy-btn').addEventListener('click', () => buyUpgrade(u));
+    list.appendChild(card);
+  });
+}
+
+function buyUpgrade(u) {
+  const cost = upgradeCost(u);
+  if (state.balance < cost) return;
+  state.balance -= cost;
+  state[u.levelKey]++;
+  saveState();
+  updateUI();
+  showToast(`${u.emoji} ${u.name} улучшен до ур.${state[u.levelKey]}!`);
+}
+
+/* ============ РЕНДЕР ПОДАРКОВ ============ */
+function renderGifts() {
+  const list = document.getElementById('giftsList');
+  list.innerHTML = '';
+  GIFTS.forEach(g => {
+    const owned = state.ownedGifts.includes(g.id);
+    const canBuy = state.balance >= g.cost && !owned;
+
+    const card = document.createElement('div');
+    card.className = 'card' + (owned ? ' owned' : '');
+    card.innerHTML = `
+      <div class="emoji">${g.emoji}</div>
+      <div class="info">
+        <h4>${g.name}</h4>
+        <p>${g.rarity} ${owned ? '· в коллекции' : ''}</p>
+      </div>
+      ${owned
+        ? `<span class="owned-tag">✓ Есть</span>`
+        : `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>`}
+    `;
+    if (!owned) {
+      card.querySelector('.buy-btn').addEventListener('click', () => buyGift(g));
+    }
+    list.appendChild(card);
+  });
+}
+
+function buyGift(g) {
+  if (state.balance < g.cost || state.ownedGifts.includes(g.id)) return;
+  state.balance -= g.cost;
+  state.ownedGifts.push(g.id);
+  saveState();
+  updateUI();
+  showToast(`🎉 Получен подарок: ${g.emoji} ${g.name}!`);
+}
+
+/* ============ НАВИГАЦИЯ ============ */
+document.querySelectorAll('.nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+  });
+});
+
+/* ============ TOAST ============ */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+/* ============ СТАРТ ============ */
+updateUI();
+</script>
+</body>
+</html>
