@@ -12,10 +12,10 @@
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #030812;
     color: #fff;
-    min-height: 100vh;
+    height: 100vh;
     display: flex;
     justify-content: center;
-    overflow-y: auto; /* ИСПРАВЛЕНО: разрешаем скролл */
+    overflow: hidden;
     user-select: none;
     position: relative;
   }
@@ -34,9 +34,19 @@
   @keyframes float2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-150px, -100px) scale(1.3); } }
   @keyframes float3 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(50px, -100px) scale(1.1); } }
 
-  .app { width: 100%; max-width: 480px; min-height: 100vh; display: flex; flex-direction: column; padding: 16px; position: relative; z-index: 1; overflow-y: auto; /* ИСПРАВЛЕНО */ }
+  .app { 
+    width: 100%; 
+    max-width: 480px; 
+    height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    padding: 16px; 
+    position: relative; 
+    z-index: 1; 
+    overflow: hidden; 
+  }
   
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-shrink: 0; }
   .logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,136,204,0.8); }
   .logo span { color: #5ee0ff; }
   
@@ -64,12 +74,12 @@
   .balance-box { border-radius: 20px; padding: 6px 14px; font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); }
   .balance-box .ton-icon { color: #5ee0ff; font-size: 18px; }
   
-  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; flex-shrink: 0; }
   .stat-card { background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); border-radius: 14px; padding: 10px; text-align: center; backdrop-filter: blur(16px); }
   .stat-card .label { font-size: 11px; opacity: 0.7; text-transform: uppercase; }
   .stat-card .value { font-size: 15px; font-weight: 700; margin-top: 2px; color: #5ee0ff; }
   
-  .clicker-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 300px; }
+  .clicker-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 300px; flex-shrink: 0; }
   
   .ton-coin {
     width: 200px; height: 200px; border-radius: 50%;
@@ -93,17 +103,25 @@
   .float-text { position: absolute; pointer-events: none; font-weight: 800; font-size: 22px; color: #8af0ff; text-shadow: 0 2px 10px rgba(0,0,0,0.8), 0 0 15px rgba(94,224,255,0.8); animation: floatUp 0.9s ease-out forwards; z-index: 100; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(0.8); opacity: 1; } 100% { transform: translateY(-90px) scale(1.2); opacity: 0; } }
   
-  .nav { display: flex; gap: 6px; border-radius: 18px; padding: 6px; margin-top: 10px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); }
+  .nav { display: flex; gap: 6px; border-radius: 18px; padding: 6px; margin-top: 10px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
   .nav button { flex: 1; background: transparent; border: none; color: #fff; font-size: 12px; font-weight: 600; padding: 10px 2px; border-radius: 14px; cursor: pointer; transition: all 0.1s; font-family: inherit; }
   .nav button:active { transform: scale(0.95); }
   .nav button.active { background: linear-gradient(135deg, #5ee0ff, #0088cc); box-shadow: 0 4px 15px rgba(94, 224, 255, 0.4); color: #030812; }
   
-  .panel { display: none; flex-direction: column; gap: 10px; padding-bottom: 20px; }
+  .panel { 
+    display: none; 
+    flex-direction: column; 
+    gap: 10px; 
+    padding-bottom: 20px; 
+    flex: 1; 
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
   .panel.active { display: flex; }
   .panel-title { font-size: 18px; font-weight: 800; margin: 6px 0; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
   .panel-title small { font-size: 12px; opacity: 0.6; font-weight: 400; display: block; }
   
-  .card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1); background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); }
+  .card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1); background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
   .card:active { transform: scale(0.96); }
   .card .emoji { font-size: 32px; width: 44px; text-align: center; flex-shrink: 0; }
   .card .info { flex: 1; min-width: 0; }
@@ -113,6 +131,7 @@
   .card .buy-btn { background: linear-gradient(135deg, #5ee0ff, #0088cc); border: none; color: #030812; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
   .card .buy-btn:active { transform: scale(0.9); }
   .card .buy-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; transform: none; }
+  .card .buy-btn.max { background: #ffd700; color: #000; font-weight: 900; cursor: default; }
   
   .count-badge { background: rgba(94, 224, 255, 0.2); color: #5ee0ff; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; margin-left: 8px; }
 
@@ -150,9 +169,106 @@
   .claim-btn:active { transform: scale(0.95); }
   .claim-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; transform: none; }
 
-  .inv-section { margin-bottom: 20px; }
-  .inv-title { font-size: 14px; font-weight: 700; color: #5ee0ff; margin-bottom: 8px; border-bottom: 1px solid rgba(94, 224, 255, 0.2); padding-bottom: 4px; }
-  .inv-empty { text-align: center; opacity: 0.5; font-size: 13px; padding: 20px; font-style: italic; }
+  /* ИНВЕНТАРЬ (НОВЫЙ ДИЗАЙН) */
+  .inv-tabs {
+    display: flex;
+    gap: 6px;
+    background: rgba(15, 25, 45, 0.6);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .inv-tabs button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .inv-tabs button.active {
+    background: rgba(94, 224, 255, 0.2);
+    color: #5ee0ff;
+  }
+
+  .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .inv-item {
+    background: #1a1f2e;
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .inv-item .badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #000;
+    font-size: 10px;
+    font-weight: bold;
+  }
+  .inv-item .badge.gold {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #fff;
+    border: 1px solid #fff;
+  }
+  .inv-item .emoji {
+    font-size: 60px;
+    margin: 15px 0 10px 0;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+  }
+  .inv-item .name {
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0.9;
+  }
+  .inv-item .count {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: bold;
+  }
+  .inv-item.nft {
+    border-color: rgba(255, 215, 0, 0.2);
+  }
+  .inv-item.nft .badge {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #fff;
+    border: 1px solid #fff;
+  }
+  .inv-empty {
+    text-align: center;
+    opacity: 0.5;
+    font-size: 13px;
+    padding: 40px 20px;
+    font-style: italic;
+    grid-column: span 3;
+  }
 
   .offline-modal .modal-content { border-color: #ffd700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); }
   .offline-modal .modal-title { color: #ffd700; }
@@ -217,14 +333,17 @@
 
   <div class="panel" id="panel-inventory">
     <div class="panel-title">Инвентарь <small>Твои сокровища</small></div>
-    <div class="inv-section">
-      <div class="inv-title">🎁 Подарки</div>
-      <div id="invGiftsList"></div>
+    
+    <!-- Вкладки инвентаря -->
+    <div class="inv-tabs">
+      <button id="tab-gifts" class="active" onclick="switchInvTab('gifts')">🎁 Подарки</button>
+      <button id="tab-nft" onclick="switchInvTab('nft')">💎 NFT</button>
     </div>
-    <div class="inv-section">
-      <div class="inv-title">💎 NFT</div>
-      <div id="invNftList"></div>
-    </div>
+
+    <!-- Сетка подарков -->
+    <div class="inv-grid" id="invGridGifts"></div>
+    <!-- Сетка NFT -->
+    <div class="inv-grid" id="invGridNft" style="display:none;"></div>
   </div>
 
   <div class="nav">
@@ -294,7 +413,7 @@ const DEFAULT_STATE = {
   autoLevel: 0,
   totalClicks: 0,
   ownedGifts: {},
-  ownedNFTs: [],
+  ownedNFTs: {},
   dailyStreak: 0,
   lastClaimTime: 0,
   lastPlayedTime: 0
@@ -302,10 +421,16 @@ const DEFAULT_STATE = {
 
 let state = loadState();
 
+// Миграция старых сохранений
 if (Array.isArray(state.ownedGifts)) {
   const oldArray = state.ownedGifts;
   state.ownedGifts = {};
   oldArray.forEach(id => { state.ownedGifts[id] = 1; });
+}
+if (Array.isArray(state.ownedNFTs)) {
+  const oldArr = state.ownedNFTs;
+  state.ownedNFTs = {};
+  oldArr.forEach(id => { state.ownedNFTs[id] = 1; });
 }
 
 let playerId;
@@ -322,31 +447,36 @@ if (tgUser && tgUser.id) {
   playerId = localId;
 }
 
+const MAX_CLICK_LEVEL = 20;
+const MAX_AUTO_LEVEL = 10;
+const CLICK_MULT = 2;
+const AUTO_MULT = 2.2;
+
 const UPGRADES = [
-  { id: 'perClick', emoji: '👆', name: 'Сила клика', desc: 'Увеличивает доход за клик', baseCost: 100, costMult: 1.35, levelKey: 'perClickLevel', effect: (lvl) => `+${lvl * 5} за клик` },
-  { id: 'auto', emoji: '🤖', name: 'Автокликер', desc: 'Пассивный доход в секунду', baseCost: 500, costMult: 1.5, levelKey: 'autoLevel', effect: (lvl) => `+${lvl * 3} TON/сек` },
+  { id: 'perClick', emoji: '👆', name: 'Сила клика', desc: `Умножает доход за клик (макс. ${MAX_CLICK_LEVEL})`, baseCost: 70, costMult: 1.9, levelKey: 'perClickLevel', effect: (lvl) => `x${Math.pow(CLICK_MULT, lvl).toFixed(2)} за клик`, maxLevel: MAX_CLICK_LEVEL },
+  { id: 'auto', emoji: '🤖', name: 'Автокликер', desc: `Умножает пассивный доход (макс. ${MAX_AUTO_LEVEL})`, baseCost: 400, costMult: 1.75, levelKey: 'autoLevel', effect: (lvl) => `x${Math.pow(AUTO_MULT, lvl).toFixed(2)} TON/сек`, maxLevel: MAX_AUTO_LEVEL },
 ];
 
 const GIFTS = [
-  { id: 'candy', emoji: '🍬', name: 'Конфета', cost: 10, rarity: 'Обычный' },
-  { id: 'coffee', emoji: '☕', name: 'Кофе', cost: 25, rarity: 'Обычный' },
-  { id: 'heart', emoji: '❤️', name: 'Сердечко', cost: 50, rarity: 'Обычный' },
-  { id: 'pizza', emoji: '🍕', name: 'Пицца', cost: 100, rarity: 'Обычный' },
-  { id: 'star', emoji: '⭐', name: 'Звезда', cost: 150, rarity: 'Обычный' },
-  { id: 'rose', emoji: '🌹', name: 'Роза', cost: 300, rarity: 'Необычный' },
-  { id: 'balloon', emoji: '🎈', name: 'Шарик', cost: 500, rarity: 'Необычный' },
-  { id: 'bear', emoji: '🧸', name: 'Мишка', cost: 750, rarity: 'Необычный' },
-  { id: 'burger', emoji: '🍔', name: 'Бургер', cost: 1000, rarity: 'Необычный' },
-  { id: 'cake', emoji: '🎂', name: 'Тортик', cost: 1500, rarity: 'Редкий' },
-  { id: 'lion', emoji: '🦁', name: 'Лев', cost: 2500, rarity: 'Редкий' },
-  { id: 'ring', emoji: '💍', name: 'Кольцо', cost: 5000, rarity: 'Редкий' },
-  { id: 'guitar', emoji: '🎸', name: 'Гитара', cost: 10000, rarity: 'Эпический' },
-  { id: 'trophy', emoji: '🏆', name: 'Кубок', cost: 25000, rarity: 'Эпический' },
-  { id: 'rocket', emoji: '🚀', name: 'Ракета', cost: 50000, rarity: 'Эпический' },
-  { id: 'castle', emoji: '🏰', name: 'Замок', cost: 100000, rarity: 'Легендарный' },
-  { id: 'plane', emoji: '✈️', name: 'Самолет', cost: 250000, rarity: 'Легендарный' },
-  { id: 'crown', emoji: '👑', name: 'Корона', cost: 500000, rarity: 'Легендарный' },
-  { id: 'diamond', emoji: '💎', name: 'Алмаз', cost: 1000000, rarity: 'Легендарный' }
+  { id: 'candy', emoji: '🍭', name: 'Леденец', cost: 250, rarity: 'Обычный' },
+  { id: 'coffee', emoji: '☕', name: 'Кофе', cost: 500, rarity: 'Обычный' },
+  { id: 'heart', emoji: '💝', name: 'Сердечко', cost: 1000, rarity: 'Обычный' },
+  { id: 'pizza', emoji: '🍕', name: 'Пицца', cost: 2000, rarity: 'Обычный' },
+  { id: 'star', emoji: '⭐', name: 'Звезда', cost: 4000, rarity: 'Обычный' },
+  { id: 'rose', emoji: '🌹', name: 'Роза', cost: 8000, rarity: 'Необычный' },
+  { id: 'balloon', emoji: '🎈', name: 'Воздушный шар', cost: 15000, rarity: 'Необычный' },
+  { id: 'bear', emoji: '🧸', name: 'Плюшевый мишка', cost: 30000, rarity: 'Необычный' },
+  { id: 'burger', emoji: '🍔', name: 'Бургер', cost: 60000, rarity: 'Необычный' },
+  { id: 'cake', emoji: '🎂', name: 'Торт', cost: 120000, rarity: 'Редкий' },
+  { id: 'lion', emoji: '🦁', name: 'Золотой лев', cost: 250000, rarity: 'Редкий' },
+  { id: 'ring', emoji: '💍', name: 'Бриллиантовое кольцо', cost: 500000, rarity: 'Редкий' },
+  { id: 'guitar', emoji: '🎸', name: 'Рок-гитара', cost: 750000, rarity: 'Эпический' },
+  { id: 'trophy', emoji: '🏆', name: 'Золотой кубок', cost: 1000000, rarity: 'Эпический' },
+  { id: 'rocket', emoji: '🚀', name: 'Космическая ракета', cost: 1500000, rarity: 'Эпический' },
+  { id: 'castle', emoji: '🏰', name: 'Замок', cost: 2000000, rarity: 'Легендарный' },
+  { id: 'plane', emoji: '✈️', name: 'Бизнес-джет', cost: 3000000, rarity: 'Легендарный' },
+  { id: 'crown', emoji: '👑', name: 'Корона', cost: 4000000, rarity: 'Легендарный' },
+  { id: 'diamond', emoji: '💎', name: 'Алмаз', cost: 5000000, rarity: 'Легендарный' }
 ];
 
 const NFTS = [
@@ -397,8 +527,8 @@ async function saveState() {
   }
 }
 
-function calcPerClick() { return 1 + (state.perClickLevel * 5); }
-function calcPerSecond() { return state.autoLevel * 3; }
+function calcPerClick() { return Math.floor(1 * Math.pow(CLICK_MULT, state.perClickLevel)); }
+function calcPerSecond() { return Math.floor(1 * Math.pow(AUTO_MULT, state.autoLevel)); }
 function upgradeCost(u) { return Math.floor(u.baseCost * Math.pow(u.costMult, state[u.levelKey])); }
 
 function formatNum(n) {
@@ -410,7 +540,7 @@ function formatNum(n) {
 
 function updateUI() {
   document.getElementById('balance').textContent = formatNum(state.balance);
-  document.getElementById('perClick').textContent = '+' + calcPerClick();
+  document.getElementById('perClick').textContent = '+' + formatNum(calcPerClick());
   document.getElementById('perSecond').textContent = formatNum(calcPerSecond());
   renderUpgrades();
   renderGifts();
@@ -429,17 +559,33 @@ function playClickSound() {
     if (audioCtx.state === 'suspended') {
       audioCtx.resume();
     }
-    const osc = audioCtx.createOscillator();
-    const gainNode = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.1);
-    gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-    osc.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.1);
+    
+    const now = audioCtx.currentTime;
+    
+    const osc1 = audioCtx.createOscillator();
+    const gain1 = audioCtx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(200, now);
+    osc1.frequency.exponentialRampToValueAtTime(100, now + 0.15);
+    gain1.gain.setValueAtTime(0.5, now);
+    gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+    osc1.connect(gain1);
+    gain1.connect(audioCtx.destination);
+    osc1.start(now);
+    osc1.stop(now + 0.15);
+
+    const osc2 = audioCtx.createOscillator();
+    const gain2 = audioCtx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(800, now);
+    osc2.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+    gain2.gain.setValueAtTime(0.2, now);
+    gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+    osc2.connect(gain2);
+    gain2.connect(audioCtx.destination);
+    osc2.start(now);
+    osc2.stop(now + 0.1);
+
   } catch (e) {}
 }
 
@@ -513,9 +659,7 @@ function claimDailyReward() {
   } else if (reward.type === 'auto') {
     state.autoLevel += reward.amount;
   } else if (reward.type === 'nft') {
-    if (!state.ownedNFTs.includes(reward.nftId)) {
-      state.ownedNFTs.push(reward.nftId);
-    }
+    state.ownedNFTs[reward.nftId] = (state.ownedNFTs[reward.nftId] || 0) + 1;
   }
   state.lastClaimTime = Date.now();
   state.dailyStreak++;
@@ -589,27 +733,44 @@ function renderUpgrades() {
   const list = document.getElementById('upgradesList');
   list.innerHTML = '';
   UPGRADES.forEach(u => {
-    const cost = upgradeCost(u);
     const lvl = state[u.levelKey];
-    const canBuy = state.balance >= cost;
+    const isMax = lvl >= u.maxLevel;
+    const cost = isMax ? 0 : upgradeCost(u);
+    const canBuy = !isMax && state.balance >= cost;
+    
     const card = document.createElement('div');
     card.className = 'card';
+    
+    let btnHtml = '';
+    if (isMax) {
+      btnHtml = `<button class="buy-btn max" disabled>МАКС</button>`;
+    } else {
+      btnHtml = `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(cost)}</button>`;
+    }
+
     card.innerHTML = `
       <div class="emoji">${u.emoji}</div>
       <div class="info">
-        <h4>${u.name} <span style="color:#5ee0ff">ур.${lvl}</span></h4>
+        <h4>${u.name} <span style="color:#5ee0ff">ур.${lvl}/${u.maxLevel}</span></h4>
         <p>${u.desc} · ${u.effect(lvl + 1)}</p>
       </div>
-      <button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(cost)}</button>
+      ${btnHtml}
     `;
-    card.querySelector('.buy-btn').addEventListener('click', () => buyUpgrade(u));
+    
+    if (!isMax) {
+      card.querySelector('.buy-btn').addEventListener('click', () => buyUpgrade(u));
+    }
     list.appendChild(card);
   });
 }
 
 function buyUpgrade(u) {
+  const lvl = state[u.levelKey];
+  if (lvl >= u.maxLevel) return;
+  
   const cost = upgradeCost(u);
   if (state.balance < cost) return;
+  
   state.balance -= cost;
   state[u.levelKey]++;
   saveState();
@@ -618,113 +779,140 @@ function buyUpgrade(u) {
   showToast(`${u.emoji} ${u.name} улучшен до ур.${state[u.levelKey]}!`);
 }
 
+/* ============ ПОДАРКИ (ПОКУПАЮТСЯ 1 РАЗ) ============ */
 function renderGifts() {
   const list = document.getElementById('giftsList');
   list.innerHTML = '';
   GIFTS.forEach(g => {
-    const canBuy = state.balance >= g.cost;
+    const owned = state.ownedGifts[g.id];
+    const canBuy = state.balance >= g.cost && !owned;
+    
     const card = document.createElement('div');
-    card.className = 'card';
+    card.className = 'card' + (owned ? ' owned' : '');
+    
+    let btnHtml = '';
+    if (owned) {
+      btnHtml = `<span class="owned-tag" style="color:#5ee0ff;">✓ В коллекции</span>`;
+    } else {
+      btnHtml = `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>`;
+    }
+
     card.innerHTML = `
       <div class="emoji">${g.emoji}</div>
       <div class="info">
         <h4>${g.name}</h4>
         <p>${g.rarity}</p>
       </div>
-      <button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>
+      ${btnHtml}
     `;
-    card.querySelector('.buy-btn').addEventListener('click', () => buyGift(g));
+    
+    if (!owned) {
+      card.querySelector('.buy-btn').addEventListener('click', () => buyGift(g));
+    }
     list.appendChild(card);
   });
 }
 
 function buyGift(g) {
+  if (state.ownedGifts[g.id]) return;
   if (state.balance < g.cost) return;
+  
   state.balance -= g.cost;
-  state.ownedGifts[g.id] = (state.ownedGifts[g.id] || 0) + 1;
+  state.ownedGifts[g.id] = 1;
   saveState();
   updateUI();
   playClickSound();
-  showToast(`🎉 Куплено: ${g.emoji} ${g.name} (x${state.ownedGifts[g.id]})!`);
+  showToast(`🎉 Подарок «${g.name}» добавлен в коллекцию!`);
 }
 
+/* ============ NFT (ПОКУПАЮТСЯ БЕСКОНЕЧНО) ============ */
 function renderNFTs() {
   const list = document.getElementById('nftList');
   list.innerHTML = '';
   NFTS.forEach(n => {
-    const owned = state.ownedNFTs.includes(n.id);
-    const canBuy = state.balance >= n.cost && !owned;
-    if (owned) return;
+    const count = state.ownedNFTs[n.id] || 0;
+    const canBuy = state.balance >= n.cost;
+    
     const card = document.createElement('div');
     card.className = 'card nft';
+    
     card.innerHTML = `
       <div class="emoji">${n.emoji}</div>
       <div class="info">
-        <h4>${n.name}</h4>
+        <h4>${n.name} ${count > 0 ? `<span class="count-badge">x${count}</span>` : ''}</h4>
         <p style="color: #ffd700;">${n.rarity}</p>
       </div>
       <button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(n.cost)}</button>
     `;
+    
     card.querySelector('.buy-btn').addEventListener('click', () => buyNFT(n));
     list.appendChild(card);
   });
-  if (list.innerHTML === '') {
-    list.innerHTML = '<div class="inv-empty">Все NFT из магазина куплены! Загляни в инвентарь.</div>';
-  }
 }
 
 function buyNFT(n) {
-  if (state.balance < n.cost || state.ownedNFTs.includes(n.id)) return;
+  if (state.balance < n.cost) return;
+  
   state.balance -= n.cost;
-  state.ownedNFTs.push(n.id);
+  state.ownedNFTs[n.id] = (state.ownedNFTs[n.id] || 0) + 1;
   saveState();
   updateUI();
   playClickSound();
-  showToast(`💎 Вы купили NFT: ${n.emoji} ${n.name}!`);
+  showToast(`💎 Куплено NFT: ${n.emoji} ${n.name} (x${state.ownedNFTs[n.id]})!`);
 }
 
-function renderInventory() {
-  const invGifts = document.getElementById('invGiftsList');
-  invGifts.innerHTML = '';
-  let hasGifts = false;
-  GIFTS.forEach(g => {
-    const count = state.ownedGifts[g.id] || 0;
-    if (count > 0) {
-      hasGifts = true;
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <div class="emoji">${g.emoji}</div>
-        <div class="info">
-          <h4>${g.name} <span class="count-badge">x${count}</span></h4>
-          <p>${g.rarity}</p>
-        </div>
-      `;
-      invGifts.appendChild(card);
-    }
-  });
-  if (!hasGifts) invGifts.innerHTML = '<div class="inv-empty">У тебя пока нет подарков. Купи их в магазине!</div>';
+/* ============ ИНВЕНТАРЬ ============ */
+window.switchInvTab = function(tab) {
+  document.getElementById('tab-gifts').classList.toggle('active', tab === 'gifts');
+  document.getElementById('tab-nft').classList.toggle('active', tab === 'nft');
+  document.getElementById('invGridGifts').style.display = tab === 'gifts' ? 'grid' : 'none';
+  document.getElementById('invGridNft').style.display = tab === 'nft' ? 'grid' : 'none';
+};
 
-  const invNft = document.getElementById('invNftList');
-  invNft.innerHTML = '';
-  let hasNft = false;
-  NFTS.forEach(n => {
-    if (state.ownedNFTs.includes(n.id)) {
-      hasNft = true;
-      const card = document.createElement('div');
-      card.className = 'card nft';
-      card.innerHTML = `
-        <div class="emoji">${n.emoji}</div>
-        <div class="info">
-          <h4>${n.name}</h4>
-          <p style="color: #ffd700;">${n.rarity}</p>
-        </div>
-        <span class="owned-tag" style="color:#ffd700;">✓</span>
+function renderInventory() {
+  // ПОДАРКИ
+  const gridGifts = document.getElementById('invGridGifts');
+  gridGifts.innerHTML = '';
+  let hasGifts = false;
+  
+  GIFTS.forEach(g => {
+    if (state.ownedGifts[g.id]) {
+      hasGifts = true;
+      const item = document.createElement('div');
+      item.className = 'inv-item';
+      item.innerHTML = `
+        <div class="badge">И</div>
+        <div class="emoji">${g.emoji}</div>
+        <div class="name">${g.name}</div>
       `;
-      invNft.appendChild(card);
+      gridGifts.appendChild(item);
     }
   });
-  if (!hasNft) invNft.innerHTML = '<div class="inv-empty">У тебя пока нет NFT. Собери коллекцию!</div>';
+  
+  if (!hasGifts) gridGifts.innerHTML = '<div class="inv-empty">У тебя пока нет подарков. Купи их в магазине!</div>';
+
+  // NFT
+  const gridNft = document.getElementById('invGridNft');
+  gridNft.innerHTML = '';
+  let hasNft = false;
+  
+  NFTS.forEach(n => {
+    const count = state.ownedNFTs[n.id] || 0;
+    if (count > 0) {
+      hasNft = true;
+      const item = document.createElement('div');
+      item.className = 'inv-item nft';
+      item.innerHTML = `
+        <div class="badge gold">₸</div>
+        <div class="emoji">${n.emoji}</div>
+        <div class="name">${n.name}</div>
+        ${count > 1 ? `<div class="count">x${count}</div>` : ''}
+      `;
+      gridNft.appendChild(item);
+    }
+  });
+  
+  if (!hasNft) gridNft.innerHTML = '<div class="inv-empty">У тебя пока нет NFT. Собери коллекцию!</div>';
 }
 
 document.querySelectorAll('.nav button').forEach(btn => {
@@ -806,6 +994,11 @@ async function loadCloud() {
         cloudData.ownedGifts = {};
         oldArr.forEach(id => { cloudData.ownedGifts[id] = 1; });
       }
+      if (Array.isArray(cloudData.ownedNFTs)) {
+        const oldArr = cloudData.ownedNFTs;
+        cloudData.ownedNFTs = {};
+        oldArr.forEach(id => { cloudData.ownedNFTs[id] = 1; });
+      }
       state = { ...DEFAULT_STATE, ...cloudData };
       console.log("Загружено из облака:", state);
     }
@@ -837,6 +1030,11 @@ window.manualLoad = async function() {
         const oldArr = cloudData.ownedGifts;
         cloudData.ownedGifts = {};
         oldArr.forEach(id => { cloudData.ownedGifts[id] = 1; });
+      }
+      if (Array.isArray(cloudData.ownedNFTs)) {
+        const oldArr = cloudData.ownedNFTs;
+        cloudData.ownedNFTs = {};
+        oldArr.forEach(id => { cloudData.ownedNFTs[id] = 1; });
       }
       state = { ...DEFAULT_STATE, ...cloudData };
       updateUI();
