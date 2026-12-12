@@ -255,9 +255,12 @@
     <div class="panel-title">Подарки <small>Коллекция предметов</small></div>
     <div id="giftsList"></div>
   </div>
-    <button onclick="manualLoad()" style="position:fixed; bottom:20px; left:20px; z-index:9999; background:#0088cc; color:#fff; padding:10px; border-radius:10px; border:none; font-weight:bold; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+  
+  <button onclick="manualLoad()" style="position:fixed; bottom:20px; left:20px; z-index:9999; background:#0088cc; color:#fff; padding:10px; border-radius:10px; border:none; font-weight:bold; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
     ☁️ Загрузить из облака
-  </button><div class="nav">
+  </button>
+
+  <div class="nav">
     <button class="active" data-panel="click">👆 Клик</button>
     <button data-panel="upgrades">⚡ Апгрейды</button>
     <button data-panel="gifts">🎁 Подарки</button>
@@ -297,6 +300,13 @@ const DEFAULT_STATE = {
   ownedGifts: [],
 };
 
+// Уникальный ID игрока
+let playerId = localStorage.getItem('tonPlayerId');
+if (!playerId) {
+  playerId = 'user_' + Math.random().toString(36).substr(2, 9);
+  localStorage.setItem('tonPlayerId', playerId);
+}
+
 let state = loadState();
 
 const UPGRADES = [
@@ -329,7 +339,7 @@ async function saveState() {
   localStorage.setItem('tonClickerSave', JSON.stringify(state));
   if (window.firebaseDB) {
     try {
-      const userDoc = window.fbDoc(window.firebaseDB, "players", "player1");
+      const userDoc = window.fbDoc(window.firebaseDB, "players", playerId);
       await window.fbSetDoc(userDoc, state);
     } catch(e) { console.error("Ошибка облака:", e); }
   }
@@ -503,7 +513,7 @@ async function loadCloud() {
     return;
   }
   try {
-    const snap = await window.fbGetDoc(window.fbDoc(window.firebaseDB, "players", "player1"));
+    const snap = await window.fbGetDoc(window.fbDoc(window.firebaseDB, "players", playerId));
     if (snap.exists()) {
       state = { ...DEFAULT_STATE, ...snap.data() };
       console.log("Загружено из облака:", state);
@@ -518,7 +528,7 @@ window.manualLoad = async function() {
     return;
   }
   try {
-    const snap = await window.fbGetDoc(window.fbDoc(window.firebaseDB, "players", "player1"));
+    const snap = await window.fbGetDoc(window.fbDoc(window.firebaseDB, "players", playerId));
     if (snap.exists()) {
       state = { ...DEFAULT_STATE, ...snap.data() };
       updateUI();
@@ -527,8 +537,11 @@ window.manualLoad = async function() {
       alert("❌ В облаке нет сохранений.");
     }
   } catch(e) {
-    alert("Ошибка: " + e.message); }};
- loadCloud();
+    alert("Ошибка: " + e.message);
+  }
+};
+
+loadCloud();
 </script>
 </body>
 </html>
