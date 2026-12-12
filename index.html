@@ -430,7 +430,6 @@ let playerId;
 const tgUser = tg?.initDataUnsafe?.user;
 
 if (tgUser && tgUser.id) {
-  // Вернули оригинальный ID (прогресс снова будет сохраняться)
   playerId = 'tg_' + tgUser.id;
 } else {
   let localId = localStorage.getItem('tonPlayerId');
@@ -519,6 +518,7 @@ async function saveState() {
     try {
       const userDoc = window.fbDoc(window.firebaseDB, "players", playerId);
       await window.fbSetDoc(userDoc, state);
+      console.log("Сохранено в облако!");
     } catch(e) { console.error("Ошибка облака:", e); }
   }
 }
