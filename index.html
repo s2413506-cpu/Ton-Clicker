@@ -263,7 +263,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<!-- Подключение Firebase -->
+<!-- Подключение Firebase (Облачное сохранение) -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
   import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
@@ -329,7 +329,6 @@ async function saveState() {
     try {
       const userDoc = window.fbDoc(window.firebaseDB, "players", "player1");
       await window.fbSetDoc(userDoc, state);
-      console.log("Сохранено в облако!");
     } catch(e) { console.error("Ошибка облака:", e); }
   }
 }
@@ -497,18 +496,21 @@ function showToast(msg) {
 }
 
 async function loadCloud() {
-  if (!window.firebaseDB) return;
+  if (!window.firebaseDB) {
+    updateUI();
+    return;
+  }
   try {
     const snap = await window.fbGetDoc(window.fbDoc(window.firebaseDB, "players", "player1"));
     if (snap.exists()) {
       state = { ...DEFAULT_STATE, ...snap.data() };
-      updateUI();
+      console.log("Загружено из облака:", state);
     }
   } catch(e) { console.error("Ошибка загрузки:", e); }
+  updateUI();
 }
 
 loadCloud();
-updateUI();
 </script>
 </body>
 </html>
