@@ -169,7 +169,6 @@
   .claim-btn:active { transform: scale(0.95); }
   .claim-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; transform: none; }
 
-  /* ИНВЕНТАРЬ (НОВЫЙ ДИЗАЙН) */
   .inv-tabs {
     display: flex;
     gap: 6px;
@@ -333,16 +332,11 @@
 
   <div class="panel" id="panel-inventory">
     <div class="panel-title">Инвентарь <small>Твои сокровища</small></div>
-    
-    <!-- Вкладки инвентаря -->
     <div class="inv-tabs">
       <button id="tab-gifts" class="active" onclick="switchInvTab('gifts')">🎁 Подарки</button>
       <button id="tab-nft" onclick="switchInvTab('nft')">💎 NFT</button>
     </div>
-
-    <!-- Сетка подарков -->
     <div class="inv-grid" id="invGridGifts"></div>
-    <!-- Сетка NFT -->
     <div class="inv-grid" id="invGridNft" style="display:none;"></div>
   </div>
 
@@ -447,14 +441,36 @@ if (tgUser && tgUser.id) {
   playerId = localId;
 }
 
-const MAX_CLICK_LEVEL = 20;
-const MAX_AUTO_LEVEL = 10;
-const CLICK_MULT = 2;
-const AUTO_MULT = 2.2;
+// МАКСИМАЛЬНЫЕ УРОВНИ
+const MAX_CLICK_LEVEL = 25;
+const MAX_AUTO_LEVEL = 15;
+// УМЕНЬШЕННЫЕ МНОЖИТЕЛИ
+const CLICK_MULT = 1.6; 
+const AUTO_MULT = 1.8;  
 
 const UPGRADES = [
-  { id: 'perClick', emoji: '👆', name: 'Сила клика', desc: `Умножает доход за клик (макс. ${MAX_CLICK_LEVEL})`, baseCost: 70, costMult: 1.9, levelKey: 'perClickLevel', effect: (lvl) => `x${Math.pow(CLICK_MULT, lvl).toFixed(2)} за клик`, maxLevel: MAX_CLICK_LEVEL },
-  { id: 'auto', emoji: '🤖', name: 'Автокликер', desc: `Умножает пассивный доход (макс. ${MAX_AUTO_LEVEL})`, baseCost: 400, costMult: 1.75, levelKey: 'autoLevel', effect: (lvl) => `x${Math.pow(AUTO_MULT, lvl).toFixed(2)} TON/сек`, maxLevel: MAX_AUTO_LEVEL },
+  { 
+    id: 'perClick', 
+    emoji: '👆', 
+    name: 'Сила клика', 
+    desc: `Умножает доход за клик (макс. ${MAX_CLICK_LEVEL})`, 
+    baseCost: 70, 
+    costMult: 1.9, 
+    levelKey: 'perClickLevel', 
+    effect: (lvl) => `x${Math.pow(CLICK_MULT, lvl).toFixed(2)} за клик`,
+    maxLevel: MAX_CLICK_LEVEL
+  },
+  { 
+    id: 'auto', 
+    emoji: '🤖', 
+    name: 'Автокликер', 
+    desc: `Умножает пассивный доход (макс. ${MAX_AUTO_LEVEL})`, 
+    baseCost: 400, 
+    costMult: 1.75, 
+    levelKey: 'autoLevel', 
+    effect: (lvl) => `x${Math.pow(AUTO_MULT, lvl).toFixed(2)} TON/сек`,
+    maxLevel: MAX_AUTO_LEVEL
+  },
 ];
 
 const GIFTS = [
@@ -779,7 +795,6 @@ function buyUpgrade(u) {
   showToast(`${u.emoji} ${u.name} улучшен до ур.${state[u.levelKey]}!`);
 }
 
-/* ============ ПОДАРКИ (ПОКУПАЮТСЯ 1 РАЗ) ============ */
 function renderGifts() {
   const list = document.getElementById('giftsList');
   list.innerHTML = '';
@@ -825,7 +840,6 @@ function buyGift(g) {
   showToast(`🎉 Подарок «${g.name}» добавлен в коллекцию!`);
 }
 
-/* ============ NFT (ПОКУПАЮТСЯ БЕСКОНЕЧНО) ============ */
 function renderNFTs() {
   const list = document.getElementById('nftList');
   list.innerHTML = '';
@@ -861,7 +875,6 @@ function buyNFT(n) {
   showToast(`💎 Куплено NFT: ${n.emoji} ${n.name} (x${state.ownedNFTs[n.id]})!`);
 }
 
-/* ============ ИНВЕНТАРЬ ============ */
 window.switchInvTab = function(tab) {
   document.getElementById('tab-gifts').classList.toggle('active', tab === 'gifts');
   document.getElementById('tab-nft').classList.toggle('active', tab === 'nft');
@@ -870,7 +883,6 @@ window.switchInvTab = function(tab) {
 };
 
 function renderInventory() {
-  // ПОДАРКИ
   const gridGifts = document.getElementById('invGridGifts');
   gridGifts.innerHTML = '';
   let hasGifts = false;
@@ -891,7 +903,6 @@ function renderInventory() {
   
   if (!hasGifts) gridGifts.innerHTML = '<div class="inv-empty">У тебя пока нет подарков. Купи их в магазине!</div>';
 
-  // NFT
   const gridNft = document.getElementById('invGridNft');
   gridNft.innerHTML = '';
   let hasNft = false;
@@ -933,7 +944,6 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
 }
 
-/* ============ ОФФЛАЙН-ДОХОД ============ */
 let pendingOfflineReward = 0;
 
 function checkOfflineEarnings() {
