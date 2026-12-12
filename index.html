@@ -25,8 +25,6 @@
     padding: 16px;
     position: relative;
   }
-
-  /* Header */
   .header {
     display: flex;
     justify-content: space-between;
@@ -47,8 +45,6 @@
     gap: 6px;
   }
   .balance-box .ton-icon { color: #0088cc; font-size: 18px; }
-
-  /* Stats */
   .stats-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -64,8 +60,6 @@
   }
   .stat-card .label { font-size: 11px; opacity: 0.7; text-transform: uppercase; }
   .stat-card .value { font-size: 15px; font-weight: 700; margin-top: 2px; color: #4fc3f7; }
-
-  /* Clicker zone */
   .clicker-zone {
     flex: 1;
     display: flex;
@@ -108,8 +102,6 @@
     opacity: 0.6;
     text-align: center;
   }
-
-  /* Floating text */
   .float-text {
     position: absolute;
     pointer-events: none;
@@ -124,8 +116,6 @@
     0% { transform: translateY(0) scale(0.8); opacity: 1; }
     100% { transform: translateY(-90px) scale(1.2); opacity: 0; }
   }
-
-  /* Navigation */
   .nav {
     display: flex;
     gap: 6px;
@@ -151,8 +141,6 @@
     background: linear-gradient(135deg, #0088cc, #005a8c);
     box-shadow: 0 4px 12px rgba(0,136,204,0.4);
   }
-
-  /* Panels */
   .panel {
     display: none;
     flex-direction: column;
@@ -166,8 +154,6 @@
     margin: 6px 0;
   }
   .panel-title small { font-size: 12px; opacity: 0.6; font-weight: 400; display: block; }
-
-  /* Cards */
   .card {
     background: rgba(255,255,255,0.07);
     border: 1px solid rgba(255,255,255,0.1);
@@ -204,8 +190,6 @@
   }
   .card.owned { border-color: rgba(79,195,247,0.5); background: rgba(0,136,204,0.15); }
   .card .owned-tag { font-size: 11px; color: #4fc3f7; font-weight: 700; }
-
-  /* Toast */
   .toast {
     position: fixed;
     bottom: 30px;
@@ -224,22 +208,6 @@
     pointer-events: none;
   }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-  /* Reset */
-  .reset-btn {
-    margin-top: 20px;
-    background: rgba(255,60,60,0.15);
-    border: 1px solid rgba(255,60,60,0.4);
-    color: #ff6b6b;
-    padding: 10px;
-    border-radius: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 13px;
-  }
-
-  /* Particles */
   .spark {
     position: absolute;
     width: 8px; height: 8px;
@@ -263,7 +231,6 @@
       <span id="balance">0</span>
     </div>
   </div>
-
   <div class="stats-row">
     <div class="stat-card">
       <div class="label">За клик</div>
@@ -274,38 +241,52 @@
       <div class="value" id="perSecond">0</div>
     </div>
   </div>
-
-  <!-- Clicker -->
   <div class="panel active" id="panel-click">
     <div class="clicker-zone" id="clickerZone">
       <div class="ton-coin" id="coin">💎</div>
       <div class="click-hint">Тапай по монете, чтобы заработать TON</div>
     </div>
   </div>
-
-  <!-- Upgrades -->
   <div class="panel" id="panel-upgrades">
     <div class="panel-title">Улучшения <small>Увеличивай доход</small></div>
     <div id="upgradesList"></div>
   </div>
-
-  <!-- Gifts -->
   <div class="panel" id="panel-gifts">
     <div class="panel-title">Подарки <small>Коллекция предметов</small></div>
     <div id="giftsList"></div>
   </div>
-
   <div class="nav">
     <button class="active" data-panel="click">👆 Клик</button>
     <button data-panel="upgrades">⚡ Апгрейды</button>
     <button data-panel="gifts">🎁 Подарки</button>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
 
+<!-- Подключение Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAkVbUG3K_-d6ybeTI4HA6dDU3rWasJi2o",
+    authDomain: "tonclicker-4a705.firebaseapp.com",
+    projectId: "tonclicker-4a705",
+    storageBucket: "tonclicker-4a705.firebasestorage.app",
+    messagingSenderId: "351200938465",
+    appId: "1:351200938465:web:3368ce26a5e71826892aa0"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  
+  window.firebaseDB = db;
+  window.fbDoc = doc;
+  window.fbSetDoc = setDoc;
+  window.fbGetDoc = getDoc;
+</script>
+
 <script>
-/* ============ ИГРОВЫЕ ДАННЫЕ ============ */
 const DEFAULT_STATE = {
   balance: 0,
   perClickLevel: 0,
@@ -316,31 +297,11 @@ const DEFAULT_STATE = {
 
 let state = loadState();
 
-// Улучшения
 const UPGRADES = [
-  {
-    id: 'perClick',
-    emoji: '👆',
-    name: 'Сила клика',
-    desc: 'Увеличивает доход за клик',
-    baseCost: 25,
-    costMult: 1.6,
-    levelKey: 'perClickLevel',
-    effect: (lvl) => `+${lvl} за клик`,
-  },
-  {
-    id: 'auto',
-    emoji: '🤖',
-    name: 'Автокликер',
-    desc: 'Пассивный доход в секунду',
-    baseCost: 100,
-    costMult: 1.55,
-    levelKey: 'autoLevel',
-    effect: (lvl) => `+${lvl} TON/сек`,
-  },
+  { id: 'perClick', emoji: '👆', name: 'Сила клика', desc: 'Увеличивает доход за клик', baseCost: 25, costMult: 1.6, levelKey: 'perClickLevel', effect: (lvl) => `+${lvl} за клик` },
+  { id: 'auto', emoji: '🤖', name: 'Автокликер', desc: 'Пассивный доход в секунду', baseCost: 100, costMult: 1.55, levelKey: 'autoLevel', effect: (lvl) => `+${lvl} TON/сек` },
 ];
 
-// Подарки (от дешёвых к дорогим)
 const GIFTS = [
   { id: 'heart', emoji: '❤️', name: 'Сердечко', cost: 50, rarity: 'Обычный' },
   { id: 'star', emoji: '⭐', name: 'Звезда', cost: 150, rarity: 'Обычный' },
@@ -354,7 +315,6 @@ const GIFTS = [
   { id: 'crown', emoji: '👑', name: 'Корона', cost: 250000, rarity: 'Легендарный' },
 ];
 
-/* ============ ЛОГИКА ============ */
 function loadState() {
   try {
     const saved = localStorage.getItem('tonClickerSave');
@@ -363,21 +323,20 @@ function loadState() {
   return { ...DEFAULT_STATE };
 }
 
-function saveState() {
+async function saveState() {
   localStorage.setItem('tonClickerSave', JSON.stringify(state));
+  if (window.firebaseDB) {
+    try {
+      const userDoc = window.fbDoc(window.firebaseDB, "players", "player1");
+      await window.fbSetDoc(userDoc, state);
+      console.log("Сохранено в облако!");
+    } catch(e) { console.error("Ошибка облака:", e); }
+  }
 }
 
-function calcPerClick() {
-  return 1 + state.perClickLevel;
-}
-
-function calcPerSecond() {
-  return state.autoLevel * 1;
-}
-
-function upgradeCost(u) {
-  return Math.floor(u.baseCost * Math.pow(u.costMult, state[u.levelKey]));
-}
+function calcPerClick() { return 1 + state.perClickLevel; }
+function calcPerSecond() { return state.autoLevel * 1; }
+function upgradeCost(u) { return Math.floor(u.baseCost * Math.pow(u.costMult, state[u.levelKey])); }
 
 function formatNum(n) {
   if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
@@ -394,7 +353,6 @@ function updateUI() {
   renderGifts();
 }
 
-/* ============ КЛИК ============ */
 const coin = document.getElementById('coin');
 const clickerZone = document.getElementById('clickerZone');
 
@@ -428,7 +386,6 @@ function handleClick(e) {
   state.balance += gain;
   state.totalClicks++;
   saveState();
-
   const rect = clickerZone.getBoundingClientRect();
   let x, y;
   if (e.touches) {
@@ -438,7 +395,6 @@ function handleClick(e) {
     x = e.clientX - rect.left;
     y = e.clientY - rect.top;
   }
-
   spawnFloatingText(x - 20, y - 20, '+' + formatNum(gain));
   spawnSparks(x, y);
   updateUI();
@@ -447,7 +403,6 @@ function handleClick(e) {
 coin.addEventListener('click', handleClick);
 coin.addEventListener('touchstart', (e) => { e.preventDefault(); handleClick(e); }, { passive: false });
 
-/* ============ ПАССИВНЫЙ ДОХОД ============ */
 setInterval(() => {
   const income = calcPerSecond();
   if (income > 0) {
@@ -457,7 +412,6 @@ setInterval(() => {
   }
 }, 1000);
 
-/* ============ РЕНДЕР УЛУЧШЕНИЙ ============ */
 function renderUpgrades() {
   const list = document.getElementById('upgradesList');
   list.innerHTML = '';
@@ -465,7 +419,6 @@ function renderUpgrades() {
     const cost = upgradeCost(u);
     const lvl = state[u.levelKey];
     const canBuy = state.balance >= cost;
-
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
@@ -491,14 +444,12 @@ function buyUpgrade(u) {
   showToast(`${u.emoji} ${u.name} улучшен до ур.${state[u.levelKey]}!`);
 }
 
-/* ============ РЕНДЕР ПОДАРКОВ ============ */
 function renderGifts() {
   const list = document.getElementById('giftsList');
   list.innerHTML = '';
   GIFTS.forEach(g => {
     const owned = state.ownedGifts.includes(g.id);
     const canBuy = state.balance >= g.cost && !owned;
-
     const card = document.createElement('div');
     card.className = 'card' + (owned ? ' owned' : '');
     card.innerHTML = `
@@ -527,7 +478,6 @@ function buyGift(g) {
   showToast(`🎉 Получен подарок: ${g.emoji} ${g.name}!`);
 }
 
-/* ============ НАВИГАЦИЯ ============ */
 document.querySelectorAll('.nav button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
@@ -537,7 +487,6 @@ document.querySelectorAll('.nav button').forEach(btn => {
   });
 });
 
-/* ============ TOAST ============ */
 let toastTimer;
 function showToast(msg) {
   const t = document.getElementById('toast');
@@ -547,7 +496,18 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
 }
 
-/* ============ СТАРТ ============ */
+async function loadCloud() {
+  if (!window.firebaseDB) return;
+  try {
+    const snap = await window.fbGetDoc(window.fbDoc(window.firebaseDB, "players", "player1"));
+    if (snap.exists()) {
+      state = { ...DEFAULT_STATE, ...snap.data() };
+      updateUI();
+    }
+  } catch(e) { console.error("Ошибка загрузки:", e); }
+}
+
+loadCloud();
 updateUI();
 </script>
 </body>
