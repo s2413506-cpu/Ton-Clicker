@@ -269,23 +269,6 @@
     grid-column: span 3;
   }
 
-  /* КНОПКА СБРОСА */
-  .reset-btn {
-    margin-top: 20px;
-    width: 100%;
-    background: rgba(255, 60, 60, 0.1);
-    border: 1px solid rgba(255, 60, 60, 0.3);
-    color: #ff6b6b;
-    padding: 12px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    transition: transform 0.1s;
-    flex-shrink: 0;
-  }
-  .reset-btn:active { transform: scale(0.96); }
-
   .offline-modal .modal-content { border-color: #ffd700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); }
   .offline-modal .modal-title { color: #ffd700; }
   .offline-amount { font-size: 32px; font-weight: 900; color: #5ee0ff; margin: 15px 0; text-shadow: 0 0 20px rgba(94, 224, 255, 0.5); }
@@ -355,9 +338,6 @@
     </div>
     <div class="inv-grid" id="invGridGifts"></div>
     <div class="inv-grid" id="invGridNft" style="display:none;"></div>
-    
-    <!-- Кнопка сброса -->
-    <button class="reset-btn" onclick="confirmReset()">🗑️ Сбросить прогресс</button>
   </div>
 
   <div class="nav">
@@ -394,7 +374,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-  import { getFirestore, doc, setDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAkVbUG3K_-d6ybeTI4HA6dDU3rWasJi2o",
@@ -412,7 +392,6 @@
   window.fbDoc = doc;
   window.fbSetDoc = setDoc;
   window.fbGetDoc = getDoc;
-  window.fbDeleteDoc = deleteDoc;
 </script>
 
 <script>
@@ -451,7 +430,8 @@ let playerId;
 const tgUser = tg?.initDataUnsafe?.user;
 
 if (tgUser && tgUser.id) {
-  playerId = 'tg_' + tgUser.id;
+  // ВАЖНО: Приставка v2_ для сброса старого прогресса
+  playerId = 'v2_tg_' + tgUser.id;
 } else {
   let localId = localStorage.getItem('tonPlayerId');
   if (!localId) {
@@ -493,6 +473,7 @@ const GIFTS = [
   { id: 'diamond', emoji: '💎', name: 'Алмаз', cost: 5000000, rarity: 'Легендарный' }
 ];
 
+// 10 ОБЫЧНЫХ NFT + 2 ЭКСКЛЮЗИВНЫХ
 const NFTS = [
   { id: 'nft_ton', emoji: '🪙', name: 'Золотой TON', cost: 250000, rarity: 'Мифический' },
   { id: 'nft_skull', emoji: '💀', name: 'Кибер-череп', cost: 500000, rarity: 'Мифический' },
@@ -503,7 +484,10 @@ const NFTS = [
   { id: 'nft_magnate', emoji: '🎩', name: 'Магнат', cost: 20000000, rarity: 'Легендарный' },
   { id: 'nft_boss', emoji: '👾', name: 'Пиксель-босс', cost: 35000000, rarity: 'Легендарный' },
   { id: 'nft_ufo', emoji: '🛸', name: 'НЛО Сатоши', cost: 60000000, rarity: 'Божественный' },
-  { id: 'nft_galaxy', emoji: '🌌', name: 'Галактический разум', cost: 100000000, rarity: 'Божественный' }
+  { id: 'nft_galaxy', emoji: '🌌', name: 'Галактический разум', cost: 100000000, rarity: 'Божественный' },
+  // Эксклюзивные (cost: null, значит их нет в магазине)
+  { id: 'nft_box', emoji: '🎁', name: 'Подарочный бокс', cost: null, rarity: 'Эксклюзив' },
+  { id: 'nft_medal', emoji: '🏅', name: 'Медаль Тона', cost: null, rarity: 'Эксклюзив' }
 ];
 
 const DAILY_REWARDS = [
@@ -513,14 +497,14 @@ const DAILY_REWARDS = [
   { day: 4, type: 'perClick', amount: 60, emoji: '👆', text: '+60 за клик' },
   { day: 5, type: 'auto', amount: 150, emoji: '🤖', text: '+150/сек' },
   { day: 6, type: 'balance', amount: 15000, emoji: '🏦', text: '15000 TON' },
-  { day: 7, type: 'nft', nftId: 'nft_ton', emoji: '🪙', text: 'NFT TON' },
+  { day: 7, type: 'nft', nftId: 'nft_box', emoji: '🎁', text: 'Эксклюзив NFT' },
   { day: 8, type: 'balance', amount: 50000, emoji: '💸', text: '50K TON' },
   { day: 9, type: 'perClick', amount: 200, emoji: '👆', text: '+200 к клику' },
   { day: 10, type: 'auto', amount: 500, emoji: '🤖', text: '+500/сек' },
   { day: 11, type: 'balance', amount: 250000, emoji: '💰', text: '250K TON' },
   { day: 12, type: 'nft', nftId: 'nft_skull', emoji: '💀', text: 'NFT Череп' },
   { day: 13, type: 'perClick', amount: 500, emoji: '👆', text: '+500 к клику' },
-  { day: 14, type: 'nft', nftId: 'nft_alien', emoji: '👽', text: 'NFT Пришелец' }
+  { day: 14, type: 'nft', nftId: 'nft_medal', emoji: '🏅', text: 'Эксклюзив NFT' }
 ];
 
 function loadState() {
@@ -838,10 +822,15 @@ function buyGift(g) {
   showToast(`🎉 Подарок «${g.name}» добавлен в коллекцию!`);
 }
 
+/* ============ NFT МАГАЗИН (ТОЛЬКО ОБЫЧНЫЕ) ============ */
 function renderNFTs() {
   const list = document.getElementById('nftList');
   list.innerHTML = '';
-  NFTS.forEach(n => {
+  
+  // Фильтруем, чтобы в магазине были только те, у кого есть цена (cost !== null)
+  const shopNfts = NFTS.filter(n => n.cost !== null);
+  
+  shopNfts.forEach(n => {
     const count = state.ownedNFTs[n.id] || 0;
     const canBuy = state.balance >= n.cost;
     
@@ -863,6 +852,7 @@ function renderNFTs() {
 }
 
 function buyNFT(n) {
+  if (n.cost === null) return;
   if (state.balance < n.cost) return;
   
   state.balance -= n.cost;
@@ -905,6 +895,7 @@ function renderInventory() {
   gridNft.innerHTML = '';
   let hasNft = false;
   
+  // В инвентаре показываем ВСЕ NFT, включая эксклюзивные
   NFTS.forEach(n => {
     const count = state.ownedNFTs[n.id] || 0;
     if (count > 0) {
@@ -923,28 +914,6 @@ function renderInventory() {
   
   if (!hasNft) gridNft.innerHTML = '<div class="inv-empty">У тебя пока нет NFT. Собери коллекцию!</div>';
 }
-
-/* ============ СБРОС ПРОГРЕССА ============ */
-window.confirmReset = async function() {
-  const confirmed = confirm("Ты уверен, что хочешь сбросить весь прогресс? Это действие нельзя отменить.");
-  if (!confirmed) return;
-
-  try {
-    // 1. Очищаем локальное хранилище
-    localStorage.removeItem('tonClickerSave');
-    
-    // 2. Очищаем базу данных Firebase
-    if (window.firebaseDB) {
-      const userDoc = window.fbDoc(window.firebaseDB, "players", playerId);
-      await window.fbDeleteDoc(userDoc);
-    }
-    
-    // 3. Перезагружаем страницу (игра запустится с нуля)
-    location.reload();
-  } catch(e) {
-    alert("Ошибка при сбросе: " + e.message);
-  }
-};
 
 document.querySelectorAll('.nav button').forEach(btn => {
   btn.addEventListener('click', () => {
