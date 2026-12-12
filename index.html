@@ -430,8 +430,8 @@ let playerId;
 const tgUser = tg?.initDataUnsafe?.user;
 
 if (tgUser && tgUser.id) {
-  // ВАЖНО: Приставка v2_ для сброса старого прогресса
-  playerId = 'v2_tg_' + tgUser.id;
+  // ВАЖНО: Приставка v3_ для сброса старого прогресса
+  playerId = 'v3_tg_' + tgUser.id;
 } else {
   let localId = localStorage.getItem('tonPlayerId');
   if (!localId) {
@@ -473,7 +473,6 @@ const GIFTS = [
   { id: 'diamond', emoji: '💎', name: 'Алмаз', cost: 5000000, rarity: 'Легендарный' }
 ];
 
-// 10 ОБЫЧНЫХ NFT + 2 ЭКСКЛЮЗИВНЫХ
 const NFTS = [
   { id: 'nft_ton', emoji: '🪙', name: 'Золотой TON', cost: 250000, rarity: 'Мифический' },
   { id: 'nft_skull', emoji: '💀', name: 'Кибер-череп', cost: 500000, rarity: 'Мифический' },
@@ -485,7 +484,6 @@ const NFTS = [
   { id: 'nft_boss', emoji: '👾', name: 'Пиксель-босс', cost: 35000000, rarity: 'Легендарный' },
   { id: 'nft_ufo', emoji: '🛸', name: 'НЛО Сатоши', cost: 60000000, rarity: 'Божественный' },
   { id: 'nft_galaxy', emoji: '🌌', name: 'Галактический разум', cost: 100000000, rarity: 'Божественный' },
-  // Эксклюзивные (cost: null, значит их нет в магазине)
   { id: 'nft_box', emoji: '🎁', name: 'Подарочный бокс', cost: null, rarity: 'Эксклюзив' },
   { id: 'nft_medal', emoji: '🏅', name: 'Медаль Тона', cost: null, rarity: 'Эксклюзив' }
 ];
@@ -822,12 +820,10 @@ function buyGift(g) {
   showToast(`🎉 Подарок «${g.name}» добавлен в коллекцию!`);
 }
 
-/* ============ NFT МАГАЗИН (ТОЛЬКО ОБЫЧНЫЕ) ============ */
 function renderNFTs() {
   const list = document.getElementById('nftList');
   list.innerHTML = '';
   
-  // Фильтруем, чтобы в магазине были только те, у кого есть цена (cost !== null)
   const shopNfts = NFTS.filter(n => n.cost !== null);
   
   shopNfts.forEach(n => {
@@ -895,7 +891,6 @@ function renderInventory() {
   gridNft.innerHTML = '';
   let hasNft = false;
   
-  // В инвентаре показываем ВСЕ NFT, включая эксклюзивные
   NFTS.forEach(n => {
     const count = state.ownedNFTs[n.id] || 0;
     if (count > 0) {
