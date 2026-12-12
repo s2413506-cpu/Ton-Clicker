@@ -415,6 +415,12 @@ const DEFAULT_STATE = {
 
 let state = loadState();
 
+// ПРИНУДИТЕЛЬНЫЙ СБРОС
+if (state.balance > 0) {
+  state = { ...DEFAULT_STATE };
+  localStorage.removeItem('tonClickerSave');
+}
+
 if (Array.isArray(state.ownedGifts)) {
   const oldArray = state.ownedGifts;
   state.ownedGifts = {};
@@ -430,8 +436,8 @@ let playerId;
 const tgUser = tg?.initDataUnsafe?.user;
 
 if (tgUser && tgUser.id) {
-  // ВАЖНО: Приставка v4_ для сброса старого прогресса
-  playerId = 'v4_tg_' + tgUser.id;
+  // ВАЖНО: Приставка v5_ для сброса старого прогресса
+  playerId = 'v5_tg_' + tgUser.id;
 } else {
   let localId = localStorage.getItem('tonPlayerId');
   if (!localId) {
