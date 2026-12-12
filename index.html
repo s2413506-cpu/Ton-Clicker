@@ -269,6 +269,23 @@
     grid-column: span 3;
   }
 
+  /* КНОПКА СБРОСА */
+  .reset-btn {
+    margin-top: 20px;
+    width: 100%;
+    background: rgba(255, 60, 60, 0.1);
+    border: 1px solid rgba(255, 60, 60, 0.3);
+    color: #ff6b6b;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.1s;
+    flex-shrink: 0;
+  }
+  .reset-btn:active { transform: scale(0.96); }
+
   .offline-modal .modal-content { border-color: #ffd700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); }
   .offline-modal .modal-title { color: #ffd700; }
   .offline-amount { font-size: 32px; font-weight: 900; color: #5ee0ff; margin: 15px 0; text-shadow: 0 0 20px rgba(94, 224, 255, 0.5); }
@@ -338,6 +355,9 @@
     </div>
     <div class="inv-grid" id="invGridGifts"></div>
     <div class="inv-grid" id="invGridNft" style="display:none;"></div>
+    
+    <!-- Кнопка сброса -->
+    <button class="reset-btn" onclick="confirmReset()">🗑️ Сбросить прогресс</button>
   </div>
 
   <div class="nav">
@@ -374,7 +394,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getFirestore, doc, setDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAkVbUG3K_-d6ybeTI4HA6dDU3rWasJi2o",
@@ -392,6 +412,7 @@
   window.fbDoc = doc;
   window.fbSetDoc = setDoc;
   window.fbGetDoc = getDoc;
+  window.fbDeleteDoc = deleteDoc;
 </script>
 
 <script>
@@ -415,7 +436,6 @@ const DEFAULT_STATE = {
 
 let state = loadState();
 
-// Миграция старых сохранений
 if (Array.isArray(state.ownedGifts)) {
   const oldArray = state.ownedGifts;
   state.ownedGifts = {};
@@ -441,36 +461,14 @@ if (tgUser && tgUser.id) {
   playerId = localId;
 }
 
-// МАКСИМАЛЬНЫЕ УРОВНИ
 const MAX_CLICK_LEVEL = 25;
 const MAX_AUTO_LEVEL = 15;
-// УМЕНЬШЕННЫЕ МНОЖИТЕЛИ
 const CLICK_MULT = 1.6; 
 const AUTO_MULT = 1.8;  
 
 const UPGRADES = [
-  { 
-    id: 'perClick', 
-    emoji: '👆', 
-    name: 'Сила клика', 
-    desc: `Умножает доход за клик (макс. ${MAX_CLICK_LEVEL})`, 
-    baseCost: 70, 
-    costMult: 1.9, 
-    levelKey: 'perClickLevel', 
-    effect: (lvl) => `x${Math.pow(CLICK_MULT, lvl).toFixed(2)} за клик`,
-    maxLevel: MAX_CLICK_LEVEL
-  },
-  { 
-    id: 'auto', 
-    emoji: '🤖', 
-    name: 'Автокликер', 
-    desc: `Умножает пассивный доход (макс. ${MAX_AUTO_LEVEL})`, 
-    baseCost: 400, 
-    costMult: 1.75, 
-    levelKey: 'autoLevel', 
-    effect: (lvl) => `x${Math.pow(AUTO_MULT, lvl).toFixed(2)} TON/сек`,
-    maxLevel: MAX_AUTO_LEVEL
-  },
+  { id: 'perClick', emoji: '👆', name: 'Сила клика', desc: `Умножает доход за клик (макс. ${MAX_CLICK_LEVEL})`, baseCost: 70, costMult: 1.9, levelKey: 'perClickLevel', effect: (lvl) => `x${Math.pow(CLICK_MULT, lvl).toFixed(2)} за клик`, maxLevel: MAX_CLICK_LEVEL },
+  { id: 'auto', emoji: '🤖', name: 'Автокликер', desc: `Умножает пассивный доход (макс. ${MAX_AUTO_LEVEL})`, baseCost: 400, costMult: 1.75, levelKey: 'autoLevel', effect: (lvl) => `x${Math.pow(AUTO_MULT, lvl).toFixed(2)} TON/сек`, maxLevel: MAX_AUTO_LEVEL },
 ];
 
 const GIFTS = [
@@ -925,6 +923,28 @@ function renderInventory() {
   
   if (!hasNft) gridNft.innerHTML = '<div class="inv-empty">У тебя пока нет NFT. Собери коллекцию!</div>';
 }
+
+/* ============ СБРОС ПРОГРЕССА ============ */
+window.confirmReset = async function() {
+  const confirmed = confirm("Ты уверен, что хочешь сбросить весь прогресс? Это действие нельзя отменить.");
+  if (!confirmed) return;
+
+  try {
+    // 1. Очищаем локальное хранилище
+    localStorage.removeItem('tonClickerSave');
+    
+    // 2. Очищаем базу данных Firebase
+    if (window.firebaseDB) {
+      const userDoc = window.fbDoc(window.firebaseDB, "players", playerId);
+      await window.fbDeleteDoc(userDoc);
+    }
+    
+    // 3. Перезагружаем страницу (игра запустится с нуля)
+    location.reload();
+  } catch(e) {
+    alert("Ошибка при сбросе: " + e.message);
+  }
+};
 
 document.querySelectorAll('.nav button').forEach(btn => {
   btn.addEventListener('click', () => {
