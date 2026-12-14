@@ -34,45 +34,36 @@
   @keyframes float2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-150px, -100px) scale(1.3); } }
   @keyframes float3 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(50px, -100px) scale(1.1); } }
 
-  .app { 
-    width: 100%; 
-    max-width: 480px; 
-    height: 100vh; 
-    display: flex; 
-    flex-direction: column; 
-    padding: 16px; 
-    position: relative; 
-    z-index: 1; 
-    overflow: hidden; 
-  }
+  .app { width: 100%; max-width: 480px; height: 100vh; display: flex; flex-direction: column; padding: 16px; position: relative; z-index: 1; overflow: hidden; }
   
   .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-shrink: 0; }
   .logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,136,204,0.8); }
   .logo span { color: #5ee0ff; }
   
-  .header-right { display: flex; align-items: center; gap: 8px; }
+  .header-right { display: flex; align-items: center; gap: 6px; }
   
   .icon-btn {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 50%;
-    width: 40px; height: 40px;
+    width: 36px; height: 36px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 20px; cursor: pointer; position: relative;
+    font-size: 18px; cursor: pointer; position: relative;
     transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s;
   }
   .icon-btn:active { transform: scale(0.85); background: rgba(255, 255, 255, 0.2); }
   
   .calendar-btn.has-bonus::after {
     content: ''; position: absolute; top: 2px; right: 2px;
-    width: 10px; height: 10px; background: #ff3b30;
+    width: 8px; height: 8px; background: #ff3b30;
     border-radius: 50%; border: 2px solid #030812;
   }
+
   .loading-icon.spin { animation: spin 1s linear infinite; }
   @keyframes spin { 100% { transform: rotate(360deg); } }
 
-  .balance-box { border-radius: 20px; padding: 6px 14px; font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); }
-  .balance-box .ton-icon { color: #5ee0ff; font-size: 18px; }
+  .balance-box { border-radius: 20px; padding: 6px 12px; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); }
+  .balance-box .ton-icon { color: #5ee0ff; font-size: 16px; }
   
   .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; flex-shrink: 0; }
   .stat-card { background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); border-radius: 14px; padding: 10px; text-align: center; backdrop-filter: blur(16px); }
@@ -108,22 +99,14 @@
   .nav button:active { transform: scale(0.95); }
   .nav button.active { background: linear-gradient(135deg, #5ee0ff, #0088cc); box-shadow: 0 4px 15px rgba(94, 224, 255, 0.4); color: #030812; }
   
-  .panel { 
-    display: none; 
-    flex-direction: column; 
-    gap: 10px; 
-    padding-bottom: 20px; 
-    flex: 1; 
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
+  .panel { display: none; flex-direction: column; gap: 10px; padding-bottom: 20px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .panel.active { display: flex; }
   .panel-title { font-size: 18px; font-weight: 800; margin: 6px 0; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
   .panel-title small { font-size: 12px; opacity: 0.6; font-weight: 400; display: block; }
   
   .card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1); background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
   .card:active { transform: scale(0.96); }
-  .card .emoji { font-size: 32px; width: 44px; text-align: center; flex-shrink: 0; }
+  .card .emoji { font-size: 32px; width: 44px; text-align: center; flex-shrink: 0; display: flex; justify-content: center; align-items: center; }
   .card .info { flex: 1; min-width: 0; }
   .card .info h4 { font-size: 15px; margin-bottom: 2px; }
   .card .info p { font-size: 12px; opacity: 0.65; }
@@ -169,104 +152,68 @@
   .claim-btn:active { transform: scale(0.95); }
   .claim-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; transform: none; }
 
-  .inv-tabs {
-    display: flex;
-    gap: 6px;
-    background: rgba(15, 25, 45, 0.6);
-    border-radius: 14px;
-    padding: 4px;
-    margin-bottom: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .inv-tabs button {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: #fff;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 8px;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .inv-tabs button.active {
-    background: rgba(94, 224, 255, 0.2);
-    color: #5ee0ff;
-  }
+  .inv-tabs { display: flex; gap: 6px; background: rgba(15, 25, 45, 0.6); border-radius: 14px; padding: 4px; margin-bottom: 10px; border: 1px solid rgba(255, 255, 255, 0.1); }
+  .inv-tabs button { flex: 1; background: transparent; border: none; color: #fff; font-size: 14px; font-weight: 700; padding: 8px; border-radius: 10px; cursor: pointer; transition: all 0.2s; }
+  .inv-tabs button.active { background: rgba(94, 224, 255, 0.2); color: #5ee0ff; }
 
-  .inv-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .inv-item {
-    background: #1a1f2e;
-    border-radius: 16px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-  .inv-item .badge {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #fff;
-    color: #000;
-    font-size: 10px;
-    font-weight: bold;
-  }
-  .inv-item .badge.gold {
-    background: linear-gradient(135deg, #ffd700, #ff8c00);
-    color: #fff;
-    border: 1px solid #fff;
-  }
-  .inv-item .emoji {
-    font-size: 60px;
-    margin: 15px 0 10px 0;
-    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
-  }
-  .inv-item .name {
-    font-size: 12px;
-    font-weight: 600;
+  .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .inv-item { background: #1a1f2e; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; position: relative; border: 1px solid rgba(255, 255, 255, 0.05); }
+  .inv-item .badge { position: absolute; top: 8px; left: 8px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fff; color: #000; font-size: 10px; font-weight: bold; }
+  .inv-item .badge.gold { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #fff; border: 1px solid #fff; }
+  .inv-item .emoji { font-size: 60px; margin: 15px 0 10px 0; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); display:flex; justify-content:center; align-items:center;}
+  .inv-item .name { font-size: 12px; font-weight: 600; text-align: center; opacity: 0.9; }
+  .inv-item .count { position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.6); color: #fff; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: bold; }
+  .inv-item.nft { border-color: rgba(255, 215, 0, 0.2); }
+  .inv-item.nft .badge { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #fff; border: 1px solid #fff; }
+  .inv-empty { text-align: center; opacity: 0.5; font-size: 13px; padding: 40px 20px; font-style: italic; grid-column: span 3; }
+
+  .profile-header { display: flex; align-items: center; gap: 15px; background: rgba(15, 25, 45, 0.8); padding: 20px; border-radius: 20px; border: 1px solid rgba(94, 224, 255, 0.2); margin-bottom: 20px; }
+  .profile-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #5ee0ff, #0088cc); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .profile-info h3 { font-size: 20px; margin-bottom: 5px; }
+  .profile-info p { font-size: 13px; color: #5ee0ff; }
+  .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .p-stat { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 16px; text-align: center; }
+  .p-stat .label { font-size: 11px; opacity: 0.7; margin-bottom: 5px; }
+  .p-stat .val { font-size: 18px; font-weight: 800; color: #5ee0ff; }
+  .my-id-box { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 16px; text-align: center; margin-bottom: 20px; border: 1px dashed #5ee0ff; }
+  .my-id-box span { display: block; font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #fff; margin-top: 5px; }
+  .add-friend-box { display: flex; gap: 10px; margin-bottom: 20px; }
+  .add-friend-box input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px; color: #fff; font-size: 16px; text-align: center; outline: none; }
+  .add-friend-box button { background: linear-gradient(135deg, #5ee0ff, #0088cc); color: #000; border: none; padding: 0 20px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+  .leaderboard-list { display: flex; flex-direction: column; gap: 10px; }
+  .leader-item { display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 16px; }
+  .leader-item.top-1 { background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(0,0,0,0.5)); border: 1px solid #ffd700; }
+  .leader-item.top-2 { background: linear-gradient(135deg, rgba(192,192,192,0.2), rgba(0,0,0,0.5)); border: 1px solid #c0c0c0; }
+  .leader-item.top-3 { background: linear-gradient(135deg, rgba(205,127,50,0.2), rgba(0,0,0,0.5)); border: 1px solid #cd7f32; }
+  .rank { font-size: 18px; font-weight: 900; width: 30px; text-align: center; color: #5ee0ff; }
+  .leader-name { flex: 1; font-weight: 700; font-size: 15px; }
+  .leader-cost { font-weight: 800; color: #ffd700; }
+  .friend-inv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 10px; }
+  .friend-inv-item { font-size: 30px; text-align: center; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px; display:flex; justify-content:center; align-items:center;}
+
+  .secret-box {
+    background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(20,20,50,0.8));
+    border: 2px dashed #5ee0ff;
+    border-radius: 20px;
+    padding: 30px;
     text-align: center;
-    opacity: 0.9;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin-bottom: 10px;
   }
-  .inv-item .count {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    background: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    padding: 2px 6px;
-    border-radius: 6px;
-    font-size: 10px;
-    font-weight: bold;
+  .secret-box:active { transform: scale(0.97); }
+  .question-mark {
+    font-size: 80px;
+    font-weight: 900;
+    color: #5ee0ff;
+    text-shadow: 0 0 30px rgba(94, 224, 255, 0.8);
+    margin-bottom: 10px;
+    animation: pulseQM 2s infinite;
   }
-  .inv-item.nft {
-    border-color: rgba(255, 215, 0, 0.2);
-  }
-  .inv-item.nft .badge {
-    background: linear-gradient(135deg, #ffd700, #ff8c00);
-    color: #fff;
-    border: 1px solid #fff;
-  }
-  .inv-empty {
-    text-align: center;
-    opacity: 0.5;
-    font-size: 13px;
-    padding: 40px 20px;
-    font-style: italic;
-    grid-column: span 3;
+  @keyframes pulseQM {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
   }
 
   .offline-modal .modal-content { border-color: #ffd700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); }
@@ -285,10 +232,10 @@
   <div class="header">
     <div class="logo">TON<span>Clicker</span> 💎</div>
     <div class="header-right">
+      <div class="icon-btn" onclick="openPanel('profile')" style="font-size:16px;">👤</div>
+      <div class="icon-btn" onclick="openPanel('leaderboard')" style="font-size:16px;">🏆</div>
       <div class="icon-btn calendar-btn" id="calendarBtn" onclick="openDailyModal()">📅</div>
-      <div class="icon-btn" id="loadBtn" onclick="manualLoad()">
-        <span id="loadIcon">☁️</span>
-      </div>
+      <div class="icon-btn" onclick="switchToInventory()">🎒</div>
       <div class="balance-box">
         <span class="ton-icon">◈</span>
         <span id="balance">0</span>
@@ -325,9 +272,15 @@
   </div>
 
   <div class="panel" id="panel-nft">
-    <div class="panel-title">NFT Коллекция <small>Уникальные предметы</small></div>
-    <div class="nft-note">Коллекция не влияет на доход, это просто красивые награды!</div>
-    <div id="nftList"></div>
+    <div class="panel-title">NFT Магазин <small>Коллекционные предметы</small></div>
+    
+    <div class="inv-tabs">
+      <button id="tab-nft-normal" class="active" onclick="switchNftShopTab('normal')">Обычные</button>
+      <button id="tab-nft-daily" onclick="switchNftShopTab('daily')">🌟 Магазин дня</button>
+    </div>
+
+    <div id="nftListNormal"></div>
+    <div id="nftListDaily" style="display:none;"></div>
   </div>
 
   <div class="panel" id="panel-inventory">
@@ -340,16 +293,79 @@
     <div class="inv-grid" id="invGridNft" style="display:none;"></div>
   </div>
 
+  <div class="panel" id="panel-profile">
+    <div class="panel-title">Мой профиль <small>Статистика и друзья</small></div>
+    <div class="profile-header">
+      <div class="profile-avatar">👤</div>
+      <div class="profile-info">
+        <h3>Мой Аккаунт</h3>
+        <p>ID для друзей:</p>
+      </div>
+    </div>
+    <div class="my-id-box">
+      Твой ID (нажми, чтобы скопировать)
+      <span id="myIdText" onclick="copyMyId()">...</span>
+    </div>
+
+    <div class="profile-stats">
+      <div class="p-stat">
+        <div class="label">Стоимость аккаунта</div>
+        <div class="val" id="accountValue">0</div>
+      </div>
+      <div class="p-stat">
+        <div class="label">Доход в сек.</div>
+        <div class="val" id="profileIncome">0</div>
+      </div>
+    </div>
+
+    <div class="add-friend-box">
+      <input type="text" id="friendIdInput" placeholder="Введи ID друга...">
+      <button onclick="addFriend()">Добавить</button>
+    </div>
+
+    <div class="panel-title">Мои друзья</div>
+    <div id="friendsList" class="leaderboard-list"></div>
+  </div>
+
+  <div class="panel" id="panel-leaderboard">
+    <div class="panel-title">Таблица лидеров <small>Топ по стоимости аккаунта</small></div>
+    <div id="leaderboardList" class="leaderboard-list"></div>
+  </div>
+
+  <div class="modal-overlay" id="friendProfileModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeFriendProfile()">×</button>
+      <div class="modal-title">Профиль друга</div>
+      <div class="profile-header" style="margin-bottom:10px;">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-info">
+          <h3 id="fName">Игрок</h3>
+          <p id="fId">ID: ...</p>
+        </div>
+      </div>
+      <div class="profile-stats">
+        <div class="p-stat">
+          <div class="label">Стоимость</div>
+          <div class="val" id="fValue">0</div>
+        </div>
+        <div class="p-stat">
+          <div class="label">Доход/сек</div>
+          <div class="val" id="fIncome">0</div>
+        </div>
+      </div>
+      <div style="text-align:left; font-size:14px; margin-top:15px; color:#5ee0ff;">Инвентарь:</div>
+      <div class="friend-inv-grid" id="fInventory"></div>
+    </div>
+  </div>
+
   <div class="nav">
     <button class="active" data-panel="click">👆 Клик</button>
     <button data-panel="upgrades">⚡ Апгрейды</button>
     <button data-panel="gifts">🎁 Подарки</button>
     <button data-panel="nft">💎 NFT</button>
-    <button data-panel="inventory">🎒 Инвентарь</button>
   </div>
 </div>
 
-<!-- Модальное окно ежедневных наград -->
 <div class="modal-overlay" id="dailyModal">
   <div class="modal-content">
     <button class="modal-close" onclick="closeDailyModal()">×</button>
@@ -360,7 +376,6 @@
   </div>
 </div>
 
-<!-- Модальное окно офлайн-дохода -->
 <div class="modal-overlay offline-modal" id="offlineModal">
   <div class="modal-content">
     <div class="modal-title">С возвращением! 🎉</div>
@@ -374,7 +389,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getFirestore, doc, setDoc, getDoc, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDrh5D5kSKjTBkB7gHMrjq_x-s4kL44y-k",
@@ -392,6 +407,11 @@
   window.fbDoc = doc;
   window.fbSetDoc = setDoc;
   window.fbGetDoc = getDoc;
+  window.fbCollection = collection;
+  window.fbGetDocs = getDocs;
+  window.fbQuery = query;
+  window.fbOrderBy = orderBy;
+  window.fbLimit = limit;
 </script>
 
 <script>
@@ -410,7 +430,12 @@ const DEFAULT_STATE = {
   ownedNFTs: {},
   dailyStreak: 0,
   lastClaimTime: 0,
-  lastPlayedTime: 0
+  lastPlayedTime: 0,
+  accountValue: 0,
+  friends: [],
+  myId: "",
+  dailyNftPurchaseDate: "",
+  lastDailyNftOpenedDate: ""
 };
 
 let state = loadState();
@@ -438,6 +463,10 @@ if (tgUser && tgUser.id) {
     localStorage.setItem('tonPlayerId', localId);
   }
   playerId = localId;
+}
+
+if (!state.myId) {
+  state.myId = 'TON-' + Math.random().toString(36).substr(2, 4).toUpperCase();
 }
 
 const MAX_CLICK_LEVEL = 25;
@@ -487,6 +516,120 @@ const NFTS = [
   { id: 'nft_medal', emoji: '🏅', name: 'Медаль Тона', cost: null, rarity: 'Эксклюзив' }
 ];
 
+const DAILY_NFTS = [
+  { 
+    id: 'daily_crystal', 
+    name: 'Кристалл Тона', 
+    rarity: 'Сверх Легендарный', 
+    cost: 150000000, 
+    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+      <defs>
+        <linearGradient id="cr1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E0FFFF"/>
+          <stop offset="50%" stop-color="#00CED1"/>
+          <stop offset="100%" stop-color="#00008B"/>
+        </linearGradient>
+        <linearGradient id="cr2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#0088cc" stop-opacity="0.3"/>
+        </linearGradient>
+        <filter id="glow1"><feGaussianBlur stdDeviation="2" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g filter="url(#glow1)">
+        <polygon points="50,5 85,35 70,90 30,90 15,35" fill="url(#cr1)" stroke="#E0FFFF" stroke-width="1.5"/>
+        <polygon points="50,5 65,40 50,70 35,40" fill="url(#cr2)"/>
+        <polygon points="50,5 85,35 65,40" fill="#FFFFFF" opacity="0.2"/>
+        <polygon points="15,35 35,40 30,90" fill="#00008B" opacity="0.3"/>
+        <line x1="50" y1="5" x2="50" y2="70" stroke="#FFFFFF" stroke-width="0.5" opacity="0.5"/>
+        <line x1="15" y1="35" x2="65" y2="40" stroke="#FFFFFF" stroke-width="0.5" opacity="0.5"/>
+        <circle cx="45" cy="25" r="3" fill="#FFF" opacity="0.8"/>
+      </g>
+    </svg>` 
+  },
+  { 
+    id: 'daily_star', 
+    name: 'Звезда Сатоши', 
+    rarity: 'Сверх Легендарный', 
+    cost: 200000000, 
+    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+      <defs>
+        <radialGradient id="st1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="30%" stop-color="#FFE066"/>
+          <stop offset="100%" stop-color="#FF8C00"/>
+        </radialGradient>
+        <filter id="glow2"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g filter="url(#glow2)">
+        <circle cx="50" cy="50" r="45" fill="#FFD700" opacity="0.2"/>
+        <polygon points="50,8 61,38 94,38 67,58 78,90 50,70 22,90 33,58 6,38 39,38" fill="url(#st1)" stroke="#FFF8DC" stroke-width="1.5" stroke-linejoin="round"/>
+        <polygon points="50,20 56,40 75,40 60,52 65,70 50,58 35,70 40,52 25,40 44,40" fill="#FFF" opacity="0.4"/>
+        <circle cx="45" cy="30" r="2" fill="#FFF"/>
+        <circle cx="60" cy="45" r="1.5" fill="#FFF"/>
+        <circle cx="40" cy="60" r="1" fill="#FFF"/>
+      </g>
+    </svg>` 
+  },
+  { 
+    id: 'daily_skull', 
+    name: 'Золотой Череп', 
+    rarity: 'Сверх Легендарный', 
+    cost: 300000000, 
+    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+      <defs>
+        <linearGradient id="skullGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFF8A0"/>
+          <stop offset="50%" stop-color="#FFD700"/>
+          <stop offset="100%" stop-color="#B8860B"/>
+        </linearGradient>
+        <filter id="glow3"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g filter="url(#glow3)">
+        <path d="M25 85 C20 70 18 60 22 50 C25 35 35 25 50 25 C65 25 75 35 78 50 C82 60 80 70 75 85 Z" fill="url(#skullGrad)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <path d="M30 85 L30 75 L70 75 L70 85 Z" fill="#B8860B"/>
+        <ellipse cx="38" cy="52" rx="9" ry="11" fill="#111" stroke="#FFD700" stroke-width="1"/>
+        <ellipse cx="62" cy="52" rx="9" ry="11" fill="#111" stroke="#FFD700" stroke-width="1"/>
+        <polygon points="50,60 46,70 54,70" fill="#111"/>
+        <path d="M35 75 L40 85 M45 75 L45 85 M55 75 L55 85 M65 75 L60 85" stroke="#111" stroke-width="2"/>
+        <path d="M30 25 Q50 5 70 25 Q60 15 50 15 Q40 15 30 25 Z" fill="#FFD700" stroke="#FFF" stroke-width="1"/>
+        <circle cx="50" cy="10" r="3" fill="#FF0000"/>
+      </g>
+    </svg>` 
+  },
+  { 
+    id: 'daily_dragon', 
+    name: 'Алмазный Дракон', 
+    rarity: 'Сверх Легендарный', 
+    cost: 500000000, 
+    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+      <defs>
+        <linearGradient id="drg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00FFFF"/>
+          <stop offset="50%" stop-color="#1E90FF"/>
+          <stop offset="100%" stop-color="#4B0082"/>
+        </linearGradient>
+        <linearGradient id="drgWing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8A2BE2"/>
+          <stop offset="100%" stop-color="#00BFFF"/>
+        </linearGradient>
+        <filter id="glow4"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g filter="url(#glow4)">
+        <path d="M50 90 Q30 80 25 60 Q10 55 5 40 Q20 40 30 50 Q25 35 35 20 Q45 35 50 25 Q55 35 65 20 Q75 35 70 50 Q80 40 95 40 Q90 55 75 60 Q70 80 50 90 Z" fill="url(#drg1)" stroke="#E0FFFF" stroke-width="1.5"/>
+        <path d="M50 90 Q45 65 50 25 Q55 65 50 90" fill="#FFFFFF" opacity="0.3"/>
+        <path d="M25 60 Q5 40 5 40 Q20 40 30 50" fill="url(#drgWing)" stroke="#FFF" stroke-width="1"/>
+        <path d="M75 60 Q95 40 95 40 Q80 40 70 50" fill="url(#drgWing)" stroke="#FFF" stroke-width="1"/>
+        <circle cx="40" cy="40" r="3" fill="#FF0000"/>
+        <circle cx="60" cy="40" r="3" fill="#FF0000"/>
+        <circle cx="40" cy="40" r="1" fill="#FFF"/>
+        <circle cx="60" cy="40" r="1" fill="#FFF"/>
+        <path d="M40 65 L50 75 L60 65" fill="none" stroke="#FFF" stroke-width="1.5"/>
+        <circle cx="50" cy="85" r="2" fill="#00FFFF"/>
+      </g>
+    </svg>` 
+  }
+];
+
 const DAILY_REWARDS = [
   { day: 1, type: 'balance', amount: 100, emoji: '🪙', text: '100 TON' },
   { day: 2, type: 'balance', amount: 500, emoji: '💰', text: '500 TON' },
@@ -534,70 +677,213 @@ function formatNum(n) {
   return Math.floor(n).toString();
 }
 
+function calcAccountValue() {
+  let total = state.balance;
+  total += Math.floor(UPGRADES[0].baseCost * (Math.pow(UPGRADES[0].costMult, state.perClickLevel) - 1) / (UPGRADES[0].costMult - 1));
+  total += Math.floor(UPGRADES[1].baseCost * (Math.pow(UPGRADES[1].costMult, state.autoLevel) - 1) / (UPGRADES[1].costMult - 1));
+  GIFTS.forEach(g => { if (state.ownedGifts[g.id]) total += g.cost; });
+  NFTS.forEach(n => {
+    const count = state.ownedNFTs[n.id] || 0;
+    if (n.cost !== null && count > 0) total += n.cost * count;
+  });
+  state.accountValue = total;
+  return total;
+}
+
 function updateUI() {
   document.getElementById('balance').textContent = formatNum(state.balance);
   document.getElementById('perClick').textContent = '+' + formatNum(calcPerClick());
   document.getElementById('perSecond').textContent = formatNum(calcPerSecond());
+  
+  const accVal = calcAccountValue();
+  document.getElementById('accountValue').textContent = formatNum(accVal) + ' TON';
+  document.getElementById('profileIncome').textContent = formatNum(calcPerSecond()) + '/сек';
+  document.getElementById('myIdText').textContent = state.myId;
+
   renderUpgrades();
   renderGifts();
-  renderNFTs();
+  renderNFTsNormal();
+  renderNFTsDaily();
   renderInventory();
   updateDailyButtonState();
 }
 
-let audioCtx = null;
+window.openPanel = function(panelId) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + panelId).classList.add('active');
+  
+  if (panelId === 'profile') loadFriends();
+  else if (panelId === 'leaderboard') loadLeaderboard();
+}
 
-function playClickSound() {
+window.switchToInventory = function() {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-inventory').classList.add('active');
+}
+
+window.copyMyId = function() {
+  navigator.clipboard.writeText(state.myId).then(() => {
+    showToast("📋 ID скопирован!");
+  });
+}
+
+window.addFriend = async function() {
+  const input = document.getElementById('friendIdInput');
+  const friendId = input.value.trim().toUpperCase();
+  if (!friendId) return showToast("Введи ID!");
+  if (friendId === state.myId) return showToast("Это твой ID!");
+  if (state.friends.includes(friendId)) return showToast("Уже в друзьях!");
+
   try {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
+    const playersRef = window.fbCollection(window.firebaseDB, "players");
+    const q = window.fbQuery(playersRef);
+    const querySnapshot = await window.fbGetDocs(q);
     
-    const now = audioCtx.currentTime;
+    let found = false;
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      if (data.myId === friendId) {
+        state.friends.push(friendId);
+        saveState();
+        input.value = '';
+        showToast("✅ Друг добавлен!");
+        loadFriends();
+        found = true;
+      }
+    });
     
-    const osc1 = audioCtx.createOscillator();
-    const gain1 = audioCtx.createGain();
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(200, now);
-    osc1.frequency.exponentialRampToValueAtTime(100, now + 0.15);
-    gain1.gain.setValueAtTime(0.5, now);
-    gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
-    osc1.connect(gain1);
-    gain1.connect(audioCtx.destination);
-    osc1.start(now);
-    osc1.stop(now + 0.15);
+    if (!found) showToast("❌ Игрок с таким ID не найден");
+  } catch (e) {
+    console.error(e);
+    showToast("Ошибка поиска");
+  }
+}
 
-    const osc2 = audioCtx.createOscillator();
-    const gain2 = audioCtx.createGain();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(800, now);
-    osc2.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
-    gain2.gain.setValueAtTime(0.2, now);
-    gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-    osc2.connect(gain2);
-    gain2.connect(audioCtx.destination);
-    osc2.start(now);
-    osc2.stop(now + 0.1);
+async function loadFriends() {
+  const list = document.getElementById('friendsList');
+  list.innerHTML = '';
+  if (state.friends.length === 0) {
+    list.innerHTML = '<div style="text-align:center; opacity:0.5; font-size:13px; padding:20px;">У тебя пока нет друзей</div>';
+    return;
+  }
 
-  } catch (e) {}
+  const playersRef = window.fbCollection(window.firebaseDB, "players");
+  const querySnapshot = await window.fbGetDocs(playersRef);
+  
+  state.friends.forEach(fId => {
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      if (data.myId === fId) {
+        const item = document.createElement('div');
+        item.className = 'leader-item';
+        item.innerHTML = `
+          <div class="rank" style="font-size:20px;">👤</div>
+          <div class="leader-name">${data.myId}</div>
+          <button onclick="viewFriendProfile('${doc.id}')" style="background:#5ee0ff; border:none; padding:6px 12px; border-radius:8px; font-weight:bold; cursor:pointer;">Профиль</button>
+        `;
+        list.appendChild(item);
+      }
+    });
+  });
+}
+
+window.viewFriendProfile = async function(docId) {
+  try {
+    const docRef = window.fbDoc(window.firebaseDB, "players", docId);
+    const docSnap = await window.fbGetDoc(docRef);
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      document.getElementById('fName').textContent = data.myId || 'Игрок';
+      document.getElementById('fId').textContent = 'ID: ' + (data.myId || '???');
+      document.getElementById('fValue').textContent = formatNum(data.accountValue || 0);
+      document.getElementById('fIncome').textContent = formatNum(Math.floor(1 * Math.pow(AUTO_MULT, data.autoLevel))) + '/сек';
+      
+      const invGrid = document.getElementById('fInventory');
+      invGrid.innerHTML = '';
+      
+      GIFTS.forEach(g => {
+        if (data.ownedGifts && data.ownedGifts[g.id]) {
+          invGrid.innerHTML += `<div class="friend-inv-item">${g.emoji}</div>`;
+        }
+      });
+      NFTS.forEach(n => {
+        const count = data.ownedNFTs ? (data.ownedNFTs[n.id] || 0) : 0;
+        for(let i=0; i<count; i++) {
+          invGrid.innerHTML += `<div class="friend-inv-item">${n.emoji}</div>`;
+        }
+      });
+      
+      if (invGrid.innerHTML === '') invGrid.innerHTML = '<div style="grid-column:span 4; opacity:0.5;">Инвентарь пуст</div>';
+      
+      document.getElementById('friendProfileModal').classList.add('active');
+    }
+  } catch(e) {
+    showToast("Ошибка загрузки профиля");
+  }
+}
+
+window.closeFriendProfile = function() {
+  document.getElementById('friendProfileModal').classList.remove('active');
+}
+
+async function loadLeaderboard() {
+  const list = document.getElementById('leaderboardList');
+  list.innerHTML = '<div style="text-align:center; padding:20px;">Загрузка...</div>';
+  
+  try {
+    const playersRef = window.fbCollection(window.firebaseDB, "players");
+    const q = window.fbQuery(playersRef, window.fbOrderBy("accountValue", "desc"), window.fbLimit(10));
+    const querySnapshot = await window.fbGetDocs(q);
+    
+    list.innerHTML = '';
+    let rank = 1;
+    
+    querySnapshot.forEach((doc) => {
+      const data = doc.data();
+      const item = document.createElement('div');
+      item.className = 'leader-item top-' + rank;
+      if (rank > 3) item.className = 'leader-item';
+      
+      let medal = '';
+      if (rank === 1) medal = '🥇';
+      else if (rank === 2) medal = '🥈';
+      else if (rank === 3) medal = '🥉';
+      else medal = rank;
+      
+      item.innerHTML = `
+        <div class="rank">${medal}</div>
+        <div class="leader-name">${data.myId || 'Аноним'}</div>
+        <div class="leader-cost">${formatNum(data.accountValue || 0)} TON</div>
+      `;
+      list.appendChild(item);
+      rank++;
+    });
+    
+    if (list.innerHTML === '') list.innerHTML = '<div style="text-align:center; padding:20px;">Пока нет игроков</div>';
+    
+  } catch(e) {
+    console.error(e);
+    list.innerHTML = '<div style="text-align:center; padding:20px; color:#ff6b6b;">Ошибка загрузки</div>';
+  }
 }
 
 function canClaimDaily() {
-  const now = Date.now();
-  const last = state.lastClaimTime || 0;
-  return (now - last) >= 24 * 60 * 60 * 1000;
+  const now = new Date();
+  const ekbTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Yekaterinburg"}));
+  const currentHour = ekbTime.getHours();
+  const currentDate = ekbTime.toDateString();
+  const lastClaimTime = state.lastClaimTime || 0;
+  const lastClaimDate = new Date(lastClaimTime).toDateString();
+  if (lastClaimDate !== currentDate && currentHour >= 12) return true;
+  return false;
 }
 
 function updateDailyButtonState() {
   const btn = document.getElementById('calendarBtn');
-  if (canClaimDaily()) {
-    btn.classList.add('has-bonus');
-  } else {
-    btn.classList.remove('has-bonus');
-  }
+  if (canClaimDaily()) btn.classList.add('has-bonus');
+  else btn.classList.remove('has-bonus');
 }
 
 function openDailyModal() {
@@ -609,13 +895,14 @@ function openDailyModal() {
     claimBtn.textContent = 'Забрать награду';
   } else {
     claimBtn.disabled = true;
-    claimBtn.textContent = 'Уже получено. Ждите 24 часа.';
+    const now = new Date();
+    const ekbTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Yekaterinburg"}));
+    if (ekbTime.getHours() < 12) claimBtn.textContent = 'Награда доступна после 12:00 (ЕКБ)';
+    else claimBtn.textContent = 'Уже получено. Ждите завтра 12:00 (ЕКБ)';
   }
 }
 
-function closeDailyModal() {
-  document.getElementById('dailyModal').classList.remove('active');
-}
+function closeDailyModal() { document.getElementById('dailyModal').classList.remove('active'); }
 
 function renderDaysGrid() {
   const grid = document.getElementById('daysGrid');
@@ -628,13 +915,9 @@ function renderDaysGrid() {
     const dayNum = index + 1;
     const card = document.createElement('div');
     card.className = 'day-card';
-    if (dayNum < currentCycleDay) {
-      card.classList.add('claimed');
-    } else if (dayNum === currentCycleDay && canClaimDaily()) {
-      card.classList.add('current');
-    } else {
-      card.classList.add('locked');
-    }
+    if (dayNum < currentCycleDay) card.classList.add('claimed');
+    else if (dayNum === currentCycleDay && canClaimDaily()) card.classList.add('current');
+    else card.classList.add('locked');
     card.innerHTML = `
       <div class="day-num">День ${dayNum}</div>
       <div class="day-icon">${reward.emoji}</div>
@@ -648,21 +931,163 @@ function claimDailyReward() {
   if (!canClaimDaily()) return;
   const rewardIndex = state.dailyStreak % 14;
   const reward = DAILY_REWARDS[rewardIndex];
-  if (reward.type === 'balance') {
-    state.balance += reward.amount;
-  } else if (reward.type === 'perClick') {
-    state.perClickLevel += reward.amount;
-  } else if (reward.type === 'auto') {
-    state.autoLevel += reward.amount;
-  } else if (reward.type === 'nft') {
-    state.ownedNFTs[reward.nftId] = (state.ownedNFTs[reward.nftId] || 0) + 1;
-  }
-  state.lastClaimTime = Date.now();
+  if (reward.type === 'balance') state.balance += reward.amount;
+  else if (reward.type === 'perClick') state.perClickLevel += reward.amount;
+  else if (reward.type === 'auto') state.autoLevel += reward.amount;
+  else if (reward.type === 'nft') state.ownedNFTs[reward.nftId] = (state.ownedNFTs[reward.nftId] || 0) + 1;
+  
+  state.lastClaimTime = Date.now(); 
   state.dailyStreak++;
-  saveState();
-  updateUI();
-  closeDailyModal();
+  saveState(); updateUI(); closeDailyModal();
   showToast(`🎉 Получено: ${reward.text}!`);
+}
+
+function getTodayDateStrMSK() {
+  const now = new Date();
+  const mskTime = new Date(now.toLocaleString("en-US", {timeZone: "Europe/Moscow"}));
+  if (mskTime.getHours() < 12) mskTime.setDate(mskTime.getDate() - 1);
+  return mskTime.toDateString();
+}
+
+function getTodayNft() {
+  const dateStr = getTodayDateStrMSK();
+  const seed = dateStr + state.myId;
+  
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = ((hash << 5) - hash) + seed.charCodeAt(i);
+    hash |= 0;
+  }
+  
+  const r = Math.abs(hash) % 100; // 0..99
+  
+  if (r < 95) {
+    const normalIndex = Math.abs(hash) % 10;
+    const n = NFTS[normalIndex];
+    return { nft: { ...n, rarity: 'Магазин дня: ' + n.rarity, cost: Math.floor(n.cost * 0.5) }, dateStr };
+  } else {
+    const index = Math.abs(hash) % DAILY_NFTS.length;
+    return { nft: DAILY_NFTS[index], dateStr };
+  }
+}
+
+window.switchNftShopTab = function(tab) {
+  document.getElementById('tab-nft-normal').classList.toggle('active', tab === 'normal');
+  document.getElementById('tab-nft-daily').classList.toggle('active', tab === 'daily');
+  document.getElementById('nftListNormal').style.display = tab === 'normal' ? 'flex' : 'none';
+  document.getElementById('nftListDaily').style.display = tab === 'daily' ? 'flex' : 'none';
+}
+
+function renderNFTsNormal() {
+  const list = document.getElementById('nftListNormal');
+  list.innerHTML = '';
+  const shopNfts = NFTS.filter(n => n.cost !== null);
+  
+  shopNfts.forEach(n => {
+    const count = state.ownedNFTs[n.id] || 0;
+    const canBuy = state.balance >= n.cost;
+    
+    const card = document.createElement('div');
+    card.className = 'card nft';
+    card.innerHTML = `
+      <div class="emoji">${n.emoji}</div>
+      <div class="info">
+        <h4>${n.name} ${count > 0 ? `<span class="count-badge">x${count}</span>` : ''}</h4>
+        <p style="color: #ffd700;">${n.rarity}</p>
+      </div>
+      <button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(n.cost)}</button>
+    `;
+    card.querySelector('.buy-btn').addEventListener('click', () => buyNFT(n));
+    list.appendChild(card);
+  });
+}
+
+function renderNFTsDaily() {
+  const list = document.getElementById('nftListDaily');
+  list.innerHTML = '';
+  
+  const todayData = getTodayNft();
+  const nft = todayData.nft;
+  const isBought = state.dailyNftPurchaseDate === todayData.dateStr;
+  const isOpened = state.lastDailyNftOpenedDate === todayData.dateStr;
+
+  if (!isOpened && !isBought) {
+    const secretBox = document.createElement('div');
+    secretBox.className = 'secret-box';
+    secretBox.onclick = () => {
+      state.lastDailyNftOpenedDate = todayData.dateStr;
+      saveState();
+      renderNFTsDaily();
+    };
+    secretBox.innerHTML = `
+      <div class="question-mark">?</div>
+      <div style="font-size:16px; font-weight:800;">Нажми, чтобы открыть</div>
+      <div style="font-size:12px; opacity:0.6; margin-top:5px;">Сегодняшний секретный NFT</div>
+    `;
+    list.appendChild(secretBox);
+    return;
+  }
+
+  const card = document.createElement('div');
+  card.className = 'card nft';
+  card.style.flexDirection = 'column';
+  card.style.padding = '20px';
+  card.style.background = 'linear-gradient(135deg, rgba(255,215,0,0.1), rgba(0,0,0,0.8))';
+  card.style.border = '2px solid #ffd700';
+  
+  const canBuy = state.balance >= nft.cost && !isBought;
+  const pic = nft.svg || nft.emoji;
+
+  card.innerHTML = `
+    <div style="width: 120px; height: 120px; margin-bottom: 15px; filter: drop-shadow(0 0 20px rgba(255,215,0,0.8)); display:flex; justify-content:center; align-items:center; font-size:70px;">
+      ${pic}
+    </div>
+    <h3 style="font-size: 20px; margin-bottom: 5px; color: #fff;">${nft.name}</h3>
+    <p style="color: #ffd700; font-weight: bold; margin-bottom: 15px;">${nft.rarity}</p>
+    <p style="font-size: 14px; margin-bottom: 20px; opacity: 0.7; text-align: center;">Персональный NFT. Обновляется в 12:00 МСК.</p>
+    
+    ${isBought 
+      ? `<button class="buy-btn max" disabled style="width:100%; padding:15px; font-size:16px;">✓ Куплено сегодня</button>`
+      : `<button class="buy-btn" ${canBuy ? '' : 'disabled'} style="width:100%; padding:15px; font-size:16px;">Купить за ◈ ${formatNum(nft.cost)}</button>`
+    }
+  `;
+  
+  if (!isBought) {
+    card.querySelector('.buy-btn').addEventListener('click', () => buyDailyNFT(nft, todayData.dateStr));
+  }
+  
+  list.appendChild(card);
+}
+
+function buyDailyNFT(nft, dateStr) {
+  if (state.balance < nft.cost) return;
+  
+  state.balance -= nft.cost;
+  
+  const uniqueId = nft.id + '_' + dateStr.replace(/\s/g, '');
+  state.ownedNFTs[uniqueId] = 1;
+  state.dailyNftPurchaseDate = dateStr;
+  
+  saveState(); updateUI(); playClickSound();
+  showToast(`🌟 Куплен NFT дня: ${nft.name}!`);
+}
+
+let audioCtx = null;
+function playClickSound() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc1 = audioCtx.createOscillator();
+    const gain1 = audioCtx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(200, now);
+    osc1.frequency.exponentialRampToValueAtTime(100, now + 0.15);
+    gain1.gain.setValueAtTime(0.5, now);
+    gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+    osc1.connect(gain1); gain1.connect(audioCtx.destination);
+    osc1.start(now); osc1.stop(now + 0.15);
+  } catch (e) {}
 }
 
 const coin = document.getElementById('coin');
@@ -672,8 +1097,7 @@ function spawnFloatingText(x, y, text) {
   const el = document.createElement('div');
   el.className = 'float-text';
   el.textContent = text;
-  el.style.left = x + 'px';
-  el.style.top = y + 'px';
+  el.style.left = x + 'px'; el.style.top = y + 'px';
   clickerZone.appendChild(el);
   setTimeout(() => el.remove(), 900);
 }
@@ -684,8 +1108,7 @@ function spawnSparks(x, y) {
     s.className = 'spark';
     const angle = Math.random() * Math.PI * 2;
     const dist = 40 + Math.random() * 60;
-    s.style.left = x + 'px';
-    s.style.top = y + 'px';
+    s.style.left = x + 'px'; s.style.top = y + 'px';
     s.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
     s.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
     clickerZone.appendChild(s);
@@ -701,13 +1124,8 @@ function handleClick(e) {
   playClickSound();
   const rect = clickerZone.getBoundingClientRect();
   let x, y;
-  if (e.touches) {
-    x = e.touches[0].clientX - rect.left;
-    y = e.touches[0].clientY - rect.top;
-  } else {
-    x = e.clientX - rect.left;
-    y = e.clientY - rect.top;
-  }
+  if (e.touches) { x = e.touches[0].clientX - rect.left; y = e.touches[0].clientY - rect.top; }
+  else { x = e.clientX - rect.left; y = e.clientY - rect.top; }
   spawnFloatingText(x - 20, y - 20, '+' + formatNum(gain));
   spawnSparks(x, y);
   updateUI();
@@ -738,11 +1156,8 @@ function renderUpgrades() {
     card.className = 'card';
     
     let btnHtml = '';
-    if (isMax) {
-      btnHtml = `<button class="buy-btn max" disabled>МАКС</button>`;
-    } else {
-      btnHtml = `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(cost)}</button>`;
-    }
+    if (isMax) btnHtml = `<button class="buy-btn max" disabled>МАКС</button>`;
+    else btnHtml = `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(cost)}</button>`;
 
     card.innerHTML = `
       <div class="emoji">${u.emoji}</div>
@@ -752,10 +1167,7 @@ function renderUpgrades() {
       </div>
       ${btnHtml}
     `;
-    
-    if (!isMax) {
-      card.querySelector('.buy-btn').addEventListener('click', () => buyUpgrade(u));
-    }
+    if (!isMax) card.querySelector('.buy-btn').addEventListener('click', () => buyUpgrade(u));
     list.appendChild(card);
   });
 }
@@ -763,15 +1175,11 @@ function renderUpgrades() {
 function buyUpgrade(u) {
   const lvl = state[u.levelKey];
   if (lvl >= u.maxLevel) return;
-  
   const cost = upgradeCost(u);
   if (state.balance < cost) return;
-  
   state.balance -= cost;
   state[u.levelKey]++;
-  saveState();
-  updateUI();
-  playClickSound();
+  saveState(); updateUI(); playClickSound();
   showToast(`${u.emoji} ${u.name} улучшен до ур.${state[u.levelKey]}!`);
 }
 
@@ -786,11 +1194,8 @@ function renderGifts() {
     card.className = 'card' + (owned ? ' owned' : '');
     
     let btnHtml = '';
-    if (owned) {
-      btnHtml = `<span class="owned-tag" style="color:#5ee0ff;">✓ В коллекции</span>`;
-    } else {
-      btnHtml = `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>`;
-    }
+    if (owned) btnHtml = `<span class="owned-tag" style="color:#5ee0ff;">✓ В коллекции</span>`;
+    else btnHtml = `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>`;
 
     card.innerHTML = `
       <div class="emoji">${g.emoji}</div>
@@ -800,10 +1205,7 @@ function renderGifts() {
       </div>
       ${btnHtml}
     `;
-    
-    if (!owned) {
-      card.querySelector('.buy-btn').addEventListener('click', () => buyGift(g));
-    }
+    if (!owned) card.querySelector('.buy-btn').addEventListener('click', () => buyGift(g));
     list.appendChild(card);
   });
 }
@@ -811,51 +1213,18 @@ function renderGifts() {
 function buyGift(g) {
   if (state.ownedGifts[g.id]) return;
   if (state.balance < g.cost) return;
-  
   state.balance -= g.cost;
   state.ownedGifts[g.id] = 1;
-  saveState();
-  updateUI();
-  playClickSound();
+  saveState(); updateUI(); playClickSound();
   showToast(`🎉 Подарок «${g.name}» добавлен в коллекцию!`);
-}
-
-function renderNFTs() {
-  const list = document.getElementById('nftList');
-  list.innerHTML = '';
-  
-  const shopNfts = NFTS.filter(n => n.cost !== null);
-  
-  shopNfts.forEach(n => {
-    const count = state.ownedNFTs[n.id] || 0;
-    const canBuy = state.balance >= n.cost;
-    
-    const card = document.createElement('div');
-    card.className = 'card nft';
-    
-    card.innerHTML = `
-      <div class="emoji">${n.emoji}</div>
-      <div class="info">
-        <h4>${n.name} ${count > 0 ? `<span class="count-badge">x${count}</span>` : ''}</h4>
-        <p style="color: #ffd700;">${n.rarity}</p>
-      </div>
-      <button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(n.cost)}</button>
-    `;
-    
-    card.querySelector('.buy-btn').addEventListener('click', () => buyNFT(n));
-    list.appendChild(card);
-  });
 }
 
 function buyNFT(n) {
   if (n.cost === null) return;
   if (state.balance < n.cost) return;
-  
   state.balance -= n.cost;
   state.ownedNFTs[n.id] = (state.ownedNFTs[n.id] || 0) + 1;
-  saveState();
-  updateUI();
-  playClickSound();
+  saveState(); updateUI(); playClickSound();
   showToast(`💎 Куплено NFT: ${n.emoji} ${n.name} (x${state.ownedNFTs[n.id]})!`);
 }
 
@@ -891,20 +1260,34 @@ function renderInventory() {
   gridNft.innerHTML = '';
   let hasNft = false;
   
+  const ownedNfts = [];
   NFTS.forEach(n => {
     const count = state.ownedNFTs[n.id] || 0;
-    if (count > 0) {
-      hasNft = true;
-      const item = document.createElement('div');
-      item.className = 'inv-item nft';
-      item.innerHTML = `
-        <div class="badge gold">₸</div>
-        <div class="emoji">${n.emoji}</div>
-        <div class="name">${n.name}</div>
-        ${count > 1 ? `<div class="count">x${count}</div>` : ''}
-      `;
-      gridNft.appendChild(item);
+    for(let i=0; i<count; i++) ownedNfts.push(n);
+  });
+  
+  Object.keys(state.ownedNFTs).forEach(id => {
+    if (id.startsWith('daily_')) {
+      const baseId = id.substring(0, id.indexOf('_', 6));
+      const nftTemplate = DAILY_NFTS.find(d => d.id === baseId) || NFTS.find(n => n.id === baseId);
+      if (nftTemplate) {
+        ownedNfts.push({ ...nftTemplate, emoji: nftTemplate.svg || nftTemplate.emoji, cost: nftTemplate.cost });
+      }
     }
+  });
+  
+  ownedNfts.sort((a, b) => (b.cost || 999999999) - (a.cost || 999999999));
+
+  ownedNfts.forEach(n => {
+    hasNft = true;
+    const item = document.createElement('div');
+    item.className = 'inv-item nft';
+    item.innerHTML = `
+      <div class="badge gold">₸</div>
+      <div class="emoji">${n.emoji}</div>
+      <div class="name">${n.name}</div>
+    `;
+    gridNft.appendChild(item);
   });
   
   if (!hasNft) gridNft.innerHTML = '<div class="inv-empty">У тебя пока нет NFT. Собери коллекцию!</div>';
@@ -929,7 +1312,6 @@ function showToast(msg) {
 }
 
 let pendingOfflineReward = 0;
-
 function checkOfflineEarnings() {
   const now = Date.now();
   const lastPlayed = state.lastPlayedTime || now;
@@ -940,7 +1322,6 @@ function checkOfflineEarnings() {
     const cycles = Math.floor(diffMinutes / 5);
     const incomePerCycle = calcPerSecond();
     pendingOfflineReward = cycles * incomePerCycle;
-
     if (pendingOfflineReward > 0) {
       document.getElementById('offlineTime').textContent = `Тебя не было ${diffMinutes} минут`;
       document.getElementById('offlineAmount').textContent = `+${formatNum(pendingOfflineReward)} TON`;
@@ -955,8 +1336,7 @@ window.claimOfflineEarnings = function() {
   if (pendingOfflineReward > 0) {
     state.balance += pendingOfflineReward;
     pendingOfflineReward = 0;
-    saveState();
-    updateUI();
+    saveState(); updateUI();
     showToast("🎉 Офлайн-доход зачислен на баланс!");
   }
   document.getElementById('offlineModal').classList.remove('active');
@@ -975,8 +1355,7 @@ document.addEventListener('visibilitychange', () => {
 
 async function loadCloud() {
   if (!window.firebaseDB) {
-    updateUI();
-    checkOfflineEarnings();
+    updateUI(); checkOfflineEarnings();
     return;
   }
   try {
@@ -994,6 +1373,7 @@ async function loadCloud() {
         oldArr.forEach(id => { cloudData.ownedNFTs[id] = 1; });
       }
       state = { ...DEFAULT_STATE, ...cloudData };
+      if (!state.myId) state.myId = 'TON-' + Math.random().toString(36).substr(2, 4).toUpperCase();
       console.log("Загружено из облака:", state);
     }
   } catch(e) { console.error("Ошибка загрузки:", e); }
@@ -1002,46 +1382,9 @@ async function loadCloud() {
   checkOfflineEarnings();
   
   if (canClaimDaily()) {
-    setTimeout(() => {
-      openDailyModal();
-    }, 1000);
+    setTimeout(() => { openDailyModal(); }, 1000);
   }
 }
-
-window.manualLoad = async function() {
-  const loadIcon = document.getElementById('loadIcon');
-  loadIcon.classList.add('spin');
-  if (!window.firebaseDB) {
-    alert("Firebase не загрузился!");
-    loadIcon.classList.remove('spin');
-    return;
-  }
-  try {
-    const snap = await window.fbGetDoc(window.fbDoc(window.firebaseDB, "players", playerId));
-    if (snap.exists()) {
-      let cloudData = snap.data();
-      if (Array.isArray(cloudData.ownedGifts)) {
-        const oldArr = cloudData.ownedGifts;
-        cloudData.ownedGifts = {};
-        oldArr.forEach(id => { cloudData.ownedGifts[id] = 1; });
-      }
-      if (Array.isArray(cloudData.ownedNFTs)) {
-        const oldArr = cloudData.ownedNFTs;
-        cloudData.ownedNFTs = {};
-        oldArr.forEach(id => { cloudData.ownedNFTs[id] = 1; });
-      }
-      state = { ...DEFAULT_STATE, ...cloudData };
-      updateUI();
-      showToast("✅ Данные загружены из облака!");
-    } else {
-      showToast("❌ В облаке нет сохранений.");
-    }
-  } catch(e) {
-    showToast("Ошибка: " + e.message);
-  } finally {
-    loadIcon.classList.remove('spin');
-  }
-};
 
 loadCloud();
 </script>
