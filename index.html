@@ -44,8 +44,17 @@
     width: 8px; height: 8px; background: #ff3b30;
     border-radius: 50%; border: 2px solid #030812;
   }
+  .balance-wrap { display: flex; align-items: center; gap: 6px; }
   .balance-box { border-radius: 20px; padding: 6px 12px; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); }
   .balance-box .ton-icon { color: #5ee0ff; font-size: 16px; }
+  .plus-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #5ee0ff, #7c4dff);
+    border: none; color: #fff; font-size: 22px; font-weight: 900;
+    line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 15px rgba(94, 224, 255, 0.5); transition: transform 0.1s; padding-bottom: 3px;
+  }
+  .plus-btn:active { transform: scale(0.85); }
   .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; flex-shrink: 0; }
   .stat-card { background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); border-radius: 14px; padding: 10px; text-align: center; backdrop-filter: blur(16px); }
   .stat-card .label { font-size: 11px; opacity: 0.7; text-transform: uppercase; }
@@ -78,6 +87,11 @@
   .panel.active { display: flex; }
   .panel-title { font-size: 18px; font-weight: 800; margin: 6px 0; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
   .panel-title small { font-size: 12px; opacity: 0.6; font-weight: 400; display: block; }
+
+  #upgradesList, #giftsList, #nftListNormal, #nftListDaily {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
   .card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1); background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
   .card:active { transform: scale(0.96); }
   .card .emoji { font-size: 32px; width: 44px; text-align: center; flex-shrink: 0; display: flex; justify-content: center; align-items: center; }
@@ -89,7 +103,17 @@
   .card .buy-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; transform: none; }
   .card .buy-btn.max { background: #ffd700; color: #000; font-weight: 900; cursor: default; }
   .count-badge { background: rgba(94, 224, 255, 0.2); color: #5ee0ff; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; margin-left: 8px; }
-  .nft-card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 215, 0, 0.4); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; position: relative; overflow: hidden; transition: transform 0.1s; }
+
+  .nft-card {
+    border-radius: 16px; padding: 14px;
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(15, 25, 45, 0.6);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(16px); flex-shrink: 0;
+    position: relative; overflow: hidden;
+    transition: transform 0.1s;
+  }
   .nft-card:active { transform: scale(0.96); }
   .nft-card::before { content: 'КОЛЛЕКЦИЯ'; position: absolute; top: 4px; right: 8px; font-size: 9px; font-weight: 900; color: #ffd700; letter-spacing: 1px; }
   .nft-card .emoji { font-size: 40px; width: 54px; text-align: center; flex-shrink: 0; display: flex; justify-content: center; align-items: center; }
@@ -99,6 +123,7 @@
   .nft-card .buy-btn { background: linear-gradient(135deg, #ffd700, #ff8c00); border: none; color: #000; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; transition: transform 0.1s; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
   .nft-card .buy-btn:active { transform: scale(0.9); }
   .nft-card .buy-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; transform: none; }
+
   .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #5ee0ff; color: #030812; padding: 12px 22px; border-radius: 30px; font-weight: 800; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); opacity: 0; transition: all 0.3s ease; z-index: 1000; pointer-events: none; }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   .spark { position: absolute; width: 8px; height: 8px; background: #8af0ff; border-radius: 50%; pointer-events: none; animation: spark 0.6s ease-out forwards; z-index: 99; box-shadow: 0 0 15px #5ee0ff; }
@@ -183,13 +208,50 @@
   .rebirth-btn:active { transform: scale(0.95); }
   .rebirth-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; transform: none; }
   .rebirth-box .next-nft { font-size: 13px; margin-top: 12px; opacity: 0.9; }
-  .rebirth-box .next-nft .nft-preview { font-size: 40px; margin: 8px 0; width: 80px; height: 80px; display:flex; justify-content:center; align-items:center; margin: 8px auto; }
+  .rebirth-box .next-nft .nft-preview { font-size: 40px; margin: 8px 0; width: 90px; height: 90px; display:flex; justify-content:center; align-items:center; margin: 8px auto; }
   .nick-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
   .nick-row input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 10px 14px; color: #fff; font-size: 15px; outline: none; font-weight: 600; }
   .nick-row button { background: linear-gradient(135deg, #5ee0ff, #0088cc); color: #000; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 14px; }
   .nick-row button:active { transform: scale(0.95); }
   .warn-checkbox { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px; cursor: pointer; font-size: 14px; }
   .warn-checkbox input { width: 18px; height: 18px; accent-color: #ffd700; cursor: pointer; }
+
+  /* ===== БУСТЫ ===== */
+  .boost-active-banner {
+    background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(0,0,0,0.4));
+    border: 1px solid #ffd700; border-radius: 14px; padding: 12px;
+    margin-bottom: 15px; color: #ffd700; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .boost-item {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 12px; margin-bottom: 10px; transition: transform 0.1s;
+  }
+  .boost-item:active { transform: scale(0.97); }
+  .boost-item .emoji { font-size: 32px; flex-shrink: 0; }
+  .boost-item .info { flex: 1; text-align: left; }
+  .boost-item .info h4 { font-size: 15px; margin-bottom: 2px; }
+  .boost-item .info p { font-size: 12px; opacity: 0.65; }
+  .boost-item .price-btn {
+    background: linear-gradient(135deg, #5ee0ff, #7c4dff); border: none; color: #fff;
+    font-weight: 800; font-size: 14px; padding: 10px 14px; border-radius: 12px;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+  .boost-item .price-btn:active { transform: scale(0.92); }
+  .boost-item .price-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; }
+  .boost-item .price-btn.owned { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; cursor: default; }
+
+  /* Плавные анимации для перерожденческих NFT */
+  @keyframes gentleFloat { 0%, 100% { transform: translateY(0) rotateY(0deg) rotateX(0deg); } 25% { transform: translateY(-1.5px) rotateY(1deg) rotateX(-0.5deg); } 50% { transform: translateY(0) rotateY(0deg) rotateX(0deg); } 75% { transform: translateY(-1.5px) rotateY(-1deg) rotateX(0.5deg); } }
+  @keyframes gentlePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.015); } }
+  @keyframes gentleFlicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
+  @keyframes verySlowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes gentleSway { 0%, 100% { transform: rotate(-0.5deg); } 50% { transform: rotate(0.5deg); } }
+  .anim-pulse { animation: gentlePulse 20s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  .anim-flicker { animation: gentleFlicker 15s ease-in-out infinite; }
+  .anim-spin { animation: verySlowSpin 180s linear infinite; transform-origin: center; transform-box: fill-box; }
+  .anim-sway { animation: gentleSway 30s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 </style>
 </head>
 <body>
@@ -206,9 +268,12 @@
       <div class="icon-btn" onclick="openPanel('leaderboard')" style="font-size:16px;">🏆</div>
       <div class="icon-btn calendar-btn" id="calendarBtn" onclick="openDailyModal()">📅</div>
       <div class="icon-btn" onclick="switchToInventory()">🎒</div>
-      <div class="balance-box">
-        <span class="ton-icon">◈</span>
-        <span id="balance">0</span>
+      <div class="balance-wrap">
+        <div class="balance-box">
+          <span class="ton-icon">◈</span>
+          <span id="balance">0</span>
+        </div>
+        <button class="plus-btn" onclick="openBoostModal()">+</button>
       </div>
     </div>
   </div>
@@ -374,6 +439,16 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="boostModal">
+  <div class="modal-content" style="border-color:#5ee0ff;">
+    <button class="modal-close" onclick="closeBoostModal()">×</button>
+    <div class="modal-title" style="color:#5ee0ff;">👑 Бусты дохода</div>
+    <div class="modal-subtitle">×1.5 к базовому доходу</div>
+    <div id="boostActiveBanner"></div>
+    <div id="boostList"></div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="warningModal">
   <div class="modal-content" style="border-color:#ffd700;">
     <div class="modal-title" style="color:#ffd700;">⚠️ Важно знать</div>
@@ -435,370 +510,627 @@ const MAX_REBIRTHS = 5;
 const REBIRTH_MULT_PER = 0.5;
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
 
-// ===== NFT за перерождения =====
+const BOOST_PRICES = { week: 20, month: 50, forever: 100 };
+const BOOST_INFO = {
+  week:    { emoji: '⚡', name: '×1.5 на неделю',  desc: '7 дней' },
+  month:   { emoji: '🔥', name: '×1.5 на месяц',   desc: '30 дней' },
+  forever: { emoji: '👑', name: '×1.5 навсегда',   desc: 'постоянно' },
+};
+
+// ===== NFT ЗА ПЕРЕРОЖДЕНИЯ =====
 const REBIRTH_NFTS = [
   {
     id: 'rebirth_phoenix', name: 'Феникс', emoji: '🔥', rarity: 'Перерождение I',
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow: visible;">
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="phxBody" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="25%" stop-color="#FFEB3B"/><stop offset="55%" stop-color="#FF9800"/><stop offset="85%" stop-color="#E65100"/><stop offset="100%" stop-color="#4A1200"/></radialGradient>
-        <linearGradient id="phxWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFEB3B"/><stop offset="50%" stop-color="#FF5722"/><stop offset="100%" stop-color="#7B1100"/></linearGradient>
-        <radialGradient id="phxCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFF176"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
-        <filter id="phxGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <filter id="phxBlur"><feGaussianBlur stdDeviation="1.2"/></filter>
+        <radialGradient id="phBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#3a1a00"/><stop offset="50%" stop-color="#1a0800"/><stop offset="100%" stop-color="#050200"/></radialGradient>
+        <radialGradient id="phGlow2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF9800" stop-opacity="0.65"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
+        <radialGradient id="phBody" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="18%" stop-color="#FFEB3B"/><stop offset="40%" stop-color="#FFC107"/><stop offset="65%" stop-color="#FF9800"/><stop offset="85%" stop-color="#FF5722"/><stop offset="100%" stop-color="#8B2500"/></radialGradient>
+        <linearGradient id="phWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="30%" stop-color="#FFC107"/><stop offset="70%" stop-color="#FF9800"/><stop offset="100%" stop-color="#E65100"/></linearGradient>
+        <linearGradient id="phWingLow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF9800"/><stop offset="50%" stop-color="#FF5722"/><stop offset="100%" stop-color="#8B2500"/></linearGradient>
+        <radialGradient id="phCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFF176"/><stop offset="70%" stop-color="#FF9800" stop-opacity="0.7"/><stop offset="100%" stop-color="#FF5722" stop-opacity="0"/></radialGradient>
+        <linearGradient id="phTail" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFB300"/><stop offset="50%" stop-color="#FF5722"/><stop offset="100%" stop-color="#6D1100"/></linearGradient>
+        <filter id="phStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="phSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
       </defs>
-      <g filter="url(#phxGlow)">
-        <ellipse cx="50" cy="55" rx="35" ry="30" fill="#FF5722" opacity="0.25" filter="url(#phxBlur)"/>
-        <path d="M50 88 Q38 78 32 68 Q42 74 46 82 Q40 72 40 62 Q48 72 50 80 Q52 72 60 62 Q60 72 54 82 Q58 74 68 68 Q62 78 50 88 Z" fill="url(#phxWing)" opacity="0.9"/>
-        <path d="M50 45 Q25 30 12 42 Q18 50 28 52 Q20 55 15 62 Q25 62 32 60 Q25 68 22 75 Q35 72 42 62 Z" fill="url(#phxWing)" stroke="#FFD700" stroke-width="0.8"/>
-        <path d="M50 45 Q75 30 88 42 Q82 50 72 52 Q80 55 85 62 Q75 62 68 60 Q75 68 78 75 Q65 72 58 62 Z" fill="url(#phxWing)" stroke="#FFD700" stroke-width="0.8"/>
-        <path d="M50 20 Q30 25 28 45 Q28 60 35 72 Q42 82 50 86 Q58 82 65 72 Q72 60 72 45 Q70 25 50 20 Z" fill="url(#phxBody)" stroke="#FFD700" stroke-width="1.2"/>
-        <path d="M42 45 Q50 52 58 45" fill="none" stroke="#B71C1C" stroke-width="1" opacity="0.6"/>
-        <path d="M40 55 Q50 63 60 55" fill="none" stroke="#B71C1C" stroke-width="1" opacity="0.6"/>
-        <path d="M42 65 Q50 72 58 65" fill="none" stroke="#B71C1C" stroke-width="1" opacity="0.6"/>
-        <circle cx="50" cy="52" r="12" fill="url(#phxCore)" opacity="0.9"/>
-        <circle cx="50" cy="52" r="6" fill="#FFFFFF" opacity="0.7"/>
-        <ellipse cx="42" cy="40" rx="3.5" ry="4" fill="#1A0000"/>
-        <ellipse cx="58" cy="40" rx="3.5" ry="4" fill="#1A0000"/>
-        <circle cx="42" cy="40" r="1.8" fill="#FFEB3B"/>
-        <circle cx="58" cy="40" r="1.8" fill="#FFEB3B"/>
-        <circle cx="42.5" cy="39" r="0.7" fill="#FFF"/>
-        <circle cx="58.5" cy="39" r="0.7" fill="#FFF"/>
-        <path d="M46 48 L50 56 L54 48 Q50 50 46 48 Z" fill="#FFC107" stroke="#B71C1C" stroke-width="0.5"/>
-        <path d="M44 22 Q42 12 46 8 Q48 16 48 20 Z" fill="#FFEB3B" stroke="#FF6F00" stroke-width="0.6"/>
-        <path d="M48 20 Q48 8 50 3 Q52 8 52 20 Z" fill="#FFC107" stroke="#FF6F00" stroke-width="0.6"/>
-        <path d="M52 20 Q54 10 58 6 Q56 14 56 22 Z" fill="#FFEB3B" stroke="#FF6F00" stroke-width="0.6"/>
-        <circle cx="20" cy="30" r="1.2" fill="#FFEB3B"/>
-        <circle cx="82" cy="28" r="1.5" fill="#FFEB3B"/>
-        <circle cx="15" cy="55" r="1" fill="#FF9800"/>
-        <circle cx="85" cy="58" r="1.2" fill="#FF9800"/>
-        <circle cx="50" cy="8" r="1.5" fill="#FFFFFF"/>
-        <circle cx="35" cy="18" r="0.8" fill="#FFF176"/>
-        <circle cx="65" cy="16" r="0.8" fill="#FFF176"/>
+      <rect width="200" height="200" fill="url(#phBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#phGlow2)"/>
+      <g opacity="0.25" class="anim-spin"><path d="M100 100 L-10 -10 M100 100 L210 -10 M100 100 L-10 210 M100 100 L210 210 M100 100 L-30 100 M100 100 L230 100 M100 100 L100 -30 M100 100 L100 230" stroke="#FFD54F" stroke-width="1.5"/></g>
+      <ellipse cx="100" cy="192" rx="45" ry="6" fill="#000" opacity="0.6" filter="url(#phSoft)"/>
+      <g filter="url(#phStrong)" class="anim-sway">
+        <path d="M100 98 Q48 48 8 62 Q20 88 45 94 Q18 104 5 128 Q42 130 68 112 Q48 144 42 174 Q80 162 94 118 Z" fill="url(#phWing)" stroke="#FFF8DC" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M100 98 Q152 48 192 62 Q180 88 155 94 Q182 104 195 128 Q158 130 132 112 Q152 144 158 174 Q120 162 106 118 Z" fill="url(#phWing)" stroke="#FFF8DC" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M40 78 Q58 68 78 76" fill="none" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+        <path d="M34 104 Q54 94 76 98" fill="none" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+        <path d="M160 78 Q142 68 122 76" fill="none" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+        <path d="M166 104 Q146 94 124 98" fill="none" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+      </g>
+      <g filter="url(#phStrong)" class="anim-sway">
+        <path d="M98 122 Q66 138 48 166 Q62 172 74 158 Q86 144 100 134 Z" fill="url(#phWingLow)" stroke="#FFD54F" stroke-width="1.5"/>
+        <path d="M102 122 Q134 138 152 166 Q138 172 126 158 Q114 144 100 134 Z" fill="url(#phWingLow)" stroke="#FFD54F" stroke-width="1.5"/>
+      </g>
+      <g filter="url(#phStrong)">
+        <path d="M100 158 Q94 176 88 192 Q96 184 100 170 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1.2"/>
+        <path d="M100 158 Q98 178 98 194 Q102 178 102 170 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1.2"/>
+        <path d="M100 158 Q106 178 112 192 Q104 184 100 170 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1.2"/>
+        <path d="M100 160 Q82 172 70 180 Q82 176 94 166 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1"/>
+        <path d="M100 160 Q118 172 130 180 Q118 176 106 166 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1"/>
+      </g>
+      <g filter="url(#phStrong)">
+        <path d="M100 40 Q72 48 68 86 Q68 118 82 144 Q92 160 100 164 Q108 160 118 144 Q132 118 132 86 Q128 48 100 40 Z" fill="url(#phBody)" stroke="#FFF8DC" stroke-width="2.2"/>
+        <path d="M82 100 Q100 114 118 100" fill="none" stroke="#8B2500" stroke-width="1.5" opacity="0.5"/>
+        <path d="M78 120 Q100 134 122 120" fill="none" stroke="#8B2500" stroke-width="1.5" opacity="0.5"/>
+        <path d="M82 140 Q100 152 118 140" fill="none" stroke="#8B2500" stroke-width="1.5" opacity="0.5"/>
+      </g>
+      <circle cx="100" cy="112" r="24" fill="url(#phCore)" opacity="0.95" class="anim-pulse"/>
+      <circle cx="100" cy="112" r="11" fill="#FFFFFF" opacity="0.9"/>
+      <g filter="url(#phStrong)">
+        <path d="M84 42 Q76 14 86 2 Q94 24 96 40 Z" fill="#FFEB3B" stroke="#FF6F00" stroke-width="1.2"/>
+        <path d="M96 40 Q96 8 100 -4 Q104 8 104 40 Z" fill="#FFD54F" stroke="#FF6F00" stroke-width="1.2"/>
+        <path d="M104 42 Q112 18 120 6 Q116 28 116 44 Z" fill="#FFEB3B" stroke="#FF6F00" stroke-width="1.2"/>
+      </g>
+      <ellipse cx="84" cy="78" rx="8" ry="10" fill="#1A0000"/>
+      <ellipse cx="116" cy="78" rx="8" ry="10" fill="#1A0000"/>
+      <ellipse cx="84" cy="78" rx="5" ry="7" fill="#FFEB3B" class="anim-pulse"/>
+      <ellipse cx="116" cy="78" rx="5" ry="7" fill="#FFEB3B" class="anim-pulse"/>
+      <circle cx="82" cy="75" r="2.2" fill="#FFF"/>
+      <circle cx="114" cy="75" r="2.2" fill="#FFF"/>
+      <path d="M94 92 L100 110 L106 92 Q100 96 94 92 Z" fill="#FFC107" stroke="#8B2500" stroke-width="1.2"/>
+      <g filter="url(#phSoft)" class="anim-flicker">
+        <circle cx="34" cy="46" r="4" fill="#FFF176"/>
+        <circle cx="166" cy="42" r="5" fill="#FFF176"/>
+        <circle cx="22" cy="105" r="3.5" fill="#FFC107"/>
+        <circle cx="178" cy="112" r="4" fill="#FFC107"/>
+        <circle cx="100" cy="8" r="4" fill="#FFFFFF"/>
+        <circle cx="64" cy="22" r="2.5" fill="#FFF176"/>
+        <circle cx="136" cy="20" r="2.5" fill="#FFF176"/>
       </g>
     </svg>`
   },
   {
     id: 'rebirth_void_dragon', name: 'Дракон Пустоты', emoji: '🌑', rarity: 'Перерождение II',
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow: visible;">
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="vdBody" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#B388FF"/><stop offset="35%" stop-color="#7C4DFF"/><stop offset="70%" stop-color="#4A148C"/><stop offset="100%" stop-color="#12002E"/></radialGradient>
-        <linearGradient id="vdWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E040FB"/><stop offset="50%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#1A0033"/></linearGradient>
-        <radialGradient id="vdCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E040FB"/><stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/></radialGradient>
-        <filter id="vdGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="drBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#2a0e5e"/><stop offset="50%" stop-color="#12022e"/><stop offset="100%" stop-color="#05000d"/></radialGradient>
+        <radialGradient id="drAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#B388FF" stop-opacity="0.6"/><stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/></radialGradient>
+        <radialGradient id="drBody" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="18%" stop-color="#D1A3FF"/><stop offset="40%" stop-color="#7C4DFF"/><stop offset="70%" stop-color="#4A148C"/><stop offset="100%" stop-color="#12002E"/></radialGradient>
+        <linearGradient id="drWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D1A3FF"/><stop offset="35%" stop-color="#7C4DFF"/><stop offset="75%" stop-color="#4A148C"/><stop offset="100%" stop-color="#1A0033"/></linearGradient>
+        <linearGradient id="drWingBack" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7C4DFF"/><stop offset="55%" stop-color="#4A148C"/><stop offset="100%" stop-color="#0d001a"/></linearGradient>
+        <radialGradient id="drCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E040FB"/><stop offset="70%" stop-color="#7C4DFF" stop-opacity="0.6"/><stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/></radialGradient>
+        <filter id="drSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+        <filter id="drStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <g filter="url(#vdGlow)">
-        <ellipse cx="50" cy="55" rx="42" ry="38" fill="#1A0033" opacity="0.6"/>
-        <ellipse cx="50" cy="55" rx="30" ry="26" fill="#4A148C" opacity="0.4"/>
-        <path d="M50 45 Q20 25 8 35 Q12 45 20 48 Q12 52 6 60 Q18 62 28 58 Q20 68 16 78 Q32 74 40 62 Z" fill="url(#vdWing)" stroke="#E040FB" stroke-width="0.8"/>
-        <path d="M50 45 Q80 25 92 35 Q88 45 80 48 Q88 52 94 60 Q82 62 72 58 Q80 68 84 78 Q68 74 60 62 Z" fill="url(#vdWing)" stroke="#E040FB" stroke-width="0.8"/>
-        <path d="M35 22 Q30 8 38 3 Q40 12 42 20 Z" fill="#2A004F" stroke="#E040FB" stroke-width="0.8"/>
-        <path d="M65 22 Q70 8 62 3 Q60 12 58 20 Z" fill="#2A004F" stroke="#E040FB" stroke-width="0.8"/>
-        <path d="M50 16 Q32 20 30 40 Q30 55 38 65 Q44 72 50 75 Q56 72 62 65 Q70 55 70 40 Q68 20 50 16 Z" fill="url(#vdBody)" stroke="#E040FB" stroke-width="1.2"/>
-        <path d="M40 45 Q50 50 60 45" fill="none" stroke="#E040FB" stroke-width="0.8" opacity="0.5"/>
-        <path d="M38 55 Q50 60 62 55" fill="none" stroke="#E040FB" stroke-width="0.8" opacity="0.5"/>
-        <path d="M40 65 Q50 70 60 65" fill="none" stroke="#E040FB" stroke-width="0.8" opacity="0.5"/>
-        <ellipse cx="42" cy="42" rx="4" ry="5" fill="#000"/>
-        <ellipse cx="58" cy="42" rx="4" ry="5" fill="#000"/>
-        <ellipse cx="42" cy="42" rx="2.5" ry="3.5" fill="#FF00FF"/>
-        <ellipse cx="58" cy="42" rx="2.5" ry="3.5" fill="#FF00FF"/>
-        <circle cx="42" cy="41" r="1" fill="#FFF"/>
-        <circle cx="58" cy="41" r="1" fill="#FFF"/>
-        <polygon points="50,58 46,68 54,68" fill="url(#vdCore)"/>
-        <polygon points="50,58 47,66 53,66" fill="#FFFFFF" opacity="0.7"/>
-        <path d="M44 76 Q50 82 56 76" fill="none" stroke="#E040FB" stroke-width="1.2"/>
-        <circle cx="50" cy="80" r="1.5" fill="#FF00FF"/>
-        <circle cx="15" cy="25" r="1.2" fill="#E040FB"/>
-        <circle cx="85" cy="22" r="1.5" fill="#E040FB"/>
-        <circle cx="10" cy="55" r="1" fill="#B388FF"/>
-        <circle cx="90" cy="58" r="1.2" fill="#B388FF"/>
-        <circle cx="50" cy="5" r="1.5" fill="#FFFFFF"/>
-        <circle cx="28" cy="12" r="0.8" fill="#B388FF"/>
-        <circle cx="72" cy="10" r="0.8" fill="#B388FF"/>
-        <circle cx="50" cy="95" r="1" fill="#E040FB"/>
+      <rect width="200" height="200" fill="url(#drBg)"/>
+      <g fill="#E1BEE7" class="anim-flicker">
+        <circle cx="20" cy="26" r="1.5" opacity="0.7"/><circle cx="180" cy="20" r="2" opacity="0.8"/>
+        <circle cx="14" cy="88" r="1.2" opacity="0.6"/><circle cx="188" cy="94" r="1.6" opacity="0.7"/>
+        <circle cx="28" cy="172" r="1.2" opacity="0.6"/><circle cx="172" cy="176" r="1.8" opacity="0.7"/>
+        <circle cx="100" cy="6" r="2.2" opacity="0.9"/>
       </g>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#drAura)"/>
+      <ellipse cx="100" cy="192" rx="60" ry="7" fill="#000" opacity="0.6" filter="url(#drSoft)"/>
+      <g filter="url(#drStrong)" class="anim-sway">
+        <path d="M100 88 Q45 30 -8 55 Q10 82 35 90 Q10 102 -8 130 Q28 132 55 112 Q35 148 28 180 Q72 168 92 122 Z" fill="url(#drWingBack)" stroke="#E040FB" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M100 88 Q155 30 208 55 Q190 82 165 90 Q190 102 208 130 Q172 132 145 112 Q165 148 172 180 Q128 168 108 122 Z" fill="url(#drWingBack)" stroke="#E040FB" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <g filter="url(#drStrong)" class="anim-sway">
+        <path d="M100 86 Q55 32 10 56 Q25 82 46 90 Q25 100 14 122 Q46 124 66 106 Q46 138 40 168 Q78 156 92 118 Z" fill="url(#drWing)" stroke="#E040FB" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M100 86 Q145 32 190 56 Q175 82 154 90 Q175 100 186 122 Q154 124 134 106 Q154 138 160 168 Q122 156 108 118 Z" fill="url(#drWing)" stroke="#E040FB" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M40 72 Q56 64 74 72" fill="none" stroke="#E040FB" stroke-width="1.2" opacity="0.7"/>
+        <path d="M34 98 Q52 90 72 94" fill="none" stroke="#E040FB" stroke-width="1.2" opacity="0.7"/>
+        <path d="M160 72 Q144 64 126 72" fill="none" stroke="#E040FB" stroke-width="1.2" opacity="0.7"/>
+        <path d="M166 98 Q148 90 128 94" fill="none" stroke="#E040FB" stroke-width="1.2" opacity="0.7"/>
+      </g>
+      <g filter="url(#drStrong)">
+        <path d="M100 152 Q118 174 140 186 Q160 194 174 188 Q160 184 146 172 Q126 160 108 146 Z" fill="url(#drBody)" stroke="#E040FB" stroke-width="1.5"/>
+        <path d="M124 168 L130 160 L134 172 M146 180 L154 174 L152 186 M158 188 L168 184 L166 194" fill="#4A148C" stroke="#E040FB" stroke-width="1"/>
+      </g>
+      <g filter="url(#drStrong)">
+        <path d="M100 96 Q76 92 70 116 Q68 140 84 156 Q92 164 100 166 Q108 164 116 156 Q132 140 130 116 Q124 92 100 96 Z" fill="url(#drBody)" stroke="#E040FB" stroke-width="2"/>
+        <path d="M82 118 Q100 128 118 118" fill="none" stroke="#E040FB" stroke-width="1.2" opacity="0.6"/>
+        <path d="M80 138 Q100 148 120 138" fill="none" stroke="#E040FB" stroke-width="1.2" opacity="0.6"/>
+      </g>
+      <g filter="url(#drStrong)">
+        <path d="M80 138 Q68 152 72 168 Q76 174 82 170 Q86 160 84 144 Z" fill="url(#drBody)" stroke="#E040FB" stroke-width="1.5"/>
+        <path d="M70 166 L66 176 M74 170 L72 180 M80 170 L80 180" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M120 138 Q132 152 128 168 Q124 174 118 170 Q114 160 116 144 Z" fill="url(#drBody)" stroke="#E040FB" stroke-width="1.5"/>
+        <path d="M130 166 L134 176 M126 170 L128 180 M120 170 L120 180" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M84 156 Q74 168 78 180 Q82 184 86 180 Q88 170 86 160 Z" fill="url(#drBody)" stroke="#E040FB" stroke-width="1.2"/>
+        <path d="M116 156 Q126 168 122 180 Q118 184 114 180 Q112 170 114 160 Z" fill="url(#drBody)" stroke="#E040FB" stroke-width="1.2"/>
+      </g>
+      <g filter="url(#drStrong)">
+        <path d="M100 36 Q76 40 72 60 Q70 76 78 86 Q86 96 100 98 Q114 96 122 86 Q130 76 128 60 Q124 40 100 36 Z" fill="url(#drBody)" stroke="#E040FB" stroke-width="2.5"/>
+      </g>
+      <g filter="url(#drStrong)">
+        <path d="M76 46 Q60 16 80 2 Q86 18 90 42 Z" fill="#1A0033" stroke="#E040FB" stroke-width="2"/>
+        <path d="M124 46 Q140 16 120 2 Q114 18 110 42 Z" fill="#1A0033" stroke="#E040FB" stroke-width="2"/>
+        <path d="M90 38 L94 26 L98 38 M102 38 L106 26 L110 38" fill="#4A148C" stroke="#E040FB" stroke-width="1"/>
+      </g>
+      <ellipse cx="86" cy="64" rx="9" ry="11" fill="#000"/>
+      <ellipse cx="114" cy="64" rx="9" ry="11" fill="#000"/>
+      <ellipse cx="86" cy="64" rx="5.5" ry="8" fill="#FF00FF" class="anim-pulse"/>
+      <ellipse cx="114" cy="64" rx="5.5" ry="8" fill="#FF00FF" class="anim-pulse"/>
+      <circle cx="84" cy="60" r="2.4" fill="#FFF"/>
+      <circle cx="112" cy="60" r="2.4" fill="#FFF"/>
+      <polygon points="100,110 112,128 100,146 88,128" fill="url(#drCore)" class="anim-pulse"/>
+      <polygon points="100,116 106,128 100,140 94,128" fill="#FFFFFF" opacity="0.85"/>
+      <path d="M80 88 Q90 100 100 102 Q110 100 120 88 Q110 108 100 110 Q90 108 80 88 Z" fill="#1A0033" stroke="#E040FB" stroke-width="1.5"/>
+      <path d="M84 92 L88 104 L94 98 M106 98 L112 104 L116 92" fill="#FFF" stroke="#1A0033" stroke-width="0.8"/>
     </svg>`
   },
   {
     id: 'rebirth_ice_titan', name: 'Ледяной Титан', emoji: '❄️', rarity: 'Перерождение III',
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow: visible;">
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="iceBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0F7FA"/><stop offset="30%" stop-color="#80DEEA"/><stop offset="60%" stop-color="#00ACC1"/><stop offset="100%" stop-color="#004D6D"/></linearGradient>
-        <linearGradient id="iceCrystal" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#B2EBF2"/><stop offset="100%" stop-color="#0097A7"/></linearGradient>
-        <radialGradient id="iceCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#007C91" stop-opacity="0"/></radialGradient>
-        <filter id="iceGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="icBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#0a4a7a"/><stop offset="50%" stop-color="#052040"/><stop offset="100%" stop-color="#000a14"/></radialGradient>
+        <radialGradient id="icAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4DD0E1" stop-opacity="0.6"/><stop offset="100%" stop-color="#00ACC1" stop-opacity="0"/></radialGradient>
+        <radialGradient id="icBody" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="18%" stop-color="#B2EBF2"/><stop offset="42%" stop-color="#4DD0E1"/><stop offset="72%" stop-color="#0288D1"/><stop offset="100%" stop-color="#003A4D"/></radialGradient>
+        <linearGradient id="icCry" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E0F7FA"/><stop offset="70%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#007C91"/></linearGradient>
+        <radialGradient id="icCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#80DEEA"/><stop offset="70%" stop-color="#00ACC1" stop-opacity="0.6"/><stop offset="100%" stop-color="#007C91" stop-opacity="0"/></radialGradient>
+        <filter id="icSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+        <filter id="icStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <g filter="url(#iceGlow)">
-        <ellipse cx="50" cy="55" rx="38" ry="38" fill="#4DD0E1" opacity="0.25"/>
-        <path d="M50 75 Q28 72 22 60 Q20 48 28 38 Q34 30 40 28 Q46 26 50 26 Q54 26 60 28 Q66 30 72 38 Q80 48 78 60 Q72 72 50 75 Z" fill="url(#iceBody)" stroke="#E0F7FA" stroke-width="1.2"/>
-        <polygon points="22,55 18,42 26,45 28,55" fill="url(#iceCrystal)" stroke="#FFF" stroke-width="0.6"/>
-        <polygon points="78,55 82,42 74,45 72,55" fill="url(#iceCrystal)" stroke="#FFF" stroke-width="0.6"/>
-        <polygon points="26,60 20,48 30,52 32,62" fill="url(#iceCrystal)" opacity="0.8" stroke="#FFF" stroke-width="0.5"/>
-        <polygon points="74,60 80,48 70,52 68,62" fill="url(#iceCrystal)" opacity="0.8" stroke="#FFF" stroke-width="0.5"/>
-        <path d="M50 20 Q38 22 36 32 Q36 42 42 46 Q46 49 50 50 Q54 49 58 46 Q64 42 64 32 Q62 22 50 20 Z" fill="url(#iceBody)" stroke="#E0F7FA" stroke-width="1.2"/>
-        <polygon points="38,24 36,12 42,18 46,10 50,16 54,10 58,18 64,12 62,24" fill="url(#iceCrystal)" stroke="#FFF" stroke-width="0.8"/>
-        <ellipse cx="44" cy="34" rx="3" ry="4" fill="#003A4D"/>
-        <ellipse cx="56" cy="34" rx="3" ry="4" fill="#003A4D"/>
-        <ellipse cx="44" cy="34" rx="1.8" ry="3" fill="#80DEEA"/>
-        <ellipse cx="56" cy="34" rx="1.8" ry="3" fill="#80DEEA"/>
-        <circle cx="44" cy="33" r="0.7" fill="#FFF"/>
-        <circle cx="56" cy="33" r="0.7" fill="#FFF"/>
-        <circle cx="50" cy="58" r="10" fill="url(#iceCore)" opacity="0.9"/>
-        <polygon points="50,50 55,58 50,66 45,58" fill="#FFFFFF" opacity="0.7" stroke="#00ACC1" stroke-width="0.5"/>
-        <path d="M30 45 L36 52 M70 45 L64 52 M42 68 L46 62 M58 68 L54 62" stroke="#FFF" stroke-width="0.8" opacity="0.6"/>
-        <circle cx="18" cy="25" r="1.2" fill="#FFFFFF"/>
-        <circle cx="82" cy="22" r="1.5" fill="#FFFFFF"/>
-        <circle cx="12" cy="50" r="1" fill="#B2EBF2"/>
-        <circle cx="88" cy="55" r="1.2" fill="#B2EBF2"/>
-        <circle cx="30" cy="15" r="0.8" fill="#E0F7FA"/>
-        <circle cx="70" cy="12" r="0.8" fill="#E0F7FA"/>
-        <circle cx="50" cy="6" r="1.2" fill="#FFFFFF"/>
+      <rect width="200" height="200" fill="url(#icBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#icAura)"/>
+      <ellipse cx="100" cy="192" rx="55" ry="6" fill="#000" opacity="0.6" filter="url(#icSoft)"/>
+      <g filter="url(#icStrong)">
+        <path d="M84 158 Q80 178 86 190 Q92 194 98 190 Q100 178 96 158 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="1.5"/>
+        <path d="M116 158 Q120 178 114 190 Q108 194 102 190 Q100 178 104 158 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="1.5"/>
+        <ellipse cx="90" cy="190" rx="10" ry="4" fill="#0288D1" stroke="#E0F7FA" stroke-width="1"/>
+        <ellipse cx="110" cy="190" rx="10" ry="4" fill="#0288D1" stroke="#E0F7FA" stroke-width="1"/>
+      </g>
+      <g filter="url(#icStrong)">
+        <path d="M100 96 Q72 92 66 118 Q64 144 82 160 Q92 166 100 166 Q108 166 118 160 Q136 144 134 118 Q128 92 100 96 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="2"/>
+        <path d="M78 116 Q90 122 98 132 M122 116 Q110 122 102 132" fill="none" stroke="#003A4D" stroke-width="1.5" opacity="0.5"/>
+      </g>
+      <g filter="url(#icStrong)">
+        <path d="M66 108 Q48 126 46 152 Q48 164 58 164 Q64 152 70 132 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="1.5"/>
+        <path d="M46 164 Q40 176 48 180 Q56 178 58 168 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="1.2"/>
+        <path d="M134 108 Q152 126 154 152 Q152 164 142 164 Q136 152 130 132 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="1.5"/>
+        <path d="M154 164 Q160 176 152 180 Q144 178 142 168 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="1.2"/>
+      </g>
+      <g filter="url(#icStrong)">
+        <polygon points="66,96 50,68 72,78 78,100" fill="url(#icCry)" stroke="#FFF" stroke-width="1.5"/>
+        <polygon points="134,96 150,68 128,78 122,100" fill="url(#icCry)" stroke="#FFF" stroke-width="1.5"/>
+        <polygon points="72,108 56,84 78,94 82,112" fill="url(#icCry)" opacity="0.9" stroke="#FFF" stroke-width="1"/>
+        <polygon points="128,108 144,84 122,94 118,112" fill="url(#icCry)" opacity="0.9" stroke="#FFF" stroke-width="1"/>
+      </g>
+      <g filter="url(#icStrong)">
+        <line x1="44" y1="176" x2="40" y2="60" stroke="#B2EBF2" stroke-width="4" stroke-linecap="round"/>
+        <line x1="44" y1="176" x2="40" y2="60" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <polygon points="40,50 48,36 56,50 48,64" fill="url(#icCry)" stroke="#FFF" stroke-width="1.5"/>
+        <circle cx="48" cy="50" r="3" fill="#FFFFFF" class="anim-pulse"/>
+      </g>
+      <g filter="url(#icStrong)">
+        <path d="M100 46 Q78 50 74 70 Q74 88 84 96 Q92 102 100 104 Q108 102 116 96 Q126 88 126 70 Q122 50 100 46 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="2.5"/>
+        <path d="M84 92 Q88 106 100 110 Q112 106 116 92 Q108 100 100 100 Q92 100 84 92 Z" fill="#80DEEA" opacity="0.7"/>
+      </g>
+      <g filter="url(#icStrong)">
+        <polygon points="74,54 66,24 82,40 92,16 100,34 108,16 118,40 134,24 126,54" fill="url(#icCry)" stroke="#FFF" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="100" cy="34" r="3.5" fill="#FFFFFF" class="anim-pulse"/>
+      </g>
+      <ellipse cx="86" cy="72" rx="7" ry="9" fill="#003A4D"/>
+      <ellipse cx="114" cy="72" rx="7" ry="9" fill="#003A4D"/>
+      <ellipse cx="86" cy="72" rx="4.5" ry="7" fill="#80DEEA" class="anim-pulse"/>
+      <ellipse cx="114" cy="72" rx="4.5" ry="7" fill="#80DEEA" class="anim-pulse"/>
+      <circle cx="84" cy="69" r="2" fill="#FFF"/>
+      <circle cx="112" cy="69" r="2" fill="#FFF"/>
+      <circle cx="100" cy="132" r="18" fill="url(#icCore)" opacity="0.95" class="anim-pulse"/>
+      <polygon points="100,120 108,132 100,144 92,132" fill="#FFFFFF" opacity="0.9" stroke="#00ACC1" stroke-width="1.2"/>
+      <g filter="url(#icSoft)" class="anim-flicker">
+        <circle cx="30" cy="40" r="4" fill="#FFFFFF"/>
+        <circle cx="170" cy="36" r="5" fill="#FFFFFF"/>
+        <circle cx="20" cy="100" r="3" fill="#B2EBF2"/>
+        <circle cx="180" cy="110" r="4" fill="#B2EBF2"/>
+        <circle cx="100" cy="6" r="4" fill="#FFFFFF"/>
       </g>
     </svg>`
   },
   {
     id: 'rebirth_thunder', name: 'Громовержец', emoji: '⚡', rarity: 'Перерождение IV',
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow: visible;">
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="thBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="40%" stop-color="#FFC107"/><stop offset="70%" stop-color="#FF6F00"/><stop offset="100%" stop-color="#3E2723"/></linearGradient>
-        <radialGradient id="thCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFEB3B"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
-        <filter id="thGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="thBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#4a3000"/><stop offset="50%" stop-color="#1a1000"/><stop offset="100%" stop-color="#050300"/></radialGradient>
+        <radialGradient id="thAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFC107" stop-opacity="0.6"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
+        <radialGradient id="thBody" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="18%" stop-color="#FFEB3B"/><stop offset="42%" stop-color="#FFC107"/><stop offset="72%" stop-color="#FF6F00"/><stop offset="100%" stop-color="#3E2723"/></radialGradient>
+        <linearGradient id="thBolt" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#FFEB3B"/><stop offset="70%" stop-color="#FFC107"/><stop offset="100%" stop-color="#FF6F00"/></linearGradient>
+        <radialGradient id="thCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#FFEB3B"/><stop offset="70%" stop-color="#FF9800" stop-opacity="0.6"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
+        <filter id="thSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+        <filter id="thStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <g filter="url(#thGlow)">
-        <ellipse cx="50" cy="55" rx="40" ry="38" fill="#FFC107" opacity="0.2"/>
-        <path d="M15 20 L20 28 L16 32 L22 40" fill="none" stroke="#FFEB3B" stroke-width="2" stroke-linecap="round"/>
-        <path d="M85 18 L80 26 L84 30 L78 38" fill="none" stroke="#FFEB3B" stroke-width="2" stroke-linecap="round"/>
-        <path d="M12 70 L18 65 L14 60" fill="none" stroke="#FFC107" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M88 72 L82 67 L86 62" fill="none" stroke="#FFC107" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M50 18 Q30 22 28 42 Q28 58 36 72 Q42 82 50 86 Q58 82 64 72 Q72 58 72 42 Q70 22 50 18 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="1.2"/>
-        <path d="M30 40 Q28 28 38 20 Q48 14 50 14 Q52 14 62 20 Q72 28 70 40 Q66 32 60 30 Q55 28 50 28 Q45 28 40 30 Q34 32 30 40 Z" fill="#FFC107" stroke="#FFF" stroke-width="0.8"/>
-        <path d="M32 28 L28 16 L34 22 L36 14 L40 24" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M68 28 L72 16 L66 22 L64 14 L60 24" fill="none" stroke="#FFF" stroke-width="1.5" stroke-linejoin="round"/>
-        <ellipse cx="42" cy="42" rx="4" ry="5" fill="#1A0F00"/>
-        <ellipse cx="58" cy="42" rx="4" ry="5" fill="#1A0F00"/>
-        <ellipse cx="42" cy="42" rx="2.5" ry="3.5" fill="#FFEB3B"/>
-        <ellipse cx="58" cy="42" rx="2.5" ry="3.5" fill="#FFEB3B"/>
-        <circle cx="42" cy="41" r="1" fill="#FFF"/>
-        <circle cx="58" cy="41" r="1" fill="#FFF"/>
-        <circle cx="50" cy="62" r="11" fill="url(#thCore)" opacity="0.9"/>
-        <polygon points="50,54 46,62 50,70 54,62" fill="#FFFFFF" opacity="0.8"/>
-        <path d="M48 75 L46 82 L50 78 L52 86 L54 78 L58 82 L56 75" fill="#FFF" stroke="#FF6F00" stroke-width="0.5"/>
-        <circle cx="20" cy="30" r="1.2" fill="#FFEB3B"/>
-        <circle cx="80" cy="28" r="1.5" fill="#FFEB3B"/>
-        <circle cx="50" cy="8" r="1.5" fill="#FFF"/>
-        <circle cx="35" cy="10" r="1" fill="#FFC107"/>
-        <circle cx="65" cy="12" r="1" fill="#FFC107"/>
+      <rect width="200" height="200" fill="url(#thBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#thAura)"/>
+      <ellipse cx="100" cy="192" rx="55" ry="6" fill="#000" opacity="0.6" filter="url(#thSoft)"/>
+      <g filter="url(#thStrong)" class="anim-flicker">
+        <path d="M22 18 L42 44 L32 54 L54 82" fill="none" stroke="#FFFDE7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 18 L42 44 L32 54 L54 82" fill="none" stroke="#FFEB3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M178 14 L158 40 L168 50 L146 78" fill="none" stroke="#FFFDE7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M178 14 L158 40 L168 50 L146 78" fill="none" stroke="#FFEB3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 130 L34 116 L26 104" fill="none" stroke="#FFFDE7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 130 L34 116 L26 104" fill="none" stroke="#FFC107" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M184 132 L166 118 L174 106" fill="none" stroke="#FFFDE7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M184 132 L166 118 L174 106" fill="none" stroke="#FFC107" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
+      <g filter="url(#thStrong)">
+        <path d="M84 158 Q80 178 86 190 Q92 194 98 190 Q100 178 96 158 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="1.5"/>
+        <path d="M116 158 Q120 178 114 190 Q108 194 102 190 Q100 178 104 158 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="1.5"/>
+      </g>
+      <g filter="url(#thStrong)">
+        <path d="M100 96 Q72 92 66 118 Q64 144 82 160 Q92 166 100 166 Q108 166 118 160 Q136 144 134 118 Q128 92 100 96 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="2"/>
+        <path d="M94 118 L88 134 L98 128 L102 148 L110 130 L118 140 L112 118" fill="#FFF" stroke="#FF6F00" stroke-width="1.2"/>
+      </g>
+      <g filter="url(#thStrong)">
+        <path d="M66 108 Q48 126 46 152 Q48 164 58 164 Q64 152 70 132 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="1.5"/>
+        <path d="M134 108 Q152 126 154 152 Q152 164 142 164 Q136 152 130 132 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="1.5"/>
+        <line x1="140" y1="176" x2="160" y2="72" stroke="#8B4513" stroke-width="5" stroke-linecap="round"/>
+        <rect x="146" y="56" width="36" height="22" rx="4" fill="url(#thBolt)" stroke="#FFFDE7" stroke-width="2" transform="rotate(15 164 67)"/>
+        <circle cx="164" cy="52" r="3" fill="#FFFDE7" class="anim-pulse"/>
+      </g>
+      <g filter="url(#thStrong)">
+        <path d="M100 46 Q78 50 74 70 Q74 88 84 96 Q92 102 100 104 Q108 102 116 96 Q126 88 126 70 Q122 50 100 46 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="2.5"/>
+        <path d="M74 66 Q70 48 88 42 Q100 38 112 42 Q130 48 126 66 Q120 56 110 54 Q100 50 90 54 Q80 56 74 66 Z" fill="url(#thBolt)" stroke="#FFFDE7" stroke-width="1.5"/>
+      </g>
+      <g filter="url(#thStrong)">
+        <path d="M76 56 L66 28 L82 44 L86 22 L96 46" fill="none" stroke="#FFFDE7" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M124 56 L134 28 L118 44 L114 22 L104 46" fill="none" stroke="#FFFDE7" stroke-width="4.5" stroke-linejoin="round"/>
+      </g>
+      <ellipse cx="86" cy="72" rx="7" ry="9" fill="#1A0F00"/>
+      <ellipse cx="114" cy="72" rx="7" ry="9" fill="#1A0F00"/>
+      <ellipse cx="86" cy="72" rx="4.5" ry="7" fill="#FFEB3B" class="anim-pulse"/>
+      <ellipse cx="114" cy="72" rx="4.5" ry="7" fill="#FFEB3B" class="anim-pulse"/>
+      <circle cx="84" cy="69" r="2" fill="#FFF"/>
+      <circle cx="112" cy="69" r="2" fill="#FFF"/>
+      <circle cx="100" cy="132" r="16" fill="url(#thCore)" opacity="0.95" class="anim-pulse"/>
+      <polygon points="100,120 108,132 100,144 92,132" fill="#FFFFFF" opacity="0.9"/>
     </svg>`
   },
   {
     id: 'rebirth_cosmic', name: 'Космический Владыка', emoji: '🌌', rarity: 'Перерождение V',
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow: visible;">
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="cosBody" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#E1BEE7"/><stop offset="30%" stop-color="#9C27B0"/><stop offset="60%" stop-color="#311B92"/><stop offset="100%" stop-color="#05001A"/></radialGradient>
-        <radialGradient id="cosCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="25%" stop-color="#00E5FF"/><stop offset="60%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient>
-        <radialGradient id="cosPlanet" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFEB3B"/><stop offset="50%" stop-color="#FF6F00"/><stop offset="100%" stop-color="#4A148C"/></radialGradient>
-        <filter id="cosGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="coBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#3a1a6a"/><stop offset="50%" stop-color="#160030"/><stop offset="100%" stop-color="#03000a"/></radialGradient>
+        <radialGradient id="coAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#9C27B0" stop-opacity="0.6"/><stop offset="100%" stop-color="#311B92" stop-opacity="0"/></radialGradient>
+        <radialGradient id="coBody" cx="40%" cy="25%" r="75%"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="18%" stop-color="#CE93D8"/><stop offset="45%" stop-color="#7B1FA2"/><stop offset="75%" stop-color="#311B92"/><stop offset="100%" stop-color="#05001A"/></radialGradient>
+        <radialGradient id="coCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="25%" stop-color="#00E5FF"/><stop offset="55%" stop-color="#7C4DFF"/><stop offset="85%" stop-color="#4A148C"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient>
+        <radialGradient id="coPlanet1" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="35%" stop-color="#FFEB3B"/><stop offset="70%" stop-color="#FF6F00"/><stop offset="100%" stop-color="#4A148C"/></radialGradient>
+        <radialGradient id="coPlanet2" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#00E5FF"/><stop offset="70%" stop-color="#0288D1"/><stop offset="100%" stop-color="#003A4D"/></radialGradient>
+        <filter id="coSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+        <filter id="coStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <g filter="url(#cosGlow)">
-        <circle cx="50" cy="50" r="48" fill="#05001A" opacity="0.7"/>
-        <circle cx="15" cy="15" r="0.8" fill="#FFF"/>
-        <circle cx="85" cy="12" r="1" fill="#FFF"/>
-        <circle cx="10" cy="45" r="0.6" fill="#FFF"/>
-        <circle cx="92" cy="48" r="0.8" fill="#FFF"/>
-        <circle cx="20" cy="85" r="0.7" fill="#FFF"/>
-        <circle cx="80" cy="88" r="0.9" fill="#FFF"/>
-        <circle cx="50" cy="3" r="1.2" fill="#FFF"/>
-        <circle cx="30" cy="95" r="0.7" fill="#FFF"/>
-        <circle cx="70" cy="93" r="0.8" fill="#FFF"/>
-        <circle cx="18" cy="28" r="6" fill="url(#cosPlanet)" stroke="#FFEB3B" stroke-width="0.5"/>
-        <ellipse cx="18" cy="28" rx="9" ry="2" fill="none" stroke="#FFEB3B" stroke-width="1" opacity="0.8" transform="rotate(-25 18 28)"/>
-        <circle cx="82" cy="70" r="5" fill="#00E5FF" stroke="#FFF" stroke-width="0.4"/>
-        <ellipse cx="82" cy="70" rx="7" ry="1.8" fill="none" stroke="#00E5FF" stroke-width="0.8" opacity="0.8" transform="rotate(20 82 70)"/>
-        <path d="M50 14 Q26 18 22 42 Q20 62 30 78 Q40 90 50 92 Q60 90 70 78 Q80 62 78 42 Q74 18 50 14 Z" fill="url(#cosBody)" stroke="#E1BEE7" stroke-width="1.2"/>
-        <polygon points="36,20 34,8 42,16 46,6 50,14 54,6 58,16 66,8 64,20" fill="#00E5FF" stroke="#FFF" stroke-width="0.8"/>
-        <circle cx="34" cy="8" r="1.5" fill="#FFF"/>
-        <circle cx="46" cy="6" r="1.5" fill="#FFF"/>
-        <circle cx="50" cy="14" r="1.2" fill="#FFEB3B"/>
-        <circle cx="54" cy="6" r="1.5" fill="#FFF"/>
-        <circle cx="66" cy="8" r="1.5" fill="#FFF"/>
-        <ellipse cx="50" cy="42" rx="14" ry="16" fill="#05001A" opacity="0.7"/>
-        <ellipse cx="42" cy="42" rx="3.5" ry="5" fill="#000"/>
-        <ellipse cx="58" cy="42" rx="3.5" ry="5" fill="#000"/>
-        <ellipse cx="42" cy="42" rx="2.2" ry="3.5" fill="#00E5FF"/>
-        <ellipse cx="58" cy="42" rx="2.2" ry="3.5" fill="#00E5FF"/>
-        <circle cx="42" cy="41" r="0.9" fill="#FFF"/>
-        <circle cx="58" cy="41" r="0.9" fill="#FFF"/>
-        <circle cx="50" cy="65" r="13" fill="url(#cosCore)" opacity="0.95"/>
-        <circle cx="50" cy="65" r="5" fill="#FFFFFF" opacity="0.8"/>
-        <ellipse cx="50" cy="65" rx="15" ry="3" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.7" transform="rotate(-20 50 65)"/>
-        <ellipse cx="50" cy="65" rx="15" ry="3" fill="none" stroke="#7C4DFF" stroke-width="1" opacity="0.7" transform="rotate(40 50 65)"/>
-        <path d="M30 78 Q40 88 50 90 Q60 88 70 78 Q64 84 50 85 Q36 84 30 78 Z" fill="#311B92" opacity="0.8"/>
-        <circle cx="38" cy="80" r="1" fill="#00E5FF"/>
-        <circle cx="50" cy="84" r="1.2" fill="#FFEB3B"/>
-        <circle cx="62" cy="80" r="1" fill="#00E5FF"/>
+      <rect width="200" height="200" fill="url(#coBg)"/>
+      <g fill="#FFF" class="anim-flicker">
+        <circle cx="20" cy="22" r="1.6" opacity="0.8"/><circle cx="180" cy="16" r="2" opacity="0.9"/>
+        <circle cx="14" cy="80" r="1.3" opacity="0.7"/><circle cx="188" cy="88" r="1.7" opacity="0.8"/>
+        <circle cx="30" cy="172" r="1.5" opacity="0.7"/><circle cx="170" cy="176" r="1.9" opacity="0.8"/>
+        <circle cx="100" cy="6" r="2.2" opacity="0.9"/>
       </g>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#coAura)"/>
+      <ellipse cx="100" cy="192" rx="58" ry="6" fill="#000" opacity="0.6" filter="url(#coSoft)"/>
+      <g filter="url(#coStrong)">
+        <circle cx="38" cy="56" r="16" fill="url(#coPlanet1)" stroke="#FFEB3B" stroke-width="1.2"/>
+        <ellipse cx="38" cy="56" rx="24" ry="4.5" fill="none" stroke="#FFEB3B" stroke-width="3" opacity="0.9" transform="rotate(-25 38 56)"/>
+        <circle cx="166" cy="140" r="12" fill="url(#coPlanet2)" stroke="#FFF" stroke-width="1"/>
+        <ellipse cx="166" cy="140" rx="18" ry="4" fill="none" stroke="#00E5FF" stroke-width="2.5" opacity="0.9" transform="rotate(20 166 140)"/>
+      </g>
+      <g filter="url(#coStrong)">
+        <path d="M84 158 Q78 178 84 190 Q92 194 100 194 Q108 194 116 190 Q122 178 116 158 Z" fill="url(#coBody)" stroke="#E1BEE7" stroke-width="1.5"/>
+      </g>
+      <g filter="url(#coStrong)">
+        <path d="M100 96 Q66 92 60 118 Q56 144 76 160 Q90 166 100 166 Q110 166 124 160 Q144 144 140 118 Q134 92 100 96 Z" fill="url(#coBody)" stroke="#E1BEE7" stroke-width="2"/>
+        <circle cx="80" cy="130" r="2" fill="#00E5FF" class="anim-pulse"/>
+        <circle cx="100" cy="140" r="2.5" fill="#FFEB3B" class="anim-pulse"/>
+        <circle cx="120" cy="130" r="2" fill="#00E5FF" class="anim-pulse"/>
+      </g>
+      <g filter="url(#coStrong)">
+        <path d="M60 108 Q42 128 42 152 Q46 164 58 162 Q64 150 68 132 Z" fill="url(#coBody)" stroke="#E1BEE7" stroke-width="1.5"/>
+        <path d="M140 108 Q158 128 158 152 Q154 164 142 162 Q136 150 132 132 Z" fill="url(#coBody)" stroke="#E1BEE7" stroke-width="1.5"/>
+      </g>
+      <g filter="url(#coStrong)">
+        <path d="M100 40 Q74 44 70 68 Q70 88 82 96 Q92 102 100 104 Q108 102 118 96 Q130 88 130 68 Q126 44 100 40 Z" fill="url(#coBody)" stroke="#E1BEE7" stroke-width="2.5"/>
+        <ellipse cx="100" cy="72" rx="22" ry="26" fill="#05001A" opacity="0.85"/>
+      </g>
+      <g filter="url(#coStrong)">
+        <polygon points="76,48 72,14 86,32 96,8 100,26 104,8 114,32 128,14 124,48" fill="url(#coCore)" stroke="#FFF" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="72" cy="14" r="3.5" fill="#FFF" class="anim-pulse"/>
+        <circle cx="96" cy="8" r="3.5" fill="#FFF" class="anim-pulse"/>
+        <circle cx="100" cy="26" r="3" fill="#FFEB3B"/>
+        <circle cx="104" cy="8" r="3.5" fill="#FFF" class="anim-pulse"/>
+        <circle cx="128" cy="14" r="3.5" fill="#FFF" class="anim-pulse"/>
+      </g>
+      <ellipse cx="86" cy="70" rx="7" ry="9" fill="#000"/>
+      <ellipse cx="114" cy="70" rx="7" ry="9" fill="#000"/>
+      <ellipse cx="86" cy="70" rx="4.5" ry="7" fill="#00E5FF" class="anim-pulse"/>
+      <ellipse cx="114" cy="70" rx="4.5" ry="7" fill="#00E5FF" class="anim-pulse"/>
+      <circle cx="84" cy="67" r="2" fill="#FFF"/>
+      <circle cx="112" cy="67" r="2" fill="#FFF"/>
+      <circle cx="100" cy="132" r="24" fill="url(#coCore)" opacity="0.95" class="anim-pulse"/>
+      <circle cx="100" cy="132" r="10" fill="#FFFFFF" opacity="0.9"/>
+      <ellipse cx="100" cy="132" rx="30" ry="6" fill="none" stroke="#00E5FF" stroke-width="1.5" opacity="0.8" transform="rotate(-20 100 132)" class="anim-spin"/>
+      <ellipse cx="100" cy="132" rx="30" ry="6" fill="none" stroke="#7C4DFF" stroke-width="1.5" opacity="0.8" transform="rotate(40 100 132)" class="anim-spin"/>
     </svg>`
   }
 ];
 
+// ===== СВЕРХЛЕГЕНДАРНЫЕ NFT =====
 const DAILY_NFTS = [
   {
     id: 'daily_crystal', name: 'Кристалл Тона', rarity: 'Сверх Легендарный', cost: 150000000,
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow: visible;">
+    svg: `<svg class="daily-static" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="cr1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0FFFF"/><stop offset="30%" stop-color="#4DD0E1"/><stop offset="60%" stop-color="#0288D1"/><stop offset="100%" stop-color="#0D47A1"/></linearGradient>
-        <linearGradient id="cr2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#0088cc" stop-opacity="0.2"/></linearGradient>
-        <linearGradient id="cr3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#000000" stop-opacity="0.5"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/></linearGradient>
-        <radialGradient id="crCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#80DEEA"/><stop offset="100%" stop-color="#0288D1" stop-opacity="0"/></radialGradient>
-        <filter id="glow1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="crBg" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#0e4a7a"/><stop offset="40%" stop-color="#072848"/><stop offset="100%" stop-color="#00080f"/></radialGradient>
+        <radialGradient id="crAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4DD0E1" stop-opacity="0.7"/><stop offset="60%" stop-color="#00ACC1" stop-opacity="0.2"/><stop offset="100%" stop-color="#00ACC1" stop-opacity="0"/></radialGradient>
+        <linearGradient id="crTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#E0FFFF"/><stop offset="100%" stop-color="#80DEEA"/></linearGradient>
+        <linearGradient id="crTopShine" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.6"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+        <linearGradient id="crLeft" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4DD0E1"/><stop offset="50%" stop-color="#00ACC1"/><stop offset="100%" stop-color="#007C91"/></linearGradient>
+        <linearGradient id="crRight" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0288D1"/><stop offset="50%" stop-color="#01579B"/><stop offset="100%" stop-color="#002433"/></linearGradient>
+        <linearGradient id="crCenter" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#B2EBF2"/><stop offset="50%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#0288D1"/></linearGradient>
+        <linearGradient id="crBottom" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#003A4D"/><stop offset="50%" stop-color="#002433"/><stop offset="100%" stop-color="#000810"/></linearGradient>
+        <radialGradient id="crCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E0FFFF"/><stop offset="60%" stop-color="#4DD0E1" stop-opacity="0.8"/><stop offset="100%" stop-color="#0288D1" stop-opacity="0"/></radialGradient>
+        <radialGradient id="crSpark" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#80DEEA"/><stop offset="100%" stop-color="#4DD0E1" stop-opacity="0"/></radialGradient>
+        <filter id="crGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="crSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
       </defs>
-      <g filter="url(#glow1)">
-        <ellipse cx="50" cy="55" rx="42" ry="42" fill="#4DD0E1" opacity="0.2"/>
-        <polygon points="50,8 78,32 62,42 38,42 22,32" fill="url(#cr2)" stroke="#E0FFFF" stroke-width="1"/>
-        <polygon points="22,32 38,42 42,78 18,68" fill="url(#cr1)" stroke="#E0FFFF" stroke-width="1"/>
-        <polygon points="78,32 62,42 58,78 82,68" fill="url(#cr3)" stroke="#0288D1" stroke-width="1"/>
-        <polygon points="38,42 62,42 58,78 42,78" fill="url(#cr1)" stroke="#E0FFFF" stroke-width="1"/>
-        <polygon points="50,8 62,42 50,32 38,42" fill="url(#cr2)" opacity="0.8"/>
-        <polygon points="42,78 58,78 54,92 46,92" fill="url(#cr3)" stroke="#0288D1" stroke-width="0.8"/>
-        <line x1="50" y1="8" x2="50" y2="32" stroke="#FFFFFF" stroke-width="1" opacity="0.8"/>
-        <line x1="38" y1="42" x2="42" y2="78" stroke="#FFFFFF" stroke-width="0.6" opacity="0.5"/>
-        <line x1="62" y1="42" x2="58" y2="78" stroke="#FFFFFF" stroke-width="0.6" opacity="0.5"/>
-        <circle cx="50" cy="55" r="12" fill="url(#crCore)" opacity="0.85"/>
-        <polygon points="50,42 56,55 50,68 44,55" fill="#FFFFFF" opacity="0.6"/>
-        <circle cx="15" cy="25" r="1.2" fill="#FFF"/>
-        <circle cx="88" cy="30" r="1.5" fill="#FFF"/>
-        <circle cx="20" cy="75" r="1" fill="#80DEEA"/>
-        <circle cx="85" cy="72" r="1.2" fill="#80DEEA"/>
-        <circle cx="50" cy="5" r="1.5" fill="#FFF"/>
-        <circle cx="30" cy="10" r="0.8" fill="#B2EBF2"/>
-        <circle cx="72" cy="8" r="0.8" fill="#B2EBF2"/>
+      <rect width="200" height="200" fill="url(#crBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#crAura)"/>
+      <ellipse cx="100" cy="194" rx="48" ry="6" fill="#000" opacity="0.6" filter="url(#crSoft)"/>
+      <ellipse cx="100" cy="105" rx="55" ry="75" fill="#4DD0E1" opacity="0.15" filter="url(#crSoft)"/>
+      <g filter="url(#crGlow)">
+        <polygon points="100,14 158,62 126,84 74,84 42,62" fill="url(#crTop)" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="100,14 130,44 116,60 86,44" fill="url(#crTopShine)" opacity="0.7"/>
+        <polygon points="42,62 74,84 82,154 34,136" fill="url(#crLeft)" stroke="#E0FFFF" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="158,62 126,84 118,154 166,136" fill="url(#crRight)" stroke="#00ACC1" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="74,84 126,84 118,154 82,154" fill="url(#crCenter)" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="100,14 126,84 100,56 74,84" fill="#FFFFFF" opacity="0.4"/>
+        <polygon points="82,154 118,154 110,186 90,186" fill="url(#crBottom)" stroke="#007C91" stroke-width="1.4" stroke-linejoin="round"/>
+        <line x1="100" y1="14" x2="100" y2="56" stroke="#FFFFFF" stroke-width="2" opacity="0.95"/>
+        <line x1="74" y1="84" x2="82" y2="154" stroke="#FFFFFF" stroke-width="1.2" opacity="0.6"/>
+        <line x1="126" y1="84" x2="118" y2="154" stroke="#FFFFFF" stroke-width="1.2" opacity="0.6"/>
+        <line x1="42" y1="62" x2="74" y2="84" stroke="#FFFFFF" stroke-width="1.2" opacity="0.7"/>
+        <line x1="158" y1="62" x2="126" y2="84" stroke="#FFFFFF" stroke-width="1.2" opacity="0.7"/>
+        <line x1="100" y1="56" x2="100" y2="84" stroke="#FFFFFF" stroke-width="1" opacity="0.6"/>
+        <circle cx="100" cy="112" r="24" fill="url(#crCore)" opacity="0.7"/>
+        <polygon points="100,88 112,112 100,136 88,112" fill="#FFFFFF" opacity="0.6"/>
+        <polygon points="100,96 106,112 100,128 94,112" fill="#B2EBF2" opacity="0.8"/>
+        <polygon points="88,104 94,100 94,110" fill="#FFFFFF" opacity="0.5"/>
+        <polygon points="112,104 106,100 106,110" fill="#FFFFFF" opacity="0.5"/>
+        <circle cx="66" cy="102" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+        <circle cx="134" cy="106" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+        <circle cx="100" cy="130" r="2" fill="#FFFFFF" opacity="0.7"/>
+        <circle cx="30" cy="44" r="4" fill="url(#crSpark)"/>
+        <circle cx="170" cy="52" r="4.5" fill="url(#crSpark)"/>
+        <circle cx="42" cy="160" r="3.5" fill="url(#crSpark)"/>
+        <circle cx="168" cy="152" r="4" fill="url(#crSpark)"/>
+        <circle cx="100" cy="8" r="4.5" fill="url(#crSpark)"/>
+        <circle cx="52" cy="98" r="2.5" fill="#B2EBF2"/>
+        <circle cx="152" cy="108" r="2.5" fill="#B2EBF2"/>
+        <circle cx="74" cy="182" r="2" fill="#80DEEA"/>
+        <circle cx="128" cy="186" r="2" fill="#80DEEA"/>
       </g>
     </svg>`
   },
   {
     id: 'daily_star', name: 'Звезда Сатоши', rarity: 'Сверх Легендарный', cost: 200000000,
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow: visible;">
+    svg: `<svg class="daily-static" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="stCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="25%" stop-color="#FFF59D"/><stop offset="55%" stop-color="#FFD700"/><stop offset="85%" stop-color="#FF6F00"/><stop offset="100%" stop-color="#BF360C"/></radialGradient>
-        <radialGradient id="stGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF59D" stop-opacity="0.8"/><stop offset="50%" stop-color="#FFC107" stop-opacity="0.3"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
-        <filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="stBg" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#5a3a00"/><stop offset="40%" stop-color="#2a1800"/><stop offset="100%" stop-color="#080400"/></radialGradient>
+        <radialGradient id="stAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFEB3B" stop-opacity="0.6"/><stop offset="50%" stop-color="#FFC107" stop-opacity="0.25"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
+        <radialGradient id="stOuter" cx="40%" cy="30%" r="80%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="15%" stop-color="#FFFDE7"/><stop offset="35%" stop-color="#FFF176"/><stop offset="60%" stop-color="#FFD700"/><stop offset="80%" stop-color="#FF8F00"/><stop offset="100%" stop-color="#BF360C"/></radialGradient>
+        <radialGradient id="stMiddle" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="25%" stop-color="#FFF9C4"/><stop offset="55%" stop-color="#FFEB3B"/><stop offset="85%" stop-color="#FFC107"/><stop offset="100%" stop-color="#FF6F00"/></radialGradient>
+        <radialGradient id="stInner" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFFDE7"/><stop offset="100%" stop-color="#FFEB3B"/></radialGradient>
+        <radialGradient id="stCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="25%" stop-color="#FFFDE7"/><stop offset="55%" stop-color="#FFEB3B"/><stop offset="85%" stop-color="#FFC107" stop-opacity="0.7"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
+        <radialGradient id="stSpark" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFF176"/><stop offset="100%" stop-color="#FFC107" stop-opacity="0"/></radialGradient>
+        <filter id="stGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="stSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
       </defs>
-      <g filter="url(#glow2)">
-        <circle cx="50" cy="50" r="45" fill="url(#stGlow)"/>
-        <polygon points="50,6 58,36 90,32 66,54 84,84 54,68 50,96 46,68 16,84 34,54 10,32 42,36" fill="url(#stCore)" stroke="#FFF8DC" stroke-width="1.5" stroke-linejoin="round"/>
-        <polygon points="50,22 56,40 74,38 62,52 72,70 56,62 50,80 44,62 28,70 38,52 26,38 44,40" fill="#FFF" opacity="0.5"/>
-        <circle cx="50" cy="50" r="10" fill="#FFFFFF" opacity="0.9"/>
-        <circle cx="50" cy="50" r="5" fill="#FFF59D"/>
-        <circle cx="47" cy="47" r="2.5" fill="#FFFFFF"/>
-        <line x1="50" y1="0" x2="50" y2="10" stroke="#FFF" stroke-width="1.5" opacity="0.9"/>
-        <line x1="50" y1="90" x2="50" y2="100" stroke="#FFF" stroke-width="1.5" opacity="0.9"/>
-        <line x1="0" y1="50" x2="10" y2="50" stroke="#FFF" stroke-width="1.5" opacity="0.9"/>
-        <line x1="90" y1="50" x2="100" y2="50" stroke="#FFF" stroke-width="1.5" opacity="0.9"/>
-        <line x1="14" y1="14" x2="22" y2="22" stroke="#FFF" stroke-width="1" opacity="0.7"/>
-        <line x1="78" y1="78" x2="86" y2="86" stroke="#FFF" stroke-width="1" opacity="0.7"/>
-        <line x1="86" y1="14" x2="78" y2="22" stroke="#FFF" stroke-width="1" opacity="0.7"/>
-        <line x1="14" y1="86" x2="22" y2="78" stroke="#FFF" stroke-width="1" opacity="0.7"/>
-        <circle cx="20" cy="20" r="1.5" fill="#FFF"/>
-        <circle cx="80" cy="22" r="1.2" fill="#FFF"/>
-        <circle cx="82" cy="78" r="1.5" fill="#FFEB3B"/>
-        <circle cx="22" cy="80" r="1.2" fill="#FFEB3B"/>
-        <circle cx="35" cy="15" r="0.8" fill="#FFF59D"/>
-        <circle cx="65" cy="88" r="0.8" fill="#FFF59D"/>
-        <circle cx="10" cy="42" r="0.8" fill="#FFC107"/>
-        <circle cx="92" cy="60" r="0.8" fill="#FFC107"/>
+      <rect width="200" height="200" fill="url(#stBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#stAura)"/>
+      <ellipse cx="100" cy="196" rx="42" ry="5" fill="#000" opacity="0.5" filter="url(#stSoft)"/>
+      <circle cx="100" cy="100" r="88" fill="#FFC107" opacity="0.12" filter="url(#stSoft)"/>
+      <g filter="url(#stGlow)">
+        <polygon points="100,6 116,68 182,56 134,104 172,170 108,140 100,196 92,140 28,170 66,104 18,56 84,68" fill="url(#stOuter)" stroke="#FFF8DC" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="100,6 116,68 100,80 84,68" fill="#FFFFFF" opacity="0.4"/>
+        <polygon points="100,32 112,76 154,70 122,102 146,144 110,124 100,162 90,124 54,144 78,102 46,70 88,76" fill="url(#stMiddle)" stroke="#FFF9C4" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="100,58 108,84 132,82 114,100 128,124 108,112 100,136 92,112 72,124 86,100 68,82 92,84" fill="url(#stInner)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="100,58 108,84 100,92 92,84" fill="#FFFFFF" opacity="0.8"/>
+        <circle cx="100" cy="98" r="18" fill="url(#stCore)" opacity="0.95"/>
+        <circle cx="100" cy="98" r="9" fill="#FFFFFF"/>
+        <circle cx="96" cy="94" r="3.5" fill="#FFFDE7"/>
+        <line x1="100" y1="0" x2="100" y2="14" stroke="#FFFFFF" stroke-width="3" opacity="0.95" stroke-linecap="round"/>
+        <line x1="100" y1="186" x2="100" y2="200" stroke="#FFFFFF" stroke-width="3" opacity="0.95" stroke-linecap="round"/>
+        <line x1="0" y1="98" x2="14" y2="98" stroke="#FFFFFF" stroke-width="3" opacity="0.95" stroke-linecap="round"/>
+        <line x1="186" y1="98" x2="200" y2="98" stroke="#FFFFFF" stroke-width="3" opacity="0.95" stroke-linecap="round"/>
+        <line x1="30" y1="30" x2="42" y2="42" stroke="#FFF176" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="170" y1="30" x2="158" y2="42" stroke="#FFF176" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="30" y1="166" x2="42" y2="154" stroke="#FFF176" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <line x1="170" y1="166" x2="158" y2="154" stroke="#FFF176" stroke-width="2" opacity="0.7" stroke-linecap="round"/>
+        <circle cx="34" cy="34" r="4" fill="url(#stSpark)"/>
+        <circle cx="166" cy="38" r="4.5" fill="url(#stSpark)"/>
+        <circle cx="168" cy="160" r="4" fill="url(#stSpark)"/>
+        <circle cx="34" cy="164" r="3.5" fill="url(#stSpark)"/>
+        <circle cx="100" cy="6" r="3.5" fill="url(#stSpark)"/>
+        <circle cx="50" cy="98" r="2" fill="#FFFDE7" opacity="0.8"/>
+        <circle cx="150" cy="98" r="2" fill="#FFFDE7" opacity="0.8"/>
+        <circle cx="100" cy="156" r="2.5" fill="#FFEB3B" opacity="0.8"/>
       </g>
     </svg>`
   },
   {
     id: 'daily_skull', name: 'Золотой Череп', rarity: 'Сверх Легендарный', cost: 300000000,
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow: visible;">
+    svg: `<svg class="daily-static" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="skullGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF8DC"/><stop offset="30%" stop-color="#FFE066"/><stop offset="60%" stop-color="#FFC107"/><stop offset="85%" stop-color="#FF8F00"/><stop offset="100%" stop-color="#6D3B00"/></linearGradient>
-        <radialGradient id="skullGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFEB3B" stop-opacity="0.5"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
-        <filter id="glow3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="skBg" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#5a3a00"/><stop offset="40%" stop-color="#2a1800"/><stop offset="100%" stop-color="#080400"/></radialGradient>
+        <radialGradient id="skAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFEB3B" stop-opacity="0.55"/><stop offset="55%" stop-color="#FFC107" stop-opacity="0.2"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
+        <radialGradient id="bone" cx="35%" cy="25%" r="85%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="20%" stop-color="#FFF59D"/><stop offset="45%" stop-color="#FFD54F"/><stop offset="70%" stop-color="#FFA000"/><stop offset="90%" stop-color="#B8860B"/><stop offset="100%" stop-color="#4A2800"/></radialGradient>
+        <linearGradient id="boneShade" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#000" stop-opacity="0"/><stop offset="55%" stop-color="#3E1F00" stop-opacity="0.2"/><stop offset="100%" stop-color="#2A1000" stop-opacity="0.7"/></linearGradient>
+        <radialGradient id="cavity" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#1A0800"/><stop offset="35%" stop-color="#0A0300"/><stop offset="100%" stop-color="#000000"/></radialGradient>
+        <radialGradient id="eyeGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FF8A80"/><stop offset="30%" stop-color="#FF1744"/><stop offset="65%" stop-color="#B71C1C" stop-opacity="0.5"/><stop offset="100%" stop-color="#8B0000" stop-opacity="0"/></radialGradient>
+        <linearGradient id="crownG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="15%" stop-color="#FFFDE7"/><stop offset="35%" stop-color="#FFE082"/><stop offset="55%" stop-color="#FFD700"/><stop offset="75%" stop-color="#FFA000"/><stop offset="100%" stop-color="#6D3B00"/></linearGradient>
+        <linearGradient id="tooth" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="60%" stop-color="#FFE082"/><stop offset="100%" stop-color="#8D4E00"/></linearGradient>
+        <filter id="skGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="skSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+        <filter id="eyeBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+        <filter id="sparkBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter>
       </defs>
-      <g filter="url(#glow3)">
-        <circle cx="50" cy="55" r="42" fill="url(#skullGlow)"/>
-        <polygon points="28,26 30,10 38,18 44,6 50,14 56,6 62,18 70,10 72,26" fill="url(#skullGold)" stroke="#FFF" stroke-width="0.8"/>
-        <circle cx="30" cy="10" r="1.8" fill="#FF1744"/>
-        <circle cx="44" cy="6" r="1.8" fill="#00E5FF"/>
-        <circle cx="56" cy="6" r="1.8" fill="#00E5FF"/>
-        <circle cx="70" cy="10" r="1.8" fill="#FF1744"/>
-        <circle cx="50" cy="14" r="2.2" fill="#FFF"/>
-        <line x1="30" y1="18" x2="70" y2="18" stroke="#6D3B00" stroke-width="0.6"/>
-        <line x1="30" y1="22" x2="70" y2="22" stroke="#6D3B00" stroke-width="0.6"/>
-        <path d="M25 88 Q20 78 20 68 Q20 52 26 42 Q32 32 42 28 Q48 26 50 26 Q52 26 58 28 Q68 32 74 42 Q80 52 80 68 Q80 78 75 88 Z" fill="url(#skullGold)" stroke="#FFF8DC" stroke-width="1.2"/>
-        <path d="M28 88 L28 80 Q38 82 50 82 Q62 82 72 80 L72 88 Q62 92 50 92 Q38 92 28 88 Z" fill="#FFC107" stroke="#FFE066" stroke-width="0.8"/>
-        <path d="M26 58 Q22 55 22 60 Q22 65 26 68" fill="none" stroke="#6D3B00" stroke-width="1"/>
-        <path d="M74 58 Q78 55 78 60 Q78 65 74 68" fill="none" stroke="#6D3B00" stroke-width="1"/>
-        <ellipse cx="38" cy="52" rx="9" ry="11" fill="#0A0000" stroke="#FFD700" stroke-width="1.2"/>
-        <ellipse cx="62" cy="52" rx="9" ry="11" fill="#0A0000" stroke="#FFD700" stroke-width="1.2"/>
-        <ellipse cx="38" cy="52" rx="3.5" ry="4.5" fill="#FF1744"/>
-        <ellipse cx="62" cy="52" rx="3.5" ry="4.5" fill="#FF1744"/>
-        <circle cx="38" cy="51" r="1.8" fill="#FFFFFF"/>
-        <circle cx="62" cy="51" r="1.8" fill="#FFFFFF"/>
-        <circle cx="37" cy="50" r="0.8" fill="#FFF"/>
-        <circle cx="61" cy="50" r="0.8" fill="#FFF"/>
-        <path d="M50 62 L46 72 L50 74 L54 72 Z" fill="#0A0000" stroke="#FFD700" stroke-width="0.8"/>
-        <path d="M50 62 L50 74" stroke="#6D3B00" stroke-width="0.4"/>
-        <path d="M36 82 L36 88 M42 82 L42 89 M48 82 L48 90 M52 82 L52 90 M58 82 L58 89 M64 82 L64 88" stroke="#0A0000" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M30 44 Q34 36 42 32" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.6" stroke-linecap="round"/>
-        <circle cx="34" cy="38" r="1.2" fill="#FFF" opacity="0.8"/>
-        <path d="M30 62 L34 66 L32 70" stroke="#6D3B00" stroke-width="0.8" fill="none"/>
-        <path d="M70 60 L66 64 L68 68" stroke="#6D3B00" stroke-width="0.8" fill="none"/>
-        <circle cx="12" cy="25" r="1.5" fill="#FFF"/>
-        <circle cx="88" cy="28" r="1.5" fill="#FFF"/>
-        <circle cx="8" cy="70" r="1" fill="#FFEB3B"/>
-        <circle cx="92" cy="68" r="1.2" fill="#FFEB3B"/>
-        <circle cx="50" cy="98" r="1.2" fill="#FFEB3B"/>
+      <rect width="200" height="200" fill="url(#skBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#skAura)"/>
+      <ellipse cx="100" cy="194" rx="55" ry="5" fill="#000" opacity="0.5" filter="url(#skSoft)"/>
+      <g filter="url(#skGlow)">
+        <path d="M 38 42 L 42 8 Q 44 6 46 8 L 62 26 L 78 2 Q 80 0 82 2 L 96 20 L 104 20 L 118 2 Q 120 0 122 2 L 138 26 L 154 8 Q 156 6 158 8 L 162 42 Z" fill="url(#crownG)" stroke="#FFFDE7" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M162 42 L158 8 L146 24 L136 12 L134 42 Z" fill="#3E1F00" opacity="0.35"/>
+        <path d="M46 8 L62 26 L56 40 L40 42 Z" fill="#FFFFFF" opacity="0.3"/>
+        <rect x="38" y="38" width="124" height="8" rx="3" fill="url(#crownG)" stroke="#FFFDE7" stroke-width="1.2"/>
+        <rect x="38" y="38" width="124" height="2.5" rx="1" fill="#FFFFFF" opacity="0.5"/>
+        <circle cx="42" cy="8" r="4" fill="#FF1744" stroke="#FFF" stroke-width="1"/>
+        <circle cx="78" cy="2" r="4" fill="#00E5FF" stroke="#FFF" stroke-width="1"/>
+        <circle cx="100" cy="20" r="5" fill="#FFFFFF" stroke="#FFD700" stroke-width="1.2"/>
+        <circle cx="122" cy="2" r="4" fill="#00E5FF" stroke="#FFF" stroke-width="1"/>
+        <circle cx="158" cy="8" r="4" fill="#FF1744" stroke="#FFF" stroke-width="1"/>
+        <path d="M 44 184 Q 38 176 38 164 Q 38 152 42 140 Q 30 138 28 128 Q 26 116 36 110 Q 34 96 42 82 Q 52 66 70 58 Q 84 52 100 52 Q 116 52 130 58 Q 148 66 158 82 Q 166 96 164 110 Q 174 116 172 128 Q 170 138 158 140 Q 162 152 162 164 Q 162 176 156 184 Z" fill="url(#bone)" stroke="#FFFDE7" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M 156 184 Q 162 176 162 164 Q 162 152 158 140 Q 170 138 172 128 Q 174 116 164 110 Q 166 96 158 82 Q 154 76 148 72 Q 156 86 158 100 Q 158 116 154 130 Q 160 142 158 156 Q 156 170 150 184 Z" fill="url(#boneShade)"/>
+        <ellipse cx="64" cy="80" rx="18" ry="12" fill="#FFFFFF" opacity="0.45"/>
+        <ellipse cx="54" cy="94" rx="10" ry="6" fill="#FFFFFF" opacity="0.35"/>
+        <ellipse cx="42" cy="126" rx="8" ry="5" fill="#FFFFFF" opacity="0.4"/>
+        <ellipse cx="158" cy="126" rx="8" ry="5" fill="#FFFFFF" opacity="0.25"/>
+        <path d="M 44 88 Q 50 80 60 76" fill="none" stroke="#B8860B" stroke-width="1.5" opacity="0.6"/>
+        <path d="M 156 88 Q 150 80 140 76" fill="none" stroke="#B8860B" stroke-width="1.5" opacity="0.6"/>
+        <ellipse cx="70" cy="116" rx="26" ry="30" fill="#3E1F00" opacity="0.35"/>
+        <ellipse cx="130" cy="116" rx="26" ry="30" fill="#3E1F00" opacity="0.35"/>
+        <ellipse cx="70" cy="116" rx="22" ry="26" fill="url(#cavity)" stroke="#FFD700" stroke-width="2.5"/>
+        <ellipse cx="130" cy="116" rx="22" ry="26" fill="url(#cavity)" stroke="#FFD700" stroke-width="2.5"/>
+        <path d="M 48 102 Q 70 92 92 102" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.7"/>
+        <path d="M 108 102 Q 130 92 152 102" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.7"/>
+        <ellipse cx="70" cy="116" rx="20" ry="24" fill="#FF1744" opacity="0.4" filter="url(#eyeBlur)"/>
+        <ellipse cx="130" cy="116" rx="20" ry="24" fill="#FF1744" opacity="0.4" filter="url(#eyeBlur)"/>
+        <ellipse cx="70" cy="118" rx="10" ry="13" fill="url(#eyeGlow)" opacity="0.9"/>
+        <ellipse cx="130" cy="118" rx="10" ry="13" fill="url(#eyeGlow)" opacity="0.9"/>
+        <circle cx="70" cy="118" r="4.5" fill="#FFFFFF" opacity="0.9"/>
+        <circle cx="130" cy="118" r="4.5" fill="#FFFFFF" opacity="0.9"/>
+        <circle cx="68.5" cy="116.5" r="2" fill="#FFFDE7"/>
+        <circle cx="128.5" cy="116.5" r="2" fill="#FFFDE7"/>
+        <circle cx="66" cy="112" r="1.2" fill="#FFFFFF" opacity="0.8"/>
+        <circle cx="126" cy="112" r="1.2" fill="#FFFFFF" opacity="0.8"/>
+        <path d="M 100 128 L 88 152 Q 88 156 92 156 L 100 150 L 108 156 Q 112 156 112 152 Z" fill="url(#cavity)" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 90 158 Q 100 162 110 158" fill="none" stroke="#3E1F00" stroke-width="1.5" opacity="0.5"/>
+        <path d="M 100 130 L 90 150" stroke="#FFFDE7" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <path d="M 32 134 Q 44 144 56 150" fill="none" stroke="#6D3B00" stroke-width="1.5" opacity="0.5"/>
+        <path d="M 168 134 Q 156 144 144 150" fill="none" stroke="#3E1F00" stroke-width="1.5" opacity="0.5"/>
+        <path d="M 54 178 Q 54 170 58 166 Q 76 170 100 170 Q 124 170 142 166 Q 146 170 146 178 Q 124 182 100 182 Q 76 182 54 178 Z" fill="url(#tooth)" stroke="#6D3B00" stroke-width="1.5"/>
+        <line x1="64" y1="168" x2="64" y2="180" stroke="#3E1F00" stroke-width="2"/>
+        <line x1="74" y1="170" x2="74" y2="182" stroke="#3E1F00" stroke-width="2"/>
+        <line x1="84" y1="170" x2="84" y2="182" stroke="#3E1F00" stroke-width="2"/>
+        <line x1="94" y1="170" x2="94" y2="182" stroke="#3E1F00" stroke-width="2"/>
+        <line x1="106" y1="170" x2="106" y2="182" stroke="#3E1F00" stroke-width="2"/>
+        <line x1="116" y1="170" x2="116" y2="182" stroke="#3E1F00" stroke-width="2"/>
+        <line x1="126" y1="170" x2="126" y2="182" stroke="#3E1F00" stroke-width="2"/>
+        <line x1="136" y1="168" x2="136" y2="180" stroke="#3E1F00" stroke-width="2"/>
+        <line x1="69" y1="172" x2="69" y2="180" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+        <line x1="89" y1="172" x2="89" y2="180" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+        <line x1="111" y1="172" x2="111" y2="180" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+        <line x1="131" y1="172" x2="131" y2="180" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+        <path d="M 56 180 Q 76 186 100 186 Q 124 186 144 180 Q 142 190 100 190 Q 58 190 56 180 Z" fill="#B8860B" stroke="#4A2800" stroke-width="1.5"/>
+        <path d="M 62 74 L 66 84 L 64 92" stroke="#8D4E00" stroke-width="1" fill="none" opacity="0.7"/>
+        <path d="M 142 74 L 138 82" stroke="#8D4E00" stroke-width="1" fill="none" opacity="0.7"/>
+        <path d="M 50 100 L 54 108" stroke="#8D4E00" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <g filter="url(#sparkBlur)">
+          <circle cx="22" cy="38" r="4" fill="#FFEB3B" opacity="0.8"/>
+          <circle cx="178" cy="46" r="4.5" fill="#FFEB3B" opacity="0.8"/>
+          <circle cx="100" cy="196" r="3.5" fill="#FFEB3B" opacity="0.8"/>
+          <circle cx="18" cy="150" r="3.5" fill="#FFEB3B" opacity="0.7"/>
+          <circle cx="182" cy="140" r="3.5" fill="#FFEB3B" opacity="0.7"/>
+        </g>
+        <circle cx="22" cy="38" r="2" fill="#FFFFFF"/>
+        <circle cx="178" cy="46" r="2.2" fill="#FFFFFF"/>
+        <circle cx="100" cy="196" r="1.8" fill="#FFFFFF"/>
       </g>
     </svg>`
   },
   {
     id: 'daily_dragon', name: 'Алмазный Дракон', rarity: 'Сверх Легендарный', cost: 500000000,
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow: visible;">
+    svg: `<svg class="daily-static" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="drgBody" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0FFFF"/><stop offset="25%" stop-color="#00E5FF"/><stop offset="55%" stop-color="#1E88E5"/><stop offset="85%" stop-color="#4A148C"/><stop offset="100%" stop-color="#1A0033"/></linearGradient>
-        <linearGradient id="drgWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E040FB"/><stop offset="50%" stop-color="#1E88E5"/><stop offset="100%" stop-color="#00E5FF"/></linearGradient>
-        <radialGradient id="drgCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#00E5FF"/><stop offset="100%" stop-color="#4A148C" stop-opacity="0"/></radialGradient>
-        <filter id="glow4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="dgBg" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#0a2a5a"/><stop offset="40%" stop-color="#041228"/><stop offset="100%" stop-color="#00060f"/></radialGradient>
+        <radialGradient id="dgAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00E5FF" stop-opacity="0.65"/><stop offset="55%" stop-color="#7C4DFF" stop-opacity="0.25"/><stop offset="100%" stop-color="#4A148C" stop-opacity="0"/></radialGradient>
+        <radialGradient id="dgBody" cx="40%" cy="30%" r="80%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="15%" stop-color="#B2EBF2"/><stop offset="35%" stop-color="#00E5FF"/><stop offset="55%" stop-color="#1E88E5"/><stop offset="75%" stop-color="#4A148C"/><stop offset="100%" stop-color="#1A0033"/></radialGradient>
+        <linearGradient id="dgWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="25%" stop-color="#E040FB"/><stop offset="50%" stop-color="#7C4DFF"/><stop offset="75%" stop-color="#1E88E5"/><stop offset="100%" stop-color="#00E5FF"/></linearGradient>
+        <linearGradient id="dgWingMembrane" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#B388FF" stop-opacity="0.85"/><stop offset="100%" stop-color="#00E5FF" stop-opacity="0.85"/></linearGradient>
+        <linearGradient id="dgWingMembrane2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7C4DFF" stop-opacity="0.85"/><stop offset="100%" stop-color="#0288D1" stop-opacity="0.85"/></linearGradient>
+        <linearGradient id="dgDiamond" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E0FFFF"/><stop offset="60%" stop-color="#80DEEA"/><stop offset="85%" stop-color="#00E5FF"/><stop offset="100%" stop-color="#0288D1"/></linearGradient>
+        <radialGradient id="dgCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="25%" stop-color="#00E5FF"/><stop offset="60%" stop-color="#4A148C" stop-opacity="0.6"/><stop offset="100%" stop-color="#4A148C" stop-opacity="0"/></radialGradient>
+        <radialGradient id="dgEye" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#FF5252"/><stop offset="70%" stop-color="#D50000"/><stop offset="100%" stop-color="#8B0000"/></radialGradient>
+        <radialGradient id="dgSpark" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#00E5FF"/><stop offset="100%" stop-color="#4A148C" stop-opacity="0"/></radialGradient>
+        <filter id="dgGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="dgSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+        <filter id="dgEyeBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.5"/></filter>
       </defs>
-      <g filter="url(#glow4)">
-        <ellipse cx="50" cy="55" rx="42" ry="40" fill="#00E5FF" opacity="0.2"/>
-        <path d="M50 42 Q15 25 5 42 Q10 52 18 55 Q10 62 8 72 Q22 70 30 62 Q24 74 22 82 Q38 76 44 62 Z" fill="url(#drgWing)" stroke="#E0FFFF" stroke-width="0.8"/>
-        <path d="M50 42 Q85 25 95 42 Q90 52 82 55 Q90 62 92 72 Q78 70 70 62 Q76 74 78 82 Q62 76 56 62 Z" fill="url(#drgWing)" stroke="#E0FFFF" stroke-width="0.8"/>
-        <path d="M20 45 Q25 40 32 42" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.7"/>
-        <path d="M80 45 Q75 40 68 42" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.7"/>
-        <path d="M36 20 Q30 6 40 3 Q42 12 44 20 Z" fill="#1A0033" stroke="#00E5FF" stroke-width="0.8"/>
-        <path d="M64 20 Q70 6 60 3 Q58 12 56 20 Z" fill="#1A0033" stroke="#00E5FF" stroke-width="0.8"/>
-        <path d="M50 14 Q34 18 32 36 Q32 52 40 62 Q46 68 50 70 Q54 68 60 62 Q68 52 68 36 Q66 18 50 14 Z" fill="url(#drgBody)" stroke="#E0FFFF" stroke-width="1.2"/>
-        <path d="M40 32 Q50 36 60 32" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.6"/>
-        <path d="M38 40 Q50 45 62 40" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.6"/>
-        <path d="M36 48 Q50 54 64 48" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.6"/>
-        <ellipse cx="42" cy="38" rx="4" ry="5" fill="#000"/>
-        <ellipse cx="58" cy="38" rx="4" ry="5" fill="#000"/>
-        <ellipse cx="42" cy="38" rx="2.5" ry="3.5" fill="#FF1744"/>
-        <ellipse cx="58" cy="38" rx="2.5" ry="3.5" fill="#FF1744"/>
-        <circle cx="42" cy="37" r="1" fill="#FFF"/>
-        <circle cx="58" cy="37" r="1" fill="#FFF"/>
-        <path d="M48 50 L50 54 L52 50" fill="none" stroke="#1E88E5" stroke-width="1"/>
-        <circle cx="48" cy="51" r="0.8" fill="#1E88E5"/>
-        <circle cx="52" cy="51" r="0.8" fill="#1E88E5"/>
-        <path d="M42 62 Q50 70 58 62" fill="none" stroke="#1A0033" stroke-width="1.5"/>
-        <path d="M44 63 L44 66 M48 64 L48 68 M52 64 L52 68 M56 63 L56 66" stroke="#FFF" stroke-width="0.8"/>
-        <circle cx="50" cy="78" r="6" fill="url(#drgCore)" opacity="0.9"/>
-        <circle cx="50" cy="78" r="3" fill="#FFFFFF" opacity="0.8"/>
-        <path d="M50 86 Q46 90 42 94 Q48 92 50 94 Q52 92 58 94 Q54 90 50 86" fill="url(#drgBody)" stroke="#00E5FF" stroke-width="0.6"/>
-        <circle cx="15" cy="18" r="1.5" fill="#FFF"/>
-        <circle cx="85" cy="20" r="1.2" fill="#FFF"/>
-        <circle cx="10" cy="80" r="1" fill="#00E5FF"/>
-        <circle cx="90" cy="78" r="1.2" fill="#00E5FF"/>
-        <circle cx="50" cy="6" r="1.5" fill="#E0FFFF"/>
-        <circle cx="30" cy="12" r="0.8" fill="#4DD0E1"/>
-        <circle cx="70" cy="10" r="0.8" fill="#4DD0E1"/>
-        <circle cx="28" cy="92" r="1" fill="#E040FB"/>
-        <circle cx="72" cy="90" r="1" fill="#E040FB"/>
+      <rect width="200" height="200" fill="url(#dgBg)"/>
+      <g fill="#FFF" opacity="0.6">
+        <circle cx="20" cy="20" r="1.5"/><circle cx="180" cy="16" r="2"/>
+        <circle cx="14" cy="80" r="1.2"/><circle cx="188" cy="88" r="1.6"/>
+        <circle cx="100" cy="6" r="2.2"/><circle cx="36" cy="180" r="1.4"/>
+        <circle cx="164" cy="184" r="1.4"/>
+      </g>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#dgAura)"/>
+      <ellipse cx="100" cy="194" rx="58" ry="6" fill="#000" opacity="0.55" filter="url(#dgSoft)"/>
+      <ellipse cx="100" cy="100" rx="75" ry="85" fill="#00E5FF" opacity="0.1" filter="url(#dgSoft)"/>
+      <g filter="url(#dgGlow)">
+        <path d="M100 86 Q40 42 12 72 Q22 94 38 100 Q22 116 18 142 Q46 138 60 120 Q48 148 44 176 Q76 160 88 128 Z" fill="url(#dgWingMembrane)" stroke="#B388FF" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M100 86 Q160 42 188 72 Q178 94 162 100 Q178 116 182 142 Q154 138 140 120 Q152 148 156 176 Q124 160 112 128 Z" fill="url(#dgWingMembrane2)" stroke="#7C4DFF" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M32 84 Q42 78 50 84" fill="none" stroke="#F3E5F5" stroke-width="1.5" opacity="0.8"/>
+        <path d="M28 114 Q44 108 58 112" fill="none" stroke="#F3E5F5" stroke-width="1.5" opacity="0.8"/>
+        <path d="M168 84 Q158 78 150 84" fill="none" stroke="#F3E5F5" stroke-width="1.5" opacity="0.8"/>
+        <path d="M172 114 Q156 108 142 112" fill="none" stroke="#F3E5F5" stroke-width="1.5" opacity="0.8"/>
+        <path d="M100 88 Q46 48 20 74 Q30 92 42 98 Q30 112 26 134 Q48 130 60 116 Z" fill="#4A148C" opacity="0.4"/>
+        <path d="M100 88 Q154 48 180 74 Q170 92 158 98 Q170 112 174 134 Q152 130 140 116 Z" fill="#1A0033" opacity="0.4"/>
+        <path d="M100 84 Q46 32 6 58 Q20 86 42 92 Q20 102 10 124 Q46 126 64 108 Q42 140 38 168 Q78 156 92 122 Z" fill="url(#dgWing)" stroke="#E0FFFF" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M100 84 Q154 32 194 58 Q180 86 158 92 Q180 102 190 124 Q154 126 136 108 Q158 140 162 168 Q122 156 108 122 Z" fill="url(#dgWing)" stroke="#E0FFFF" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M30 74 Q40 68 50 74" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.7"/>
+        <path d="M170 74 Q160 68 150 74" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.7"/>
+        <path d="M100 150 Q116 174 138 186 Q156 194 174 188 Q158 184 144 172 Q124 160 108 144 Z" fill="url(#dgBody)" stroke="#00E5FF" stroke-width="1.8"/>
+        <polygon points="124,168 130,156 136,170" fill="url(#dgDiamond)" stroke="#FFF" stroke-width="1.2"/>
+        <polygon points="146,180 154,170 154,184" fill="url(#dgDiamond)" stroke="#FFF" stroke-width="1.2"/>
+        <polygon points="160,188 170,180 170,192" fill="url(#dgDiamond)" stroke="#FFF" stroke-width="1.2"/>
+        <polygon points="128,162 131,160 132,164" fill="#FFFFFF" opacity="0.9"/>
+        <polygon points="150,174 153,172 153,178" fill="#FFFFFF" opacity="0.9"/>
+        <path d="M100 30 Q66 38 62 72 Q62 102 78 124 Q92 138 100 142 Q108 138 122 124 Q138 102 138 72 Q134 38 100 30 Z" fill="url(#dgBody)" stroke="#E0FFFF" stroke-width="2.8"/>
+        <path d="M100 30 Q72 38 68 72 Q68 100 82 122 Q86 126 92 128 Q80 114 74 94 Q72 68 86 46 Z" fill="#FFFFFF" opacity="0.3"/>
+        <path d="M100 30 Q128 38 132 72 Q132 100 118 122 Q114 126 108 128 Q120 114 126 94 Q128 68 114 46 Z" fill="#1A0033" opacity="0.35"/>
+        <path d="M74 66 Q100 76 126 66" fill="none" stroke="#E0FFFF" stroke-width="1.8" opacity="0.7"/>
+        <path d="M70 86 Q100 96 130 86" fill="none" stroke="#E0FFFF" stroke-width="1.8" opacity="0.7"/>
+        <path d="M74 106 Q100 116 126 106" fill="none" stroke="#E0FFFF" stroke-width="1.8" opacity="0.7"/>
+        <path d="M70 42 Q54 12 78 2 Q84 18 88 40 Z" fill="#1A0033" stroke="#00E5FF" stroke-width="2.2"/>
+        <path d="M130 42 Q146 12 122 2 Q116 18 112 40 Z" fill="#1A0033" stroke="#00E5FF" stroke-width="2.2"/>
+        <path d="M72 40 Q60 20 76 10" fill="none" stroke="#E0FFFF" stroke-width="1.2" opacity="0.6"/>
+        <path d="M128 40 Q140 20 124 10" fill="none" stroke="#E0FFFF" stroke-width="1.2" opacity="0.6"/>
+        <polygon points="88,28 92,10 96,28" fill="url(#dgDiamond)" stroke="#FFF" stroke-width="1.2"/>
+        <polygon points="104,28 108,10 112,28" fill="url(#dgDiamond)" stroke="#FFF" stroke-width="1.2"/>
+        <ellipse cx="80" cy="74" rx="11" ry="13" fill="#000" stroke="#00E5FF" stroke-width="1.5"/>
+        <ellipse cx="120" cy="74" rx="11" ry="13" fill="#000" stroke="#00E5FF" stroke-width="1.5"/>
+        <ellipse cx="80" cy="74" rx="8" ry="10" fill="url(#dgEye)"/>
+        <ellipse cx="120" cy="74" rx="8" ry="10" fill="url(#dgEye)"/>
+        <ellipse cx="80" cy="74" rx="5" ry="6" fill="#FFFFFF" opacity="0.5" filter="url(#dgEyeBlur)"/>
+        <ellipse cx="120" cy="74" rx="5" ry="6" fill="#FFFFFF" opacity="0.5" filter="url(#dgEyeBlur)"/>
+        <circle cx="78" cy="70" r="3" fill="#FFFFFF"/>
+        <circle cx="118" cy="70" r="3" fill="#FFFFFF"/>
+        <circle cx="82" cy="78" r="1.5" fill="#FF8A80" opacity="0.9"/>
+        <circle cx="122" cy="78" r="1.5" fill="#FF8A80" opacity="0.9"/>
+        <path d="M95 88 L100 98 L105 88" fill="none" stroke="#00E5FF" stroke-width="1.8"/>
+        <circle cx="95" cy="91" r="1.5" fill="#00E5FF"/>
+        <circle cx="105" cy="91" r="1.5" fill="#00E5FF"/>
+        <path d="M78 116 Q100 134 122 116" fill="none" stroke="#1A0033" stroke-width="3.5"/>
+        <path d="M82 118 L86 134 L94 122 M106 122 L114 134 L118 118" fill="#FFFFFF" stroke="#1A0033" stroke-width="1"/>
+        <path d="M82 120 L85 128 M94 122 L96 132 M106 122 L104 132 M118 120 L115 128" stroke="#FFFFFF" stroke-width="1.8"/>
+        <path d="M84 122 L86 126 M96 124 L97 128 M104 124 L103 128 M116 122 L114 126" stroke="#E0FFFF" stroke-width="0.8"/>
+        <circle cx="100" cy="158" r="14" fill="url(#dgCore)" opacity="0.95"/>
+        <polygon points="100,146 110,158 100,170 90,158" fill="url(#dgDiamond)" stroke="#FFF" stroke-width="1.5"/>
+        <polygon points="100,151 105,158 100,165 95,158" fill="#FFFFFF" opacity="0.9"/>
+        <polygon points="100,154 102,158 100,162 98,158" fill="#E0FFFF" opacity="0.7"/>
+        <circle cx="18" cy="38" r="4" fill="url(#dgSpark)"/>
+        <circle cx="182" cy="42" r="4.5" fill="url(#dgSpark)"/>
+        <circle cx="100" cy="10" r="4" fill="url(#dgSpark)"/>
+        <circle cx="26" cy="150" r="3.5" fill="url(#dgSpark)"/>
+        <circle cx="174" cy="156" r="3.5" fill="url(#dgSpark)"/>
+        <circle cx="50" cy="60" r="2" fill="#E0FFFF" opacity="0.7"/>
+        <circle cx="150" cy="64" r="2" fill="#E0FFFF" opacity="0.7"/>
       </g>
     </svg>`
   }
@@ -828,7 +1160,10 @@ const DEFAULT_STATE = {
   accountValue: 0, friends: [], myId: "", nickname: "",
   dailyNftPurchaseDate: "", lastDailyNftOpenedDate: "",
   rebirthCount: 0, rebirthNFTs: [], totalEarned: 0, fixVersion: 0,
-  warningDismissed: false
+  warningDismissed: false,
+  boostForever: false,
+  boostExpiresAt: 0,
+  boostType: ''
 };
 
 let state = loadState();
@@ -890,6 +1225,9 @@ if (state.dailyStreak >= 14) {
 if (state.totalDailyClaims === 0 && state.dailyStreak > 0) state.totalDailyClaims = state.dailyStreak;
 if (!Array.isArray(state.rebirthNFTs)) state.rebirthNFTs = [];
 if (typeof state.rebirthCount !== 'number') state.rebirthCount = 0;
+if (typeof state.boostForever !== 'boolean') state.boostForever = false;
+if (typeof state.boostExpiresAt !== 'number') state.boostExpiresAt = 0;
+if (typeof state.boostType !== 'string') state.boostType = '';
 
 if (clampLegacyLevels(state)) { state.lastPlayedTime = Date.now(); }
 if (applyFixVersion(state)) { state.lastPlayedTime = Date.now(); }
@@ -1003,21 +1341,22 @@ async function saveStateNow() {
   await flushCloudSave();
 }
 
-function getRebirthMultiplier() {
-  return 1 + REBIRTH_MULT_PER * state.rebirthCount;
-}
+function getRebirthMultiplier() { return 1 + REBIRTH_MULT_PER * state.rebirthCount; }
+function getPassiveRebirthMultiplier() { return state.rebirthCount >= 3 ? getRebirthMultiplier() : 1; }
 
-function getPassiveRebirthMultiplier() {
-  return state.rebirthCount >= 3 ? getRebirthMultiplier() : 1;
+function getBoostMultiplier() {
+  if (state.boostForever) return 1.5;
+  if (state.boostExpiresAt && state.boostExpiresAt > Date.now()) return 1.5;
+  return 1;
 }
 
 function calcPerClick() {
   const base = (1 + state.bonusPerClick) * Math.pow(CLICK_MULT, state.perClickLevel);
-  return Math.floor(base * getRebirthMultiplier());
+  return Math.floor(base * getBoostMultiplier() * getRebirthMultiplier());
 }
 function calcPerSecond() {
   const base = (1 + state.bonusPerSecond) * Math.pow(AUTO_MULT, state.autoLevel);
-  return Math.floor(base * getPassiveRebirthMultiplier());
+  return Math.floor(base * getBoostMultiplier() * getPassiveRebirthMultiplier());
 }
 function upgradeCost(u) { return Math.floor(u.baseCost * Math.pow(u.costMult, state[u.levelKey])); }
 
@@ -1179,6 +1518,107 @@ window.confirmRebirth = async function() {
   showToast(`🔥 Перерождение ${ROMAN[state.rebirthCount]}! ×${getRebirthMultiplier().toFixed(1)} к клику`);
 }
 
+// ===== БУСТЫ =====
+function renderBoostModal() {
+  const banner = document.getElementById('boostActiveBanner');
+  const list = document.getElementById('boostList');
+
+  if (state.boostForever) {
+    banner.innerHTML = `<div class="boost-active-banner">👑 ×1.5 активен навсегда</div>`;
+  } else if (state.boostExpiresAt > Date.now()) {
+    const left = state.boostExpiresAt - Date.now();
+    const d = Math.floor(left / 86400000);
+    const h = Math.floor((left % 86400000) / 3600000);
+    const m = Math.floor((left % 3600000) / 60000);
+    banner.innerHTML = `<div class="boost-active-banner">⚡ ×1.5 ещё ${d}д ${h}ч ${m}м</div>`;
+  } else {
+    banner.innerHTML = '';
+  }
+
+  list.innerHTML = '';
+  Object.keys(BOOST_INFO).forEach(type => {
+    const b = BOOST_INFO[type];
+    const price = BOOST_PRICES[type];
+    const owned = type === 'forever' && state.boostForever;
+
+    const item = document.createElement('div');
+    item.className = 'boost-item';
+    item.innerHTML = `
+      <div class="emoji">${b.emoji}</div>
+      <div class="info">
+        <h4>${b.name}</h4>
+        <p>${b.desc}</p>
+      </div>
+      <button class="price-btn ${owned ? 'owned' : ''}" ${owned ? 'disabled' : ''}>
+        ${owned ? '✓ Куплено' : price + ' ⭐'}
+      </button>
+    `;
+    if (!owned) {
+      item.querySelector('.price-btn').addEventListener('click', () => buyBoost(type));
+    }
+    list.appendChild(item);
+  });
+}
+
+window.openBoostModal = function() {
+  renderBoostModal();
+  document.getElementById('boostModal').classList.add('active');
+}
+window.closeBoostModal = function() {
+  document.getElementById('boostModal').classList.remove('active');
+}
+
+window.buyBoost = function(type) {
+  const stars = BOOST_PRICES[type];
+  if (!stars) return;
+
+  if (type === 'forever' && state.boostForever) {
+    showToast("Уже куплено!"); return;
+  }
+
+  if (!window.Telegram?.WebApp?.openInvoice) {
+    showToast("Оплата недоступна в этом клиенте");
+    return;
+  }
+
+  const invoice = {
+    title: 'Буст ×1.5 дохода',
+    description: BOOST_INFO[type].desc,
+    payload: 'boost_' + type,
+    currency: 'XTR',
+    prices: [{ label: 'Буст', amount: stars }],
+  };
+
+  window.Telegram.WebApp.openInvoice(invoice, (status) => {
+    if (status === 'paid') {
+      activateBoost(type);
+      showToast(`✅ Буст «${BOOST_INFO[type].name}» активирован!`);
+    } else if (status === 'cancelled') {
+      showToast('Оплата отменена');
+    } else {
+      showToast('Оплата не удалась');
+    }
+  });
+};
+
+function activateBoost(type) {
+  const now = Date.now();
+  if (type === 'forever') {
+    state.boostForever = true;
+    state.boostExpiresAt = 0;
+    state.boostType = 'forever';
+  } else if (type === 'week') {
+    state.boostExpiresAt = Math.max(now, state.boostExpiresAt || 0) + 7 * 86400000;
+    state.boostType = 'week';
+  } else if (type === 'month') {
+    state.boostExpiresAt = Math.max(now, state.boostExpiresAt || 0) + 30 * 86400000;
+    state.boostType = 'month';
+  }
+  saveStateNow();
+  updateUI();
+  renderBoostModal();
+}
+
 window.addFriend = async function() {
   const input = document.getElementById('friendIdInput');
   const friendId = input.value.trim().toUpperCase();
@@ -1247,7 +1687,8 @@ window.viewFriendProfile = async function(docId) {
     document.getElementById('fValue').textContent = formatNum(data.accountValue || 0);
     const mult = 1 + REBIRTH_MULT_PER * (data.rebirthCount || 0);
     const passiveMult = (data.rebirthCount || 0) >= 3 ? mult : 1;
-    document.getElementById('fIncome').textContent = formatNum(Math.floor((1 + (data.bonusPerSecond||0)) * Math.pow(AUTO_MULT, data.autoLevel||0) * passiveMult)) + '/сек';
+    const boostMult = (data.boostForever || (data.boostExpiresAt && data.boostExpiresAt > Date.now())) ? 1.5 : 1;
+    document.getElementById('fIncome').textContent = formatNum(Math.floor((1 + (data.bonusPerSecond||0)) * Math.pow(AUTO_MULT, data.autoLevel||0) * passiveMult * boostMult)) + '/сек';
 
     const invGrid = document.getElementById('fInventory');
     invGrid.innerHTML = '';
@@ -1550,16 +1991,69 @@ function spawnSparks(x, y) {
   }
 }
 
+// ===== ЗАЩИТА ОТ АВТОКЛИКЕРОВ =====
+const clickLog = [];
+const MAX_CPS = 15;
+const INTERVAL_STD_MIN = 5;
+const COORD_SPREAD_MIN = 3;
+const LOG_SIZE = 12;
+let lastWarnTs = 0;
+
+function warnFast() {
+  const now = Date.now();
+  if (now - lastWarnTs < 3000) return;
+  lastWarnTs = now;
+  showToast("⚠️ Слишком быстро!");
+}
+
+function isAutoClicker(e, x, y) {
+  if (!e.isTrusted) return 'untrusted';
+  const now = Date.now();
+  clickLog.push({ ts: now, x, y });
+  if (clickLog.length > LOG_SIZE) clickLog.shift();
+
+  const lastSec = clickLog.filter(c => c.ts > now - 1000);
+  if (lastSec.length > MAX_CPS) return 'too_fast';
+
+  if (clickLog.length >= 6) {
+    const intervals = [];
+    for (let i = 1; i < clickLog.length; i++) {
+      intervals.push(clickLog[i].ts - clickLog[i - 1].ts);
+    }
+    const avg = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+    const variance = intervals.reduce((a, b) => a + Math.pow(b - avg, 2), 0) / intervals.length;
+    const std = Math.sqrt(variance);
+    if (std < INTERVAL_STD_MIN && avg < 300) return 'uniform';
+  }
+
+  if (clickLog.length >= 6) {
+    const xs = clickLog.map(c => c.x);
+    const ys = clickLog.map(c => c.y);
+    const spreadX = Math.max(...xs) - Math.min(...xs);
+    const spreadY = Math.max(...ys) - Math.min(...ys);
+    if (spreadX < COORD_SPREAD_MIN && spreadY < COORD_SPREAD_MIN) return 'same_coord';
+  }
+  return null;
+}
+
 function handleClick(e) {
+  const rect = clickerZone.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  const suspicious = isAutoClicker(e, x, y);
+  if (suspicious) {
+    console.warn('🛡️ Автокликер:', suspicious);
+    warnFast();
+    return;
+  }
+
   const gain = calcPerClick();
   state.balance += gain;
   state.totalClicks++;
   state.totalEarned = (state.totalEarned || 0) + gain;
   scheduleSave();
   playClickSound();
-  const rect = clickerZone.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
   spawnFloatingText(x - 20, y - 20, '+' + formatNum(gain));
   spawnSparks(x, y);
   updateUI();
@@ -1579,6 +2073,23 @@ setInterval(() => {
     updateUI();
   }
 }, 1000);
+
+// Таймер сгорания буста
+setInterval(() => {
+  if (state.boostExpiresAt && state.boostExpiresAt <= Date.now()) {
+    state.boostExpiresAt = 0;
+    state.boostType = '';
+    scheduleSave();
+    updateUI();
+    if (document.getElementById('boostModal').classList.contains('active')) {
+      renderBoostModal();
+    }
+  } else if (state.boostExpiresAt && state.boostExpiresAt > Date.now()) {
+    if (document.getElementById('boostModal').classList.contains('active')) {
+      renderBoostModal();
+    }
+  }
+}, 60000);
 
 function renderUpgrades() {
   const list = document.getElementById('upgradesList');
@@ -1768,7 +2279,6 @@ window.claimOfflineEarnings = async function() {
   document.getElementById('offlineModal').classList.remove('active');
 };
 
-// ===== Предупреждение =====
 function maybeShowWarning() {
   if (state.warningDismissed) return;
   setTimeout(() => {
@@ -1833,6 +2343,9 @@ async function loadCloud() {
       }
       if (!Array.isArray(cloudData.rebirthNFTs)) cloudData.rebirthNFTs = [];
       if (typeof cloudData.rebirthCount !== 'number') cloudData.rebirthCount = 0;
+      if (typeof cloudData.boostForever !== 'boolean') cloudData.boostForever = false;
+      if (typeof cloudData.boostExpiresAt !== 'number') cloudData.boostExpiresAt = 0;
+      if (typeof cloudData.boostType !== 'string') cloudData.boostType = '';
 
       state = { ...DEFAULT_STATE, ...cloudData };
       if (!state.myId) state.myId = 'TON-' + Math.random().toString(36).substr(2, 4).toUpperCase();
