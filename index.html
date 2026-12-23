@@ -44,15 +44,16 @@
     width: 8px; height: 8px; background: #ff3b30;
     border-radius: 50%; border: 2px solid #030812;
   }
-  .balance-wrap { display: flex; align-items: center; gap: 6px; }
+  .balance-wrap { display: flex; align-items: center; gap: 4px; }
   .balance-box { border-radius: 20px; padding: 6px 12px; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); }
   .balance-box .ton-icon { color: #5ee0ff; font-size: 16px; }
   .plus-btn {
-    width: 32px; height: 32px; border-radius: 50%;
+    width: 24px; height: 24px; border-radius: 50%;
     background: linear-gradient(135deg, #5ee0ff, #7c4dff);
-    border: none; color: #fff; font-size: 22px; font-weight: 900;
+    border: none; color: #fff; font-size: 16px; font-weight: 900;
     line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 15px rgba(94, 224, 255, 0.5); transition: transform 0.1s; padding-bottom: 3px;
+    box-shadow: 0 0 10px rgba(94, 224, 255, 0.5); transition: transform 0.1s;
+    padding-bottom: 2px; flex-shrink: 0;
   }
   .plus-btn:active { transform: scale(0.85); }
   .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; flex-shrink: 0; }
@@ -79,8 +80,8 @@
   .click-hint { margin-top: 20px; font-size: 13px; opacity: 0.6; text-align: center; letter-spacing: 1px; }
   .float-text { position: absolute; pointer-events: none; font-weight: 800; font-size: 22px; color: #8af0ff; text-shadow: 0 2px 10px rgba(0,0,0,0.8), 0 0 15px rgba(94,224,255,0.8); animation: floatUp 0.9s ease-out forwards; z-index: 100; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(0.8); opacity: 1; } 100% { transform: translateY(-90px) scale(1.2); opacity: 0; } }
-  .nav { display: flex; gap: 6px; border-radius: 18px; padding: 6px; margin-top: 10px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
-  .nav button { flex: 1; background: transparent; border: none; color: #fff; font-size: 12px; font-weight: 600; padding: 10px 2px; border-radius: 14px; cursor: pointer; transition: all 0.1s; font-family: inherit; }
+  .nav { display: flex; gap: 4px; border-radius: 18px; padding: 5px; margin-top: 10px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
+  .nav button { flex: 1; background: transparent; border: none; color: #fff; font-size: 10px; font-weight: 600; padding: 8px 1px; border-radius: 14px; cursor: pointer; transition: all 0.1s; font-family: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nav button:active { transform: scale(0.95); }
   .nav button.active { background: linear-gradient(135deg, #5ee0ff, #0088cc); box-shadow: 0 4px 15px rgba(94, 224, 255, 0.4); color: #030812; }
   .panel { display: none; flex-direction: column; gap: 10px; padding-bottom: 20px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -216,7 +217,7 @@
   .warn-checkbox { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px; cursor: pointer; font-size: 14px; }
   .warn-checkbox input { width: 18px; height: 18px; accent-color: #ffd700; cursor: pointer; }
 
-  /* ===== БУСТЫ ===== */
+  /* ===== БУСТЫ / ЗВЁЗДЫ ===== */
   .boost-active-banner {
     background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(0,0,0,0.4));
     border: 1px solid #ffd700; border-radius: 14px; padding: 12px;
@@ -241,6 +242,14 @@
   .boost-item .price-btn:active { transform: scale(0.92); }
   .boost-item .price-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; }
   .boost-item .price-btn.owned { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; cursor: default; }
+  .stars-balance-box {
+    background: rgba(255,215,0,0.12);
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
 
   /* Плавные анимации для перерожденческих NFT */
   @keyframes gentleFloat { 0%, 100% { transform: translateY(0) rotateY(0deg) rotateX(0deg); } 25% { transform: translateY(-1.5px) rotateY(1deg) rotateX(-0.5deg); } 50% { transform: translateY(0) rotateY(0deg) rotateX(0deg); } 75% { transform: translateY(-1.5px) rotateY(-1deg) rotateX(0.5deg); } }
@@ -252,6 +261,11 @@
   .anim-flicker { animation: gentleFlicker 15s ease-in-out infinite; }
   .anim-spin { animation: verySlowSpin 180s linear infinite; transform-origin: center; transform-box: fill-box; }
   .anim-sway { animation: gentleSway 30s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+  @media (max-width: 360px) {
+    .nav button { font-size: 9px; padding: 8px 1px; }
+    .plus-btn { width: 22px; height: 22px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -267,13 +281,12 @@
       <div class="icon-btn" onclick="openPanel('profile')" style="font-size:16px;">👤</div>
       <div class="icon-btn" onclick="openPanel('leaderboard')" style="font-size:16px;">🏆</div>
       <div class="icon-btn calendar-btn" id="calendarBtn" onclick="openDailyModal()">📅</div>
-      <div class="icon-btn" onclick="switchToInventory()">🎒</div>
       <div class="balance-wrap">
+        <button class="plus-btn" onclick="openStarsModal()">+</button>
         <div class="balance-box">
           <span class="ton-icon">◈</span>
           <span id="balance">0</span>
         </div>
-        <button class="plus-btn" onclick="openBoostModal()">+</button>
       </div>
     </div>
   </div>
@@ -402,6 +415,7 @@
     <button data-panel="upgrades">⚡ Апгрейды</button>
     <button data-panel="gifts">🎁 Подарки</button>
     <button data-panel="nft">💎 NFT</button>
+    <button data-panel="inventory">🎒 Инвентарь</button>
   </div>
 </div>
 
@@ -439,13 +453,21 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="boostModal">
-  <div class="modal-content" style="border-color:#5ee0ff;">
-    <button class="modal-close" onclick="closeBoostModal()">×</button>
-    <div class="modal-title" style="color:#5ee0ff;">👑 Бусты дохода</div>
-    <div class="modal-subtitle">×1.5 к базовому доходу</div>
-    <div id="boostActiveBanner"></div>
-    <div id="boostList"></div>
+<div class="modal-overlay" id="starsModal">
+  <div class="modal-content" style="border-color:#ffd700;">
+    <button class="modal-close" onclick="closeStarsModal()">×</button>
+    <div class="modal-title" style="color:#ffd700;">⭐ Звёзды</div>
+    <div class="modal-subtitle">Пополни баланс и трать на бусты</div>
+    <div class="stars-balance-box">
+      <span style="font-size:14px; opacity:0.8;">Твой баланс:</span>
+      <div style="font-size:28px; font-weight:900; color:#ffd700; margin-top:4px;">⭐ <span id="starsBalanceDisplay">0</span></div>
+    </div>
+    <div class="inv-tabs" style="margin-bottom:15px;">
+      <button id="tab-stars-topup" class="active" onclick="switchStarsTab('topup')">💳 Пополнить</button>
+      <button id="tab-stars-boosts" onclick="switchStarsTab('boosts')">👑 Бусты</button>
+    </div>
+    <div id="starsTopupList"></div>
+    <div id="starsBoostsList" style="display:none;"></div>
   </div>
 </div>
 
@@ -510,6 +532,7 @@ const MAX_REBIRTHS = 5;
 const REBIRTH_MULT_PER = 0.5;
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
 
+const STAR_PACKS = [20, 50, 100, 200];
 const BOOST_PRICES = { week: 20, month: 50, forever: 100 };
 const BOOST_INFO = {
   week:    { emoji: '⚡', name: '×1.5 на неделю',  desc: '7 дней' },
@@ -1163,7 +1186,8 @@ const DEFAULT_STATE = {
   warningDismissed: false,
   boostForever: false,
   boostExpiresAt: 0,
-  boostType: ''
+  boostType: '',
+  starsBalance: 0
 };
 
 let state = loadState();
@@ -1228,6 +1252,7 @@ if (typeof state.rebirthCount !== 'number') state.rebirthCount = 0;
 if (typeof state.boostForever !== 'boolean') state.boostForever = false;
 if (typeof state.boostExpiresAt !== 'number') state.boostExpiresAt = 0;
 if (typeof state.boostType !== 'string') state.boostType = '';
+if (typeof state.starsBalance !== 'number') state.starsBalance = 0;
 
 if (clampLegacyLevels(state)) { state.lastPlayedTime = Date.now(); }
 if (applyFixVersion(state)) { state.lastPlayedTime = Date.now(); }
@@ -1428,16 +1453,12 @@ window.openPanel = function(panelId) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
   document.getElementById('panel-' + panelId).classList.add('active');
+  const navBtn = document.querySelector(`.nav button[data-panel="${panelId}"]`);
+  if (navBtn) navBtn.classList.add('active');
   if (panelId === 'profile') {
     loadFriends();
     document.getElementById('nickInput').value = state.nickname || '';
   } else if (panelId === 'leaderboard') loadLeaderboard();
-}
-
-window.switchToInventory = function() {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('panel-inventory').classList.add('active');
 }
 
 window.copyMyId = function() {
@@ -1518,28 +1539,68 @@ window.confirmRebirth = async function() {
   showToast(`🔥 Перерождение ${ROMAN[state.rebirthCount]}! ×${getRebirthMultiplier().toFixed(1)} к клику`);
 }
 
-// ===== БУСТЫ =====
-function renderBoostModal() {
-  const banner = document.getElementById('boostActiveBanner');
-  const list = document.getElementById('boostList');
+// ===== ЗВЁЗДЫ И БУСТЫ =====
+window.openStarsModal = function() {
+  renderStarsModal();
+  document.getElementById('starsModal').classList.add('active');
+}
+window.closeStarsModal = function() {
+  document.getElementById('starsModal').classList.remove('active');
+}
+
+window.switchStarsTab = function(tab) {
+  document.getElementById('tab-stars-topup').classList.toggle('active', tab === 'topup');
+  document.getElementById('tab-stars-boosts').classList.toggle('active', tab === 'boosts');
+  document.getElementById('starsTopupList').style.display = tab === 'topup' ? 'block' : 'none';
+  document.getElementById('starsBoostsList').style.display = tab === 'boosts' ? 'block' : 'none';
+}
+
+function renderStarsModal() {
+  document.getElementById('starsBalanceDisplay').textContent = state.starsBalance || 0;
+
+  // Пакеты
+  const topupList = document.getElementById('starsTopupList');
+  topupList.innerHTML = '';
+  STAR_PACKS.forEach(amount => {
+    const item = document.createElement('div');
+    item.className = 'boost-item';
+    item.innerHTML = `
+      <div class="emoji">⭐</div>
+      <div class="info">
+        <h4>${amount} звёзд</h4>
+        <p>Пополнить баланс</p>
+      </div>
+      <button class="price-btn">${amount} ⭐</button>
+    `;
+    item.querySelector('.price-btn').addEventListener('click', () => buyStarPack(amount));
+    topupList.appendChild(item);
+  });
+
+  // Бусты
+  const boostList = document.getElementById('starsBoostsList');
+  boostList.innerHTML = '';
 
   if (state.boostForever) {
-    banner.innerHTML = `<div class="boost-active-banner">👑 ×1.5 активен навсегда</div>`;
+    const b = document.createElement('div');
+    b.className = 'boost-active-banner';
+    b.textContent = '👑 ×1.5 активен навсегда';
+    boostList.appendChild(b);
   } else if (state.boostExpiresAt > Date.now()) {
     const left = state.boostExpiresAt - Date.now();
     const d = Math.floor(left / 86400000);
     const h = Math.floor((left % 86400000) / 3600000);
     const m = Math.floor((left % 3600000) / 60000);
-    banner.innerHTML = `<div class="boost-active-banner">⚡ ×1.5 ещё ${d}д ${h}ч ${m}м</div>`;
-  } else {
-    banner.innerHTML = '';
+    const b = document.createElement('div');
+    b.className = 'boost-active-banner';
+    b.textContent = `⚡ ×1.5 ещё ${d}д ${h}ч ${m}м`;
+    boostList.appendChild(b);
   }
 
-  list.innerHTML = '';
   Object.keys(BOOST_INFO).forEach(type => {
     const b = BOOST_INFO[type];
     const price = BOOST_PRICES[type];
     const owned = type === 'forever' && state.boostForever;
+    const canBuy = (state.starsBalance || 0) >= price;
 
     const item = document.createElement('div');
     item.className = 'boost-item';
@@ -1549,50 +1610,38 @@ function renderBoostModal() {
         <h4>${b.name}</h4>
         <p>${b.desc}</p>
       </div>
-      <button class="price-btn ${owned ? 'owned' : ''}" ${owned ? 'disabled' : ''}>
+      <button class="price-btn ${owned ? 'owned' : ''}" ${owned ? 'disabled' : (!canBuy ? 'disabled' : '')}>
         ${owned ? '✓ Куплено' : price + ' ⭐'}
       </button>
     `;
-    if (!owned) {
-      item.querySelector('.price-btn').addEventListener('click', () => buyBoost(type));
+    if (!owned && canBuy) {
+      item.querySelector('.price-btn').addEventListener('click', () => buyBoostWithStars(type));
     }
-    list.appendChild(item);
+    boostList.appendChild(item);
   });
 }
 
-window.openBoostModal = function() {
-  renderBoostModal();
-  document.getElementById('boostModal').classList.add('active');
-}
-window.closeBoostModal = function() {
-  document.getElementById('boostModal').classList.remove('active');
-}
-
-window.buyBoost = function(type) {
-  const stars = BOOST_PRICES[type];
-  if (!stars) return;
-
-  if (type === 'forever' && state.boostForever) {
-    showToast("Уже куплено!"); return;
-  }
-
+window.buyStarPack = function(amount) {
   if (!window.Telegram?.WebApp?.openInvoice) {
     showToast("Оплата недоступна в этом клиенте");
     return;
   }
 
   const invoice = {
-    title: 'Буст ×1.5 дохода',
-    description: BOOST_INFO[type].desc,
-    payload: 'boost_' + type,
+    title: 'Пополнение звёзд',
+    description: `${amount} звёзд`,
+    payload: 'stars_pack_' + amount,
     currency: 'XTR',
-    prices: [{ label: 'Буст', amount: stars }],
+    prices: [{ label: `${amount} звёзд`, amount: amount }],
   };
 
   window.Telegram.WebApp.openInvoice(invoice, (status) => {
     if (status === 'paid') {
-      activateBoost(type);
-      showToast(`✅ Буст «${BOOST_INFO[type].name}» активирован!`);
+      state.starsBalance = (state.starsBalance || 0) + amount;
+      saveStateNow();
+      updateUI();
+      renderStarsModal();
+      showToast(`✅ +${amount} звёзд!`);
     } else if (status === 'cancelled') {
       showToast('Оплата отменена');
     } else {
@@ -1601,7 +1650,14 @@ window.buyBoost = function(type) {
   });
 };
 
-function activateBoost(type) {
+window.buyBoostWithStars = function(type) {
+  const cost = BOOST_PRICES[type];
+  if ((state.starsBalance || 0) < cost) {
+    showToast("Недостаточно звёзд!");
+    switchStarsTab('topup');
+    return;
+  }
+  state.starsBalance -= cost;
   const now = Date.now();
   if (type === 'forever') {
     state.boostForever = true;
@@ -1616,8 +1672,9 @@ function activateBoost(type) {
   }
   saveStateNow();
   updateUI();
-  renderBoostModal();
-}
+  renderStarsModal();
+  showToast(`✅ Буст «${BOOST_INFO[type].name}» активирован!`);
+};
 
 window.addFriend = async function() {
   const input = document.getElementById('friendIdInput');
@@ -1991,7 +2048,6 @@ function spawnSparks(x, y) {
   }
 }
 
-// ===== ЗАЩИТА ОТ АВТОКЛИКЕРОВ =====
 const clickLog = [];
 const MAX_CPS = 15;
 const INTERVAL_STD_MIN = 5;
@@ -2074,20 +2130,15 @@ setInterval(() => {
   }
 }, 1000);
 
-// Таймер сгорания буста
 setInterval(() => {
   if (state.boostExpiresAt && state.boostExpiresAt <= Date.now()) {
     state.boostExpiresAt = 0;
     state.boostType = '';
     scheduleSave();
     updateUI();
-    if (document.getElementById('boostModal').classList.contains('active')) {
-      renderBoostModal();
-    }
-  } else if (state.boostExpiresAt && state.boostExpiresAt > Date.now()) {
-    if (document.getElementById('boostModal').classList.contains('active')) {
-      renderBoostModal();
-    }
+  }
+  if (document.getElementById('starsModal').classList.contains('active')) {
+    renderStarsModal();
   }
 }, 60000);
 
@@ -2346,6 +2397,7 @@ async function loadCloud() {
       if (typeof cloudData.boostForever !== 'boolean') cloudData.boostForever = false;
       if (typeof cloudData.boostExpiresAt !== 'number') cloudData.boostExpiresAt = 0;
       if (typeof cloudData.boostType !== 'string') cloudData.boostType = '';
+      if (typeof cloudData.starsBalance !== 'number') cloudData.starsBalance = 0;
 
       state = { ...DEFAULT_STATE, ...cloudData };
       if (!state.myId) state.myId = 'TON-' + Math.random().toString(36).substr(2, 4).toUpperCase();
