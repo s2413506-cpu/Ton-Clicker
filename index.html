@@ -7,25 +7,17 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #030812;
-    color: #fff;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-    user-select: none;
-    position: relative;
+    background-color: #030812; color: #fff; height: 100vh;
+    display: flex; justify-content: center; overflow: hidden;
+    user-select: none; position: relative;
   }
-
   .bg-pattern {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 5L75 40L40 75L5 40L40 5Z' fill='none' stroke='%230088cc' stroke-width='1' stroke-opacity='0.1'/%3E%3C/svg%3E");
     background-size: 80px 80px; z-index: -2;
   }
-
   .glow-circle { position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; opacity: 0.6; }
   .circle-1 { width: 400px; height: 400px; background: #0088cc; top: -100px; left: -100px; animation: float1 30s infinite ease-in-out alternate; }
   .circle-2 { width: 300px; height: 300px; background: #5ee0ff; bottom: -50px; right: -50px; animation: float2 35s infinite ease-in-out alternate; }
@@ -35,43 +27,30 @@
   @keyframes float3 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(50px, -100px) scale(1.1); } }
 
   .app { width: 100%; max-width: 480px; height: 100vh; display: flex; flex-direction: column; padding: 16px; position: relative; z-index: 1; overflow: hidden; }
-  
   .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-shrink: 0; }
   .logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,136,204,0.8); }
   .logo span { color: #5ee0ff; }
-  
   .header-right { display: flex; align-items: center; gap: 6px; }
-  
   .icon-btn {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    width: 36px; height: 36px;
+    background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%; width: 36px; height: 36px;
     display: flex; align-items: center; justify-content: center;
     font-size: 18px; cursor: pointer; position: relative;
     transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s;
   }
   .icon-btn:active { transform: scale(0.85); background: rgba(255, 255, 255, 0.2); }
-  
   .calendar-btn.has-bonus::after {
     content: ''; position: absolute; top: 2px; right: 2px;
     width: 8px; height: 8px; background: #ff3b30;
     border-radius: 50%; border: 2px solid #030812;
   }
-
-  .loading-icon.spin { animation: spin 1s linear infinite; }
-  @keyframes spin { 100% { transform: rotate(360deg); } }
-
   .balance-box { border-radius: 20px; padding: 6px 12px; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); }
   .balance-box .ton-icon { color: #5ee0ff; font-size: 16px; }
-  
   .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; flex-shrink: 0; }
   .stat-card { background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); border-radius: 14px; padding: 10px; text-align: center; backdrop-filter: blur(16px); }
   .stat-card .label { font-size: 11px; opacity: 0.7; text-transform: uppercase; }
   .stat-card .value { font-size: 15px; font-weight: 700; margin-top: 2px; color: #5ee0ff; }
-  
   .clicker-zone { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; min-height: 300px; flex-shrink: 0; }
-  
   .ton-coin {
     width: 200px; height: 200px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #8af0ff, #0088cc 60%, #003a5c);
@@ -88,47 +67,54 @@
   }
   .ton-coin:active { transform: scale(0.92); }
   .ton-coin::after { content: 'TON'; position: absolute; bottom: 22px; font-size: 22px; letter-spacing: 4px; opacity: 0.9; font-weight: 800; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
-  
   .click-hint { margin-top: 20px; font-size: 13px; opacity: 0.6; text-align: center; letter-spacing: 1px; }
-  
   .float-text { position: absolute; pointer-events: none; font-weight: 800; font-size: 22px; color: #8af0ff; text-shadow: 0 2px 10px rgba(0,0,0,0.8), 0 0 15px rgba(94,224,255,0.8); animation: floatUp 0.9s ease-out forwards; z-index: 100; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(0.8); opacity: 1; } 100% { transform: translateY(-90px) scale(1.2); opacity: 0; } }
-  
   .nav { display: flex; gap: 6px; border-radius: 18px; padding: 6px; margin-top: 10px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
   .nav button { flex: 1; background: transparent; border: none; color: #fff; font-size: 12px; font-weight: 600; padding: 10px 2px; border-radius: 14px; cursor: pointer; transition: all 0.1s; font-family: inherit; }
   .nav button:active { transform: scale(0.95); }
   .nav button.active { background: linear-gradient(135deg, #5ee0ff, #0088cc); box-shadow: 0 4px 15px rgba(94, 224, 255, 0.4); color: #030812; }
-  
   .panel { display: none; flex-direction: column; gap: 10px; padding-bottom: 20px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .panel.active { display: flex; }
   .panel-title { font-size: 18px; font-weight: 800; margin: 6px 0; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
   .panel-title small { font-size: 12px; opacity: 0.6; font-weight: 400; display: block; }
-  
   .card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1); background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
   .card:active { transform: scale(0.96); }
   .card .emoji { font-size: 32px; width: 44px; text-align: center; flex-shrink: 0; display: flex; justify-content: center; align-items: center; }
   .card .info { flex: 1; min-width: 0; }
   .card .info h4 { font-size: 15px; margin-bottom: 2px; }
   .card .info p { font-size: 12px; opacity: 0.65; }
-  
   .card .buy-btn { background: linear-gradient(135deg, #5ee0ff, #0088cc); border: none; color: #030812; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
   .card .buy-btn:active { transform: scale(0.9); }
   .card .buy-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; transform: none; }
   .card .buy-btn.max { background: #ffd700; color: #000; font-weight: 900; cursor: default; }
-  
   .count-badge { background: rgba(94, 224, 255, 0.2); color: #5ee0ff; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; margin-left: 8px; }
 
-  .card.nft { border-color: rgba(255, 215, 0, 0.4); background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(0, 0, 0, 0.4)); position: relative; overflow: hidden; }
-  .card.nft::before { content: 'КОЛЛЕКЦИЯ'; position: absolute; top: 4px; right: 8px; font-size: 9px; font-weight: 900; color: #ffd700; letter-spacing: 1px; }
-  .card.nft .buy-btn { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; }
-  .nft-note { font-size: 11px; color: #ffd700; opacity: 0.8; text-align: center; margin-bottom: 10px; font-style: italic; }
-  
+  /* ===== NFT-карточки в столбик (как подарки) ===== */
+  .nft-card {
+    border-radius: 16px; padding: 14px;
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(15, 25, 45, 0.6);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(16px); flex-shrink: 0;
+    position: relative; overflow: hidden;
+    transition: transform 0.1s;
+  }
+  .nft-card:active { transform: scale(0.96); }
+  .nft-card::before { content: 'КОЛЛЕКЦИЯ'; position: absolute; top: 4px; right: 8px; font-size: 9px; font-weight: 900; color: #ffd700; letter-spacing: 1px; }
+  .nft-card .emoji { font-size: 40px; width: 54px; text-align: center; flex-shrink: 0; display: flex; justify-content: center; align-items: center; }
+  .nft-card .info { flex: 1; min-width: 0; }
+  .nft-card .info h4 { font-size: 15px; margin-bottom: 2px; color: #fff; }
+  .nft-card .info p { font-size: 12px; color: #ffd700; opacity: 0.9; }
+  .nft-card .buy-btn { background: linear-gradient(135deg, #ffd700, #ff8c00); border: none; color: #000; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; transition: transform 0.1s; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+  .nft-card .buy-btn:active { transform: scale(0.9); }
+  .nft-card .buy-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; transform: none; }
+
   .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #5ee0ff; color: #030812; padding: 12px 22px; border-radius: 30px; font-weight: 800; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); opacity: 0; transition: all 0.3s ease; z-index: 1000; pointer-events: none; }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-  
   .spark { position: absolute; width: 8px; height: 8px; background: #8af0ff; border-radius: 50%; pointer-events: none; animation: spark 0.6s ease-out forwards; z-index: 99; box-shadow: 0 0 15px #5ee0ff; }
   @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
-
   .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 2000; }
   .modal-overlay.active { display: flex; }
   .modal-content { background: #0d1526; border: 1px solid rgba(94, 224, 255, 0.3); border-radius: 24px; padding: 20px; width: 95%; max-width: 450px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.8); position: relative; max-height: 90vh; overflow-y: auto; }
@@ -136,7 +122,6 @@
   .modal-close:active { transform: scale(0.8); }
   .modal-title { font-size: 22px; font-weight: 800; margin-bottom: 5px; color: #5ee0ff; }
   .modal-subtitle { font-size: 13px; opacity: 0.7; margin-bottom: 15px; }
-  
   .days-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
   .day-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; position: relative; }
   .day-card .day-num { font-size: 10px; opacity: 0.6; margin-bottom: 3px; }
@@ -147,15 +132,12 @@
   .day-card.claimed::after { content: '✓'; position: absolute; top: 2px; right: 4px; color: #5ee0ff; font-weight: bold; font-size: 10px; }
   .day-card.current { border-color: #5ee0ff; box-shadow: 0 0 15px rgba(94, 224, 255, 0.3); transform: scale(1.05); background: rgba(94, 224, 255, 0.1); }
   .day-card.locked { opacity: 0.4; }
-
   .claim-btn { background: linear-gradient(135deg, #5ee0ff, #0088cc); color: #030812; border: none; padding: 14px 30px; border-radius: 16px; font-weight: 800; font-size: 16px; width: 100%; cursor: pointer; box-shadow: 0 4px 15px rgba(94, 224, 255, 0.4); transition: transform 0.1s; }
   .claim-btn:active { transform: scale(0.95); }
   .claim-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; transform: none; }
-
   .inv-tabs { display: flex; gap: 6px; background: rgba(15, 25, 45, 0.6); border-radius: 14px; padding: 4px; margin-bottom: 10px; border: 1px solid rgba(255, 255, 255, 0.1); }
   .inv-tabs button { flex: 1; background: transparent; border: none; color: #fff; font-size: 14px; font-weight: 700; padding: 8px; border-radius: 10px; cursor: pointer; transition: all 0.2s; }
   .inv-tabs button.active { background: rgba(94, 224, 255, 0.2); color: #5ee0ff; }
-
   .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .inv-item { background: #1a1f2e; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; position: relative; border: 1px solid rgba(255, 255, 255, 0.05); }
   .inv-item .badge { position: absolute; top: 8px; left: 8px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fff; color: #000; font-size: 10px; font-weight: bold; }
@@ -165,11 +147,13 @@
   .inv-item .count { position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.6); color: #fff; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: bold; }
   .inv-item.nft { border-color: rgba(255, 215, 0, 0.2); }
   .inv-item.nft .badge { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #fff; border: 1px solid #fff; }
+  /* ===== Перерожденческие NFT ===== */
+  .inv-item.rebirth-nft { border: 2px solid #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(0,0,0,0.6)); }
+  .inv-item.rebirth-nft .badge { background: linear-gradient(135deg, #ff6b00, #ffd700); color: #fff; border: 1px solid #fff; font-size: 12px; }
   .inv-empty { text-align: center; opacity: 0.5; font-size: 13px; padding: 40px 20px; font-style: italic; grid-column: span 3; }
-
   .profile-header { display: flex; align-items: center; gap: 15px; background: rgba(15, 25, 45, 0.8); padding: 20px; border-radius: 20px; border: 1px solid rgba(94, 224, 255, 0.2); margin-bottom: 20px; }
   .profile-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #5ee0ff, #0088cc); display: flex; align-items: center; justify-content: center; font-size: 30px; }
-  .profile-info h3 { font-size: 20px; margin-bottom: 5px; }
+  .profile-info h3 { font-size: 20px; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
   .profile-info p { font-size: 13px; color: #5ee0ff; }
   .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
   .p-stat { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 16px; text-align: center; }
@@ -186,40 +170,77 @@
   .leader-item.top-2 { background: linear-gradient(135deg, rgba(192,192,192,0.2), rgba(0,0,0,0.5)); border: 1px solid #c0c0c0; }
   .leader-item.top-3 { background: linear-gradient(135deg, rgba(205,127,50,0.2), rgba(0,0,0,0.5)); border: 1px solid #cd7f32; }
   .rank { font-size: 18px; font-weight: 900; width: 30px; text-align: center; color: #5ee0ff; }
-  .leader-name { flex: 1; font-weight: 700; font-size: 15px; }
+  .leader-name { flex: 1; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
   .leader-cost { font-weight: 800; color: #ffd700; }
   .friend-inv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 10px; }
   .friend-inv-item { font-size: 30px; text-align: center; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px; display:flex; justify-content:center; align-items:center;}
-
   .secret-box {
     background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(20,20,50,0.8));
-    border: 2px dashed #5ee0ff;
-    border-radius: 20px;
-    padding: 30px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.2s;
-    margin-bottom: 10px;
+    border: 2px dashed #5ee0ff; border-radius: 20px; padding: 30px;
+    text-align: center; cursor: pointer; transition: transform 0.2s; margin-bottom: 10px;
   }
   .secret-box:active { transform: scale(0.97); }
-  .question-mark {
-    font-size: 80px;
-    font-weight: 900;
-    color: #5ee0ff;
-    text-shadow: 0 0 30px rgba(94, 224, 255, 0.8);
-    margin-bottom: 10px;
-    animation: pulseQM 2s infinite;
-  }
-  @keyframes pulseQM {
-    0% { transform: scale(1); opacity: 0.8; }
-    50% { transform: scale(1.1); opacity: 1; }
-    100% { transform: scale(1); opacity: 0.8; }
-  }
-
+  .question-mark { font-size: 80px; font-weight: 900; color: #5ee0ff; text-shadow: 0 0 30px rgba(94, 224, 255, 0.8); margin-bottom: 10px; animation: pulseQM 2s infinite; }
+  @keyframes pulseQM { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 0.8; } }
   .offline-modal .modal-content { border-color: #ffd700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); }
   .offline-modal .modal-title { color: #ffd700; }
   .offline-amount { font-size: 32px; font-weight: 900; color: #5ee0ff; margin: 15px 0; text-shadow: 0 0 20px rgba(94, 224, 255, 0.5); }
   .offline-time { font-size: 13px; opacity: 0.7; margin-bottom: 20px; }
+
+  /* ===== Перерождения ===== */
+  .rebirth-roman {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #ff6b00, #ffd700);
+    color: #000; font-weight: 900; font-size: 11px;
+    padding: 2px 7px; border-radius: 8px;
+    min-width: 24px; height: 20px;
+    text-shadow: none;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+    letter-spacing: 1px;
+  }
+  .rebirth-box {
+    background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(255,215,0,0.1));
+    border: 2px solid #ffd700;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+  }
+  .rebirth-box h3 { color: #ffd700; font-size: 18px; margin-bottom: 8px; }
+  .rebirth-box .mult { font-size: 28px; font-weight: 900; color: #fff; margin: 10px 0; text-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+  .rebirth-box .req { font-size: 13px; opacity: 0.8; margin-bottom: 15px; }
+  .rebirth-box .req b { color: #5ee0ff; }
+  .rebirth-btn {
+    background: linear-gradient(135deg, #ff6b00, #ffd700);
+    color: #000; border: none; padding: 14px 30px;
+    border-radius: 16px; font-weight: 900; font-size: 16px;
+    width: 100%; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.5);
+    transition: transform 0.1s;
+  }
+  .rebirth-btn:active { transform: scale(0.95); }
+  .rebirth-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; transform: none; }
+  .rebirth-box .next-nft { font-size: 13px; margin-top: 12px; opacity: 0.9; }
+  .rebirth-box .next-nft .nft-preview { font-size: 40px; margin: 8px 0; }
+
+  /* ===== Ник ===== */
+  .nick-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .nick-row input {
+    flex: 1; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px; padding: 10px 14px;
+    color: #fff; font-size: 15px; outline: none;
+    font-weight: 600;
+  }
+  .nick-row button {
+    background: linear-gradient(135deg, #5ee0ff, #0088cc);
+    color: #000; border: none;
+    padding: 10px 16px; border-radius: 12px;
+    font-weight: 800; cursor: pointer;
+    font-size: 14px;
+  }
+  .nick-row button:active { transform: scale(0.95); }
 </style>
 </head>
 <body>
@@ -273,12 +294,10 @@
 
   <div class="panel" id="panel-nft">
     <div class="panel-title">NFT Магазин <small>Коллекционные предметы</small></div>
-    
     <div class="inv-tabs">
       <button id="tab-nft-normal" class="active" onclick="switchNftShopTab('normal')">Обычные</button>
       <button id="tab-nft-daily" onclick="switchNftShopTab('daily')">🌟 Магазин дня</button>
     </div>
-
     <div id="nftListNormal"></div>
     <div id="nftListDaily" style="display:none;"></div>
   </div>
@@ -298,15 +317,20 @@
     <div class="profile-header">
       <div class="profile-avatar">👤</div>
       <div class="profile-info">
-        <h3>Мой Аккаунт</h3>
-        <p>ID для друзей:</p>
+        <h3><span id="profileNick">Игрок</span> <span class="rebirth-roman" id="profileRebirth" style="display:none;">I</span></h3>
+        <p>ID для друзей: <span id="profileIdShort">...</span></p>
       </div>
     </div>
+
+    <div class="nick-row">
+      <input type="text" id="nickInput" placeholder="Твой ник..." maxlength="20">
+      <button onclick="saveNick()">Сохранить</button>
+    </div>
+
     <div class="my-id-box">
       Твой ID (нажми, чтобы скопировать)
       <span id="myIdText" onclick="copyMyId()">...</span>
     </div>
-
     <div class="profile-stats">
       <div class="p-stat">
         <div class="label">Стоимость аккаунта</div>
@@ -318,11 +342,13 @@
       </div>
     </div>
 
+    <!-- ===== Перерождение ===== -->
+    <div class="rebirth-box" id="rebirthBox"></div>
+
     <div class="add-friend-box">
       <input type="text" id="friendIdInput" placeholder="Введи ID друга...">
       <button onclick="addFriend()">Добавить</button>
     </div>
-
     <div class="panel-title">Мои друзья</div>
     <div id="friendsList" class="leaderboard-list"></div>
   </div>
@@ -339,7 +365,7 @@
       <div class="profile-header" style="margin-bottom:10px;">
         <div class="profile-avatar">👤</div>
         <div class="profile-info">
-          <h3 id="fName">Игрок</h3>
+          <h3><span id="fName">Игрок</span> <span class="rebirth-roman" id="fRebirth" style="display:none;">I</span></h3>
           <p id="fId">ID: ...</p>
         </div>
       </div>
@@ -385,11 +411,26 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="rebirthConfirmModal">
+  <div class="modal-content" style="border-color:#ffd700;">
+    <button class="modal-close" onclick="closeRebirthConfirm()">×</button>
+    <div class="modal-title" style="color:#ffd700;">Перерождение</div>
+    <div style="font-size:14px; opacity:0.8; margin:15px 0; line-height:1.6;">
+      Ты сбросишь:<br>
+      <b style="color:#ff6b6b;">баланс, апгрейды, подарки, обычные NFT, daily NFT</b><br><br>
+      Ты получишь:<br>
+      <b style="color:#5ee0ff;" id="rebirthConfirmMult">×1.5 к доходу</b><br>
+      и уникальный NFT <b style="color:#ffd700;" id="rebirthConfirmNft">🔥 Феникс</b>
+    </div>
+    <button class="rebirth-btn" onclick="confirmRebirth()">Переродиться</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-  import { getFirestore, doc, setDoc, getDoc, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getFirestore, doc, setDoc, getDoc, collection, getDocs, query, orderBy, limit, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDrh5D5kSKjTBkB7gHMrjq_x-s4kL44y-k",
@@ -402,7 +443,6 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-  
   window.firebaseDB = db;
   window.fbDoc = doc;
   window.fbSetDoc = setDoc;
@@ -412,34 +452,140 @@
   window.fbQuery = query;
   window.fbOrderBy = orderBy;
   window.fbLimit = limit;
+  window.fbWhere = where;
 </script>
 
 <script>
 const tg = window.Telegram.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-}
+if (tg) { tg.ready(); tg.expand(); }
 
+// ===== Константы =====
+const MAX_CLICK_LEVEL = 25;
+const MAX_AUTO_LEVEL = 15;
+const CLICK_MULT = 1.6;
+const AUTO_MULT = 1.8;
+const OFFLINE_CAP_MINUTES = 8 * 60;
+const OFFLINE_EFFICIENCY = 0.5;
+
+// ===== Перерождения =====
+const REBIRTH_THRESHOLDS = [100e6, 1e9, 10e9, 50e9, 250e9]; // 100M, 1B, 10B, 50B, 250B
+const MAX_REBIRTHS = 5;
+const REBIRTH_MULT_PER = 0.5; // +0.5 к множителю за каждое
+
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+
+// Уникальные NFT за перерождение
+const REBIRTH_NFTS = [
+  {
+    id: 'rebirth_phoenix',
+    name: 'Феникс',
+    emoji: '🔥',
+    rarity: 'Перерождение I',
+    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+      <defs>
+        <radialGradient id="phx1" cx="50%" cy="60%" r="60%">
+          <stop offset="0%" stop-color="#FFF8A0"/>
+          <stop offset="40%" stop-color="#FFD700"/>
+          <stop offset="80%" stop-color="#FF4500"/>
+          <stop offset="100%" stop-color="#8B0000"/>
+        </radialGradient>
+        <filter id="phxGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g filter="url(#phxGlow)">
+        <path d="M50 90 Q20 75 15 50 Q10 25 30 15 Q25 35 35 45 Q30 20 50 10 Q70 20 65 45 Q75 35 70 15 Q90 25 85 50 Q80 75 50 90 Z" fill="url(#phx1)" stroke="#FFD700" stroke-width="1.5"/>
+        <path d="M50 90 Q40 70 50 40 Q60 70 50 90" fill="#FFF8A0" opacity="0.4"/>
+        <circle cx="42" cy="55" r="3" fill="#FF0000"/>
+        <circle cx="58" cy="55" r="3" fill="#FF0000"/>
+        <circle cx="42" cy="55" r="1" fill="#FFF"/>
+        <circle cx="58" cy="55" r="1" fill="#FFF"/>
+        <path d="M45 68 Q50 75 55 68" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+        <circle cx="50" cy="82" r="2" fill="#FFD700"/>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'rebirth_void_dragon',
+    name: 'Дракон Пустоты',
+    emoji: '🌑',
+    rarity: 'Перерождение II',
+    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
+      <defs>
+        <radialGradient id="vd1" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stop-color="#8A2BE2"/>
+          <stop offset="50%" stop-color="#4B0082"/>
+          <stop offset="100%" stop-color="#000000"/>
+        </radialGradient>
+        <linearGradient id="vdWing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9400D3"/>
+          <stop offset="100%" stop-color="#000000"/>
+        </linearGradient>
+        <filter id="vdGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g filter="url(#vdGlow)">
+        <circle cx="50" cy="50" r="45" fill="#000000" opacity="0.7"/>
+        <path d="M50 90 Q30 80 25 60 Q10 55 5 40 Q20 40 30 50 Q25 35 35 20 Q45 35 50 25 Q55 35 65 20 Q75 35 70 50 Q80 40 95 40 Q90 55 75 60 Q70 80 50 90 Z" fill="url(#vd1)" stroke="#9400D3" stroke-width="1.5"/>
+        <path d="M50 90 Q45 65 50 25 Q55 65 50 90" fill="#FFFFFF" opacity="0.2"/>
+        <path d="M25 60 Q5 40 5 40 Q20 40 30 50" fill="url(#vdWing)" stroke="#9400D3" stroke-width="1"/>
+        <path d="M75 60 Q95 40 95 40 Q80 40 70 50" fill="url(#vdWing)" stroke="#9400D3" stroke-width="1"/>
+        <circle cx="40" cy="40" r="3" fill="#FF00FF"/>
+        <circle cx="60" cy="40" r="3" fill="#FF00FF"/>
+        <circle cx="40" cy="40" r="1" fill="#FFF"/>
+        <circle cx="60" cy="40" r="1" fill="#FFF"/>
+        <path d="M40 65 L50 75 L60 65" fill="none" stroke="#9400D3" stroke-width="1.5"/>
+        <circle cx="50" cy="85" r="2" fill="#FF00FF"/>
+      </g>
+    </svg>`
+  }
+];
+
+// ===== Состояние =====
 const DEFAULT_STATE = {
   balance: 0,
   perClickLevel: 0,
   autoLevel: 0,
+  bonusPerClick: 0,
+  bonusPerSecond: 0,
   totalClicks: 0,
   ownedGifts: {},
   ownedNFTs: {},
+  ownedDailyNfts: [],
   dailyStreak: 0,
+  totalDailyClaims: 0,
   lastClaimTime: 0,
   lastPlayedTime: 0,
   accountValue: 0,
   friends: [],
   myId: "",
+  nickname: "",
   dailyNftPurchaseDate: "",
-  lastDailyNftOpenedDate: ""
+  lastDailyNftOpenedDate: "",
+  rebirthCount: 0,
+  rebirthNFTs: [], // [{ id, name }]
+  totalEarned: 0
 };
 
 let state = loadState();
 
+function clampLegacyLevels(s) {
+  let changed = false;
+  if (s.perClickLevel > MAX_CLICK_LEVEL) {
+    const excess = s.perClickLevel - MAX_CLICK_LEVEL;
+    s.perClickLevel = MAX_CLICK_LEVEL;
+    s.bonusPerClick = Math.min((s.bonusPerClick || 0) + excess * 5, 5000);
+    changed = true;
+  }
+  if (s.autoLevel > MAX_AUTO_LEVEL) {
+    const excess = s.autoLevel - MAX_AUTO_LEVEL;
+    s.autoLevel = MAX_AUTO_LEVEL;
+    s.bonusPerSecond = Math.min((s.bonusPerSecond || 0) + excess * 20, 50000);
+    changed = true;
+  }
+  if ((s.bonusPerClick || 0) > 5000) { s.bonusPerClick = 5000; changed = true; }
+  if ((s.bonusPerSecond || 0) > 50000) { s.bonusPerSecond = 50000; changed = true; }
+  return changed;
+}
+
+// Миграция старых форматов
 if (Array.isArray(state.ownedGifts)) {
   const oldArray = state.ownedGifts;
   state.ownedGifts = {};
@@ -450,10 +596,36 @@ if (Array.isArray(state.ownedNFTs)) {
   state.ownedNFTs = {};
   oldArr.forEach(id => { state.ownedNFTs[id] = 1; });
 }
+Object.keys(state.ownedNFTs).forEach(key => {
+  if (key.startsWith('daily_')) {
+    const match = key.match(/^(daily_[a-z]+)_(.+)$/);
+    if (match) {
+      const templateId = match[1];
+      const date = match[2];
+      if (!state.ownedDailyNfts.find(d => d.templateId === templateId && d.date === date)) {
+        state.ownedDailyNfts.push({ templateId, date });
+      }
+      delete state.ownedNFTs[key];
+    }
+  }
+});
+if (state.dailyStreak >= 14) {
+  state.totalDailyClaims = state.totalDailyClaims || state.dailyStreak;
+  state.dailyStreak = state.dailyStreak % 14;
+}
+if (state.totalDailyClaims === 0 && state.dailyStreak > 0) {
+  state.totalDailyClaims = state.dailyStreak;
+}
+if (!Array.isArray(state.rebirthNFTs)) state.rebirthNFTs = [];
+if (typeof state.rebirthCount !== 'number') state.rebirthCount = 0;
+
+if (clampLegacyLevels(state)) {
+  console.warn('⚠️ Локальное сохранение содержало раздутые уровни — обрезано');
+  state.lastPlayedTime = Date.now();
+}
 
 let playerId;
 const tgUser = tg?.initDataUnsafe?.user;
-
 if (tgUser && tgUser.id) {
   playerId = 'tg_' + tgUser.id;
 } else {
@@ -468,11 +640,6 @@ if (tgUser && tgUser.id) {
 if (!state.myId) {
   state.myId = 'TON-' + Math.random().toString(36).substr(2, 4).toUpperCase();
 }
-
-const MAX_CLICK_LEVEL = 25;
-const MAX_AUTO_LEVEL = 15;
-const CLICK_MULT = 1.6; 
-const AUTO_MULT = 1.8;  
 
 const UPGRADES = [
   { id: 'perClick', emoji: '👆', name: 'Сила клика', desc: `Умножает доход за клик (макс. ${MAX_CLICK_LEVEL})`, baseCost: 70, costMult: 1.9, levelKey: 'perClickLevel', effect: (lvl) => `x${Math.pow(CLICK_MULT, lvl).toFixed(2)} за клик`, maxLevel: MAX_CLICK_LEVEL },
@@ -517,134 +684,27 @@ const NFTS = [
 ];
 
 const DAILY_NFTS = [
-  { 
-    id: 'daily_crystal', 
-    name: 'Кристалл Тона', 
-    rarity: 'Сверх Легендарный', 
-    cost: 150000000, 
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-      <defs>
-        <linearGradient id="cr1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#E0FFFF"/>
-          <stop offset="50%" stop-color="#00CED1"/>
-          <stop offset="100%" stop-color="#00008B"/>
-        </linearGradient>
-        <linearGradient id="cr2" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
-          <stop offset="100%" stop-color="#0088cc" stop-opacity="0.3"/>
-        </linearGradient>
-        <filter id="glow1"><feGaussianBlur stdDeviation="2" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <g filter="url(#glow1)">
-        <polygon points="50,5 85,35 70,90 30,90 15,35" fill="url(#cr1)" stroke="#E0FFFF" stroke-width="1.5"/>
-        <polygon points="50,5 65,40 50,70 35,40" fill="url(#cr2)"/>
-        <polygon points="50,5 85,35 65,40" fill="#FFFFFF" opacity="0.2"/>
-        <polygon points="15,35 35,40 30,90" fill="#00008B" opacity="0.3"/>
-        <line x1="50" y1="5" x2="50" y2="70" stroke="#FFFFFF" stroke-width="0.5" opacity="0.5"/>
-        <line x1="15" y1="35" x2="65" y2="40" stroke="#FFFFFF" stroke-width="0.5" opacity="0.5"/>
-        <circle cx="45" cy="25" r="3" fill="#FFF" opacity="0.8"/>
-      </g>
-    </svg>` 
-  },
-  { 
-    id: 'daily_star', 
-    name: 'Звезда Сатоши', 
-    rarity: 'Сверх Легендарный', 
-    cost: 200000000, 
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-      <defs>
-        <radialGradient id="st1" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="30%" stop-color="#FFE066"/>
-          <stop offset="100%" stop-color="#FF8C00"/>
-        </radialGradient>
-        <filter id="glow2"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <g filter="url(#glow2)">
-        <circle cx="50" cy="50" r="45" fill="#FFD700" opacity="0.2"/>
-        <polygon points="50,8 61,38 94,38 67,58 78,90 50,70 22,90 33,58 6,38 39,38" fill="url(#st1)" stroke="#FFF8DC" stroke-width="1.5" stroke-linejoin="round"/>
-        <polygon points="50,20 56,40 75,40 60,52 65,70 50,58 35,70 40,52 25,40 44,40" fill="#FFF" opacity="0.4"/>
-        <circle cx="45" cy="30" r="2" fill="#FFF"/>
-        <circle cx="60" cy="45" r="1.5" fill="#FFF"/>
-        <circle cx="40" cy="60" r="1" fill="#FFF"/>
-      </g>
-    </svg>` 
-  },
-  { 
-    id: 'daily_skull', 
-    name: 'Золотой Череп', 
-    rarity: 'Сверх Легендарный', 
-    cost: 300000000, 
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-      <defs>
-        <linearGradient id="skullGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FFF8A0"/>
-          <stop offset="50%" stop-color="#FFD700"/>
-          <stop offset="100%" stop-color="#B8860B"/>
-        </linearGradient>
-        <filter id="glow3"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <g filter="url(#glow3)">
-        <path d="M25 85 C20 70 18 60 22 50 C25 35 35 25 50 25 C65 25 75 35 78 50 C82 60 80 70 75 85 Z" fill="url(#skullGrad)" stroke="#FFFFFF" stroke-width="1.5"/>
-        <path d="M30 85 L30 75 L70 75 L70 85 Z" fill="#B8860B"/>
-        <ellipse cx="38" cy="52" rx="9" ry="11" fill="#111" stroke="#FFD700" stroke-width="1"/>
-        <ellipse cx="62" cy="52" rx="9" ry="11" fill="#111" stroke="#FFD700" stroke-width="1"/>
-        <polygon points="50,60 46,70 54,70" fill="#111"/>
-        <path d="M35 75 L40 85 M45 75 L45 85 M55 75 L55 85 M65 75 L60 85" stroke="#111" stroke-width="2"/>
-        <path d="M30 25 Q50 5 70 25 Q60 15 50 15 Q40 15 30 25 Z" fill="#FFD700" stroke="#FFF" stroke-width="1"/>
-        <circle cx="50" cy="10" r="3" fill="#FF0000"/>
-      </g>
-    </svg>` 
-  },
-  { 
-    id: 'daily_dragon', 
-    name: 'Алмазный Дракон', 
-    rarity: 'Сверх Легендарный', 
-    cost: 500000000, 
-    svg: `<svg viewBox="0 0 100 100" width="100%" height="100%">
-      <defs>
-        <linearGradient id="drg1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#00FFFF"/>
-          <stop offset="50%" stop-color="#1E90FF"/>
-          <stop offset="100%" stop-color="#4B0082"/>
-        </linearGradient>
-        <linearGradient id="drgWing" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#8A2BE2"/>
-          <stop offset="100%" stop-color="#00BFFF"/>
-        </linearGradient>
-        <filter id="glow4"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      </defs>
-      <g filter="url(#glow4)">
-        <path d="M50 90 Q30 80 25 60 Q10 55 5 40 Q20 40 30 50 Q25 35 35 20 Q45 35 50 25 Q55 35 65 20 Q75 35 70 50 Q80 40 95 40 Q90 55 75 60 Q70 80 50 90 Z" fill="url(#drg1)" stroke="#E0FFFF" stroke-width="1.5"/>
-        <path d="M50 90 Q45 65 50 25 Q55 65 50 90" fill="#FFFFFF" opacity="0.3"/>
-        <path d="M25 60 Q5 40 5 40 Q20 40 30 50" fill="url(#drgWing)" stroke="#FFF" stroke-width="1"/>
-        <path d="M75 60 Q95 40 95 40 Q80 40 70 50" fill="url(#drgWing)" stroke="#FFF" stroke-width="1"/>
-        <circle cx="40" cy="40" r="3" fill="#FF0000"/>
-        <circle cx="60" cy="40" r="3" fill="#FF0000"/>
-        <circle cx="40" cy="40" r="1" fill="#FFF"/>
-        <circle cx="60" cy="40" r="1" fill="#FFF"/>
-        <path d="M40 65 L50 75 L60 65" fill="none" stroke="#FFF" stroke-width="1.5"/>
-        <circle cx="50" cy="85" r="2" fill="#00FFFF"/>
-      </g>
-    </svg>` 
-  }
+  { id: 'daily_crystal', name: 'Кристалл Тона', rarity: 'Сверх Легендарный', cost: 150000000, svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="cr1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0FFFF"/><stop offset="50%" stop-color="#00CED1"/><stop offset="100%" stop-color="#00008B"/></linearGradient><linearGradient id="cr2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/><stop offset="100%" stop-color="#0088cc" stop-opacity="0.3"/></linearGradient><filter id="glow1"><feGaussianBlur stdDeviation="2" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow1)"><polygon points="50,5 85,35 70,90 30,90 15,35" fill="url(#cr1)" stroke="#E0FFFF" stroke-width="1.5"/><polygon points="50,5 65,40 50,70 35,40" fill="url(#cr2)"/><polygon points="50,5 85,35 65,40" fill="#FFFFFF" opacity="0.2"/><polygon points="15,35 35,40 30,90" fill="#00008B" opacity="0.3"/><line x1="50" y1="5" x2="50" y2="70" stroke="#FFFFFF" stroke-width="0.5" opacity="0.5"/><line x1="15" y1="35" x2="65" y2="40" stroke="#FFFFFF" stroke-width="0.5" opacity="0.5"/><circle cx="45" cy="25" r="3" fill="#FFF" opacity="0.8"/></g></svg>` },
+  { id: 'daily_star', name: 'Звезда Сатоши', rarity: 'Сверх Легендарный', cost: 200000000, svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><radialGradient id="st1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#FFE066"/><stop offset="100%" stop-color="#FF8C00"/></radialGradient><filter id="glow2"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow2)"><circle cx="50" cy="50" r="45" fill="#FFD700" opacity="0.2"/><polygon points="50,8 61,38 94,38 67,58 78,90 50,70 22,90 33,58 6,38 39,38" fill="url(#st1)" stroke="#FFF8DC" stroke-width="1.5" stroke-linejoin="round"/><polygon points="50,20 56,40 75,40 60,52 65,70 50,58 35,70 40,52 25,40 44,40" fill="#FFF" opacity="0.4"/><circle cx="45" cy="30" r="2" fill="#FFF"/><circle cx="60" cy="45" r="1.5" fill="#FFF"/><circle cx="40" cy="60" r="1" fill="#FFF"/></g></svg>` },
+  { id: 'daily_skull', name: 'Золотой Череп', rarity: 'Сверх Легендарный', cost: 300000000, svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="skullGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF8A0"/><stop offset="50%" stop-color="#FFD700"/><stop offset="100%" stop-color="#B8860B"/></linearGradient><filter id="glow3"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow3)"><path d="M25 85 C20 70 18 60 22 50 C25 35 35 25 50 25 C65 25 75 35 78 50 C82 60 80 70 75 85 Z" fill="url(#skullGrad)" stroke="#FFFFFF" stroke-width="1.5"/><path d="M30 85 L30 75 L70 75 L70 85 Z" fill="#B8860B"/><ellipse cx="38" cy="52" rx="9" ry="11" fill="#111" stroke="#FFD700" stroke-width="1"/><ellipse cx="62" cy="52" rx="9" ry="11" fill="#111" stroke="#FFD700" stroke-width="1"/><polygon points="50,60 46,70 54,70" fill="#111"/><path d="M35 75 L40 85 M45 75 L45 85 M55 75 L55 85 M65 75 L60 85" stroke="#111" stroke-width="2"/><path d="M30 25 Q50 5 70 25 Q60 15 50 15 Q40 15 30 25 Z" fill="#FFD700" stroke="#FFF" stroke-width="1"/><circle cx="50" cy="10" r="3" fill="#FF0000"/></g></svg>` },
+  { id: 'daily_dragon', name: 'Алмазный Дракон', rarity: 'Сверх Легендарный', cost: 500000000, svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="drg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FFFF"/><stop offset="50%" stop-color="#1E90FF"/><stop offset="100%" stop-color="#4B0082"/></linearGradient><linearGradient id="drgWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8A2BE2"/><stop offset="100%" stop-color="#00BFFF"/></linearGradient><filter id="glow4"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow4)"><path d="M50 90 Q30 80 25 60 Q10 55 5 40 Q20 40 30 50 Q25 35 35 20 Q45 35 50 25 Q55 35 65 20 Q75 35 70 50 Q80 40 95 40 Q90 55 75 60 Q70 80 50 90 Z" fill="url(#drg1)" stroke="#E0FFFF" stroke-width="1.5"/><path d="M50 90 Q45 65 50 25 Q55 65 50 90" fill="#FFFFFF" opacity="0.3"/><path d="M25 60 Q5 40 5 40 Q20 40 30 50" fill="url(#drgWing)" stroke="#FFF" stroke-width="1"/><path d="M75 60 Q95 40 95 40 Q80 40 70 50" fill="url(#drgWing)" stroke="#FFF" stroke-width="1"/><circle cx="40" cy="40" r="3" fill="#FF0000"/><circle cx="60" cy="40" r="3" fill="#FF0000"/><circle cx="40" cy="40" r="1" fill="#FFF"/><circle cx="60" cy="40" r="1" fill="#FFF"/><path d="M40 65 L50 75 L60 65" fill="none" stroke="#FFF" stroke-width="1.5"/><circle cx="50" cy="85" r="2" fill="#00FFFF"/></g></svg>` }
 ];
 
 const DAILY_REWARDS = [
-  { day: 1, type: 'balance', amount: 100, emoji: '🪙', text: '100 TON' },
-  { day: 2, type: 'balance', amount: 500, emoji: '💰', text: '500 TON' },
-  { day: 3, type: 'balance', amount: 2500, emoji: '💎', text: '2500 TON' },
-  { day: 4, type: 'perClick', amount: 60, emoji: '👆', text: '+60 за клик' },
-  { day: 5, type: 'auto', amount: 150, emoji: '🤖', text: '+150/сек' },
-  { day: 6, type: 'balance', amount: 15000, emoji: '🏦', text: '15000 TON' },
-  { day: 7, type: 'nft', nftId: 'nft_box', emoji: '🎁', text: 'Эксклюзив NFT' },
-  { day: 8, type: 'balance', amount: 50000, emoji: '💸', text: '50K TON' },
-  { day: 9, type: 'perClick', amount: 200, emoji: '👆', text: '+200 к клику' },
-  { day: 10, type: 'auto', amount: 500, emoji: '🤖', text: '+500/сек' },
-  { day: 11, type: 'balance', amount: 250000, emoji: '💰', text: '250K TON' },
-  { day: 12, type: 'nft', nftId: 'nft_skull', emoji: '💀', text: 'NFT Череп' },
-  { day: 13, type: 'perClick', amount: 500, emoji: '👆', text: '+500 к клику' },
-  { day: 14, type: 'nft', nftId: 'nft_medal', emoji: '🏅', text: 'Эксклюзив NFT' }
+  { day: 1,  type: 'balance',     amount: 100,    emoji: '🪙', text: '100 TON' },
+  { day: 2,  type: 'balance',     amount: 500,    emoji: '💰', text: '500 TON' },
+  { day: 3,  type: 'balance',     amount: 2500,   emoji: '💎', text: '2500 TON' },
+  { day: 4,  type: 'clickBonus',  amount: 50,     emoji: '👆', text: '+50 к клику' },
+  { day: 5,  type: 'autoBonus',   amount: 100,    emoji: '🤖', text: '+100/сек' },
+  { day: 6,  type: 'balance',     amount: 15000,  emoji: '🏦', text: '15000 TON' },
+  { day: 7,  type: 'nft',         nftId: 'nft_box', emoji: '🎁', text: 'Эксклюзив NFT' },
+  { day: 8,  type: 'balance',     amount: 50000,  emoji: '💸', text: '50K TON' },
+  { day: 9,  type: 'clickBonus',  amount: 200,    emoji: '👆', text: '+200 к клику' },
+  { day: 10, type: 'autoBonus',   amount: 500,    emoji: '🤖', text: '+500/сек' },
+  { day: 11, type: 'balance',     amount: 250000, emoji: '💰', text: '250K TON' },
+  { day: 12, type: 'nft',         nftId: 'nft_skull', emoji: '💀', text: 'NFT Череп' },
+  { day: 13, type: 'clickBonus',  amount: 500,    emoji: '👆', text: '+500 к клику' },
+  { day: 14, type: 'nft',         nftId: 'nft_medal', emoji: '🏅', text: 'Эксклюзив NFT' }
 ];
 
 function loadState() {
@@ -655,19 +715,48 @@ function loadState() {
   return { ...DEFAULT_STATE };
 }
 
-async function saveState() {
-  localStorage.setItem('tonClickerSave', JSON.stringify(state));
-  if (window.firebaseDB) {
-    try {
-      const userDoc = window.fbDoc(window.firebaseDB, "players", playerId);
-      await window.fbSetDoc(userDoc, state);
-      console.log("Сохранено в облако!");
-    } catch(e) { console.error("Ошибка облака:", e); }
-  }
+let saveTimer = null;
+let lastCloudWrite = 0;
+
+function scheduleSave() {
+  try { localStorage.setItem('tonClickerSave', JSON.stringify(state)); } catch(e) {}
+  if (saveTimer) return;
+  saveTimer = setTimeout(async () => {
+    saveTimer = null;
+    await flushCloudSave();
+  }, 5000);
 }
 
-function calcPerClick() { return Math.floor(1 * Math.pow(CLICK_MULT, state.perClickLevel)); }
-function calcPerSecond() { return Math.floor(1 * Math.pow(AUTO_MULT, state.autoLevel)); }
+async function flushCloudSave() {
+  if (!window.firebaseDB) return;
+  const now = Date.now();
+  if (now - lastCloudWrite < 3000) return;
+  lastCloudWrite = now;
+  try {
+    state.lastPlayedTime = Date.now();
+    const userDoc = window.fbDoc(window.firebaseDB, "players", playerId);
+    await window.fbSetDoc(userDoc, state);
+  } catch(e) { console.error("Ошибка облака:", e); }
+}
+
+async function saveStateNow() {
+  try { localStorage.setItem('tonClickerSave', JSON.stringify(state)); } catch(e) {}
+  await flushCloudSave();
+}
+
+// ===== Перерождения: множитель =====
+function getRebirthMultiplier() {
+  return 1 + REBIRTH_MULT_PER * state.rebirthCount;
+}
+
+function calcPerClick() {
+  const base = (1 + state.bonusPerClick) * Math.pow(CLICK_MULT, state.perClickLevel);
+  return Math.floor(base * getRebirthMultiplier());
+}
+function calcPerSecond() {
+  const base = (1 + state.bonusPerSecond) * Math.pow(AUTO_MULT, state.autoLevel);
+  return Math.floor(base * getRebirthMultiplier());
+}
 function upgradeCost(u) { return Math.floor(u.baseCost * Math.pow(u.costMult, state[u.levelKey])); }
 
 function formatNum(n) {
@@ -686,25 +775,54 @@ function calcAccountValue() {
     const count = state.ownedNFTs[n.id] || 0;
     if (n.cost !== null && count > 0) total += n.cost * count;
   });
+  (state.ownedDailyNfts || []).forEach(d => {
+    const tpl = DAILY_NFTS.find(n => n.id === d.templateId);
+    if (tpl) total += tpl.cost;
+  });
+  total += (state.bonusPerClick || 0) * 10;
+  total += (state.bonusPerSecond || 0) * 100;
   state.accountValue = total;
   return total;
 }
 
+function getNextRebirthThreshold() {
+  if (state.rebirthCount >= MAX_REBIRTHS) return null;
+  return REBIRTH_THRESHOLDS[state.rebirthCount];
+}
+
+function canRebirth() {
+  const th = getNextRebirthThreshold();
+  if (th === null) return false;
+  return calcAccountValue() >= th;
+}
+
+// ===== UI =====
 function updateUI() {
   document.getElementById('balance').textContent = formatNum(state.balance);
   document.getElementById('perClick').textContent = '+' + formatNum(calcPerClick());
   document.getElementById('perSecond').textContent = formatNum(calcPerSecond());
-  
   const accVal = calcAccountValue();
   document.getElementById('accountValue').textContent = formatNum(accVal) + ' TON';
   document.getElementById('profileIncome').textContent = formatNum(calcPerSecond()) + '/сек';
   document.getElementById('myIdText').textContent = state.myId;
+
+  // Ник и перерождение в профиле
+  document.getElementById('profileNick').textContent = state.nickname || 'Игрок';
+  document.getElementById('profileIdShort').textContent = state.myId;
+  const rebirthEl = document.getElementById('profileRebirth');
+  if (state.rebirthCount > 0) {
+    rebirthEl.style.display = 'inline-flex';
+    rebirthEl.textContent = ROMAN[state.rebirthCount] || state.rebirthCount;
+  } else {
+    rebirthEl.style.display = 'none';
+  }
 
   renderUpgrades();
   renderGifts();
   renderNFTsNormal();
   renderNFTsDaily();
   renderInventory();
+  renderRebirthBox();
   updateDailyButtonState();
 }
 
@@ -712,9 +830,10 @@ window.openPanel = function(panelId) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
   document.getElementById('panel-' + panelId).classList.add('active');
-  
-  if (panelId === 'profile') loadFriends();
-  else if (panelId === 'leaderboard') loadLeaderboard();
+  if (panelId === 'profile') {
+    loadFriends();
+    document.getElementById('nickInput').value = state.nickname || '';
+  } else if (panelId === 'leaderboard') loadLeaderboard();
 }
 
 window.switchToInventory = function() {
@@ -724,11 +843,108 @@ window.switchToInventory = function() {
 }
 
 window.copyMyId = function() {
-  navigator.clipboard.writeText(state.myId).then(() => {
-    showToast("📋 ID скопирован!");
-  });
+  navigator.clipboard.writeText(state.myId).then(() => showToast("📋 ID скопирован!"));
 }
 
+// ===== Ник =====
+window.saveNick = async function() {
+  const input = document.getElementById('nickInput');
+  const val = input.value.trim();
+  if (!val) {
+    state.nickname = '';
+    await saveStateNow();
+    updateUI();
+    showToast("Ник сброшен");
+    return;
+  }
+  if (val.length > 20) {
+    showToast("Максимум 20 символов");
+    return;
+  }
+  state.nickname = val;
+  await saveStateNow();
+  updateUI();
+  showToast("✅ Ник сохранён!");
+}
+
+// ===== Перерождение UI =====
+function renderRebirthBox() {
+  const box = document.getElementById('rebirthBox');
+  const nextTh = getNextRebirthThreshold();
+
+  if (state.rebirthCount >= MAX_REBIRTHS) {
+    box.innerHTML = `
+      <h3>✨ Максимум перерождений</h3>
+      <div class="mult">×${getRebirthMultiplier().toFixed(1)}</div>
+      <div class="req">Ты достиг <b>${ROMAN[MAX_REBIRTHS]}</b> перерождения</div>
+    `;
+    return;
+  }
+
+  const accVal = calcAccountValue();
+  const can = accVal >= nextTh;
+  const nextMult = 1 + REBIRTH_MULT_PER * (state.rebirthCount + 1);
+  const nextNft = state.rebirthCount < REBIRTH_NFTS.length ? REBIRTH_NFTS[state.rebirthCount] : null;
+
+  box.innerHTML = `
+    <h3>🔥 Перерождение ${ROMAN[state.rebirthCount + 1] || ''}</h3>
+    <div class="mult">×${nextMult.toFixed(1)} к доходу</div>
+    <div class="req">
+      Нужно: <b>${formatNum(nextTh)} TON</b><br>
+      У тебя: <b>${formatNum(accVal)} TON</b>
+    </div>
+    ${nextNft ? `<div class="next-nft">Награда: уникальный NFT<br><div class="nft-preview" style="width:70px;height:70px;margin:8px auto;display:flex;justify-content:center;align-items:center;">${nextNft.svg || nextNft.emoji}</div><b style="color:#ffd700;">${nextNft.name}</b></div>` : ''}
+    <button class="rebirth-btn" ${can ? '' : 'disabled'} onclick="openRebirthConfirm()">
+      ${can ? '🔥 Переродиться' : 'Недостаточно стоимости'}
+    </button>
+  `;
+}
+
+window.openRebirthConfirm = function() {
+  if (!canRebirth()) return;
+  const nextMult = 1 + REBIRTH_MULT_PER * (state.rebirthCount + 1);
+  const nextNft = state.rebirthCount < REBIRTH_NFTS.length ? REBIRTH_NFTS[state.rebirthCount] : null;
+  document.getElementById('rebirthConfirmMult').textContent = `×${nextMult.toFixed(1)} к доходу`;
+  document.getElementById('rebirthConfirmNft').textContent = nextNft ? `${nextNft.emoji} ${nextNft.name}` : '—';
+  document.getElementById('rebirthConfirmModal').classList.add('active');
+}
+
+window.closeRebirthConfirm = function() {
+  document.getElementById('rebirthConfirmModal').classList.remove('active');
+}
+
+window.confirmRebirth = async function() {
+  if (!canRebirth()) return;
+  state.rebirthCount++;
+
+  // Сброс прогресса
+  state.balance = 0;
+  state.perClickLevel = 0;
+  state.autoLevel = 0;
+  state.bonusPerClick = 0;
+  state.bonusPerSecond = 0;
+  state.ownedGifts = {};
+  state.ownedNFTs = {};
+  state.ownedDailyNfts = [];
+  state.dailyNftPurchaseDate = "";
+  state.lastDailyNftOpenedDate = "";
+
+  // Выдаём NFT за перерождение
+  const idx = state.rebirthCount - 1;
+  if (idx >= 0 && idx < REBIRTH_NFTS.length) {
+    const nft = REBIRTH_NFTS[idx];
+    if (!state.rebirthNFTs.find(n => n.id === nft.id)) {
+      state.rebirthNFTs.push({ id: nft.id, name: nft.name });
+    }
+  }
+
+  await saveStateNow();
+  updateUI();
+  closeRebirthConfirm();
+  showToast(`🔥 Перерождение ${ROMAN[state.rebirthCount]}! ×${getRebirthMultiplier().toFixed(1)} к доходу`);
+}
+
+// ===== Друзья =====
 window.addFriend = async function() {
   const input = document.getElementById('friendIdInput');
   const friendId = input.value.trim().toUpperCase();
@@ -738,23 +954,14 @@ window.addFriend = async function() {
 
   try {
     const playersRef = window.fbCollection(window.firebaseDB, "players");
-    const q = window.fbQuery(playersRef);
-    const querySnapshot = await window.fbGetDocs(q);
-    
-    let found = false;
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      if (data.myId === friendId) {
-        state.friends.push(friendId);
-        saveState();
-        input.value = '';
-        showToast("✅ Друг добавлен!");
-        loadFriends();
-        found = true;
-      }
-    });
-    
-    if (!found) showToast("❌ Игрок с таким ID не найден");
+    const q = window.fbQuery(playersRef, window.fbWhere("myId", "==", friendId));
+    const snap = await window.fbGetDocs(q);
+    if (snap.empty) return showToast("❌ Игрок с таким ID не найден");
+    state.friends.push(friendId);
+    await saveStateNow();
+    input.value = '';
+    showToast("✅ Друг добавлен!");
+    loadFriends();
   } catch (e) {
     console.error(e);
     showToast("Ошибка поиска");
@@ -768,60 +975,77 @@ async function loadFriends() {
     list.innerHTML = '<div style="text-align:center; opacity:0.5; font-size:13px; padding:20px;">У тебя пока нет друзей</div>';
     return;
   }
-
-  const playersRef = window.fbCollection(window.firebaseDB, "players");
-  const querySnapshot = await window.fbGetDocs(playersRef);
-  
-  state.friends.forEach(fId => {
-    querySnapshot.forEach((doc) => {
-      const data = doc.data();
-      if (data.myId === fId) {
-        const item = document.createElement('div');
-        item.className = 'leader-item';
-        item.innerHTML = `
-          <div class="rank" style="font-size:20px;">👤</div>
-          <div class="leader-name">${data.myId}</div>
-          <button onclick="viewFriendProfile('${doc.id}')" style="background:#5ee0ff; border:none; padding:6px 12px; border-radius:8px; font-weight:bold; cursor:pointer;">Профиль</button>
-        `;
-        list.appendChild(item);
-      }
+  try {
+    const playersRef = window.fbCollection(window.firebaseDB, "players");
+    const allDocs = [];
+    for (let i = 0; i < state.friends.length; i += 10) {
+      const batch = state.friends.slice(i, i + 10);
+      const q = window.fbQuery(playersRef, window.fbWhere("myId", "in", batch));
+      const snap = await window.fbGetDocs(q);
+      snap.forEach(doc => allDocs.push({ docId: doc.id, data: doc.data() }));
+    }
+    allDocs.forEach(({ docId, data }) => {
+      const displayName = data.nickname || data.myId || 'Игрок';
+      const rebirthBadge = (data.rebirthCount || 0) > 0
+        ? `<span class="rebirth-roman">${ROMAN[data.rebirthCount] || data.rebirthCount}</span>`
+        : '';
+      const item = document.createElement('div');
+      item.className = 'leader-item';
+      item.innerHTML = `
+        <div class="rank" style="font-size:20px;">👤</div>
+        <div class="leader-name">${displayName} ${rebirthBadge}</div>
+        <button onclick="viewFriendProfile('${docId}')" style="background:#5ee0ff; border:none; padding:6px 12px; border-radius:8px; font-weight:bold; cursor:pointer;">Профиль</button>
+      `;
+      list.appendChild(item);
     });
-  });
+  } catch(e) {
+    console.error(e);
+    list.innerHTML = '<div style="text-align:center; opacity:0.5; padding:20px;">Ошибка загрузки</div>';
+  }
 }
 
 window.viewFriendProfile = async function(docId) {
   try {
     const docRef = window.fbDoc(window.firebaseDB, "players", docId);
     const docSnap = await window.fbGetDoc(docRef);
-    if (docSnap.exists()) {
-      const data = docSnap.data();
-      document.getElementById('fName').textContent = data.myId || 'Игрок';
-      document.getElementById('fId').textContent = 'ID: ' + (data.myId || '???');
-      document.getElementById('fValue').textContent = formatNum(data.accountValue || 0);
-      document.getElementById('fIncome').textContent = formatNum(Math.floor(1 * Math.pow(AUTO_MULT, data.autoLevel))) + '/сек';
-      
-      const invGrid = document.getElementById('fInventory');
-      invGrid.innerHTML = '';
-      
-      GIFTS.forEach(g => {
-        if (data.ownedGifts && data.ownedGifts[g.id]) {
-          invGrid.innerHTML += `<div class="friend-inv-item">${g.emoji}</div>`;
-        }
-      });
-      NFTS.forEach(n => {
-        const count = data.ownedNFTs ? (data.ownedNFTs[n.id] || 0) : 0;
-        for(let i=0; i<count; i++) {
-          invGrid.innerHTML += `<div class="friend-inv-item">${n.emoji}</div>`;
-        }
-      });
-      
-      if (invGrid.innerHTML === '') invGrid.innerHTML = '<div style="grid-column:span 4; opacity:0.5;">Инвентарь пуст</div>';
-      
-      document.getElementById('friendProfileModal').classList.add('active');
+    if (!docSnap.exists()) return;
+    const data = docSnap.data();
+    document.getElementById('fName').textContent = data.nickname || data.myId || 'Игрок';
+    document.getElementById('fId').textContent = 'ID: ' + (data.myId || '???');
+    const fReb = document.getElementById('fRebirth');
+    if ((data.rebirthCount || 0) > 0) {
+      fReb.style.display = 'inline-flex';
+      fReb.textContent = ROMAN[data.rebirthCount] || data.rebirthCount;
+    } else {
+      fReb.style.display = 'none';
     }
-  } catch(e) {
-    showToast("Ошибка загрузки профиля");
-  }
+    document.getElementById('fValue').textContent = formatNum(data.accountValue || 0);
+    const mult = 1 + REBIRTH_MULT_PER * (data.rebirthCount || 0);
+    document.getElementById('fIncome').textContent = formatNum(Math.floor((1 + (data.bonusPerSecond||0)) * Math.pow(AUTO_MULT, data.autoLevel||0) * mult)) + '/сек';
+
+    const invGrid = document.getElementById('fInventory');
+    invGrid.innerHTML = '';
+    // Перерожденческие NFT
+    (data.rebirthNFTs || []).forEach(r => {
+      const tpl = REBIRTH_NFTS.find(n => n.id === r.id);
+      if (tpl) invGrid.innerHTML += `<div class="friend-inv-item" style="border:2px solid #ffd700; box-shadow:0 0 10px rgba(255,215,0,0.5);">${tpl.svg || tpl.emoji}</div>`;
+    });
+    GIFTS.forEach(g => {
+      if (data.ownedGifts && data.ownedGifts[g.id]) {
+        invGrid.innerHTML += `<div class="friend-inv-item">${g.emoji}</div>`;
+      }
+    });
+    NFTS.forEach(n => {
+      const count = data.ownedNFTs ? (data.ownedNFTs[n.id] || 0) : 0;
+      for(let i=0; i<count; i++) invGrid.innerHTML += `<div class="friend-inv-item">${n.emoji}</div>`;
+    });
+    (data.ownedDailyNfts || []).forEach(d => {
+      const tpl = DAILY_NFTS.find(n => n.id === d.templateId);
+      if (tpl) invGrid.innerHTML += `<div class="friend-inv-item">${tpl.svg || '🌟'}</div>`;
+    });
+    if (invGrid.innerHTML === '') invGrid.innerHTML = '<div style="grid-column:span 4; opacity:0.5;">Инвентарь пуст</div>';
+    document.getElementById('friendProfileModal').classList.add('active');
+  } catch(e) { showToast("Ошибка загрузки профиля"); }
 }
 
 window.closeFriendProfile = function() {
@@ -831,59 +1055,56 @@ window.closeFriendProfile = function() {
 async function loadLeaderboard() {
   const list = document.getElementById('leaderboardList');
   list.innerHTML = '<div style="text-align:center; padding:20px;">Загрузка...</div>';
-  
   try {
     const playersRef = window.fbCollection(window.firebaseDB, "players");
     const q = window.fbQuery(playersRef, window.fbOrderBy("accountValue", "desc"), window.fbLimit(10));
     const querySnapshot = await window.fbGetDocs(q);
-    
     list.innerHTML = '';
     let rank = 1;
-    
     querySnapshot.forEach((doc) => {
       const data = doc.data();
+      const displayName = data.nickname || data.myId || 'Аноним';
+      const rebirthBadge = (data.rebirthCount || 0) > 0
+        ? `<span class="rebirth-roman">${ROMAN[data.rebirthCount] || data.rebirthCount}</span>`
+        : '';
       const item = document.createElement('div');
-      item.className = 'leader-item top-' + rank;
-      if (rank > 3) item.className = 'leader-item';
-      
-      let medal = '';
-      if (rank === 1) medal = '🥇';
-      else if (rank === 2) medal = '🥈';
-      else if (rank === 3) medal = '🥉';
-      else medal = rank;
-      
+      item.className = 'leader-item' + (rank <= 3 ? ' top-' + rank : '');
+      let medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
       item.innerHTML = `
         <div class="rank">${medal}</div>
-        <div class="leader-name">${data.myId || 'Аноним'}</div>
+        <div class="leader-name">${displayName} ${rebirthBadge}</div>
         <div class="leader-cost">${formatNum(data.accountValue || 0)} TON</div>
       `;
       list.appendChild(item);
       rank++;
     });
-    
     if (list.innerHTML === '') list.innerHTML = '<div style="text-align:center; padding:20px;">Пока нет игроков</div>';
-    
   } catch(e) {
     console.error(e);
     list.innerHTML = '<div style="text-align:center; padding:20px; color:#ff6b6b;">Ошибка загрузки</div>';
   }
 }
 
+// ===== Ежедневки =====
+function getEkbParts(date = new Date()) {
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Yekaterinburg',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false
+  });
+  const parts = {};
+  fmt.formatToParts(date).forEach(p => { parts[p.type] = p.value; });
+  return { dateStr: `${parts.year}-${parts.month}-${parts.day}`, hour: parseInt(parts.hour, 10) };
+}
+
 function canClaimDaily() {
-  const now = new Date();
-  const ekbTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Yekaterinburg"}));
-  const currentHour = ekbTime.getHours();
-  const currentDate = ekbTime.toDateString();
+  const now = getEkbParts();
   const lastClaimTime = state.lastClaimTime || 0;
-  const lastClaimDate = new Date(lastClaimTime).toDateString();
-  if (lastClaimDate !== currentDate && currentHour >= 12) return true;
-  return false;
+  const last = getEkbParts(new Date(lastClaimTime));
+  return last.dateStr !== now.dateStr && now.hour >= 12;
 }
 
 function updateDailyButtonState() {
-  const btn = document.getElementById('calendarBtn');
-  if (canClaimDaily()) btn.classList.add('has-bonus');
-  else btn.classList.remove('has-bonus');
+  document.getElementById('calendarBtn').classList.toggle('has-bonus', canClaimDaily());
 }
 
 function openDailyModal() {
@@ -895,9 +1116,8 @@ function openDailyModal() {
     claimBtn.textContent = 'Забрать награду';
   } else {
     claimBtn.disabled = true;
-    const now = new Date();
-    const ekbTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Yekaterinburg"}));
-    if (ekbTime.getHours() < 12) claimBtn.textContent = 'Награда доступна после 12:00 (ЕКБ)';
+    const now = getEkbParts();
+    if (now.hour < 12) claimBtn.textContent = 'Награда доступна после 12:00 (ЕКБ)';
     else claimBtn.textContent = 'Уже получено. Ждите завтра 12:00 (ЕКБ)';
   }
 }
@@ -909,8 +1129,7 @@ function renderDaysGrid() {
   const subtitle = document.getElementById('dailySubtitle');
   grid.innerHTML = '';
   const currentCycleDay = (state.dailyStreak % 14) + 1;
-  subtitle.textContent = `День ${state.dailyStreak + 1} (Цикл: ${currentCycleDay}/14)`;
-
+  subtitle.textContent = `День ${currentCycleDay} из 14 (всего получено: ${state.totalDailyClaims || 0})`;
   DAILY_REWARDS.forEach((reward, index) => {
     const dayNum = index + 1;
     const card = document.createElement('div');
@@ -927,46 +1146,59 @@ function renderDaysGrid() {
   });
 }
 
-function claimDailyReward() {
+async function claimDailyReward() {
   if (!canClaimDaily()) return;
-  const rewardIndex = state.dailyStreak % 14;
-  const reward = DAILY_REWARDS[rewardIndex];
+  const reward = DAILY_REWARDS[state.dailyStreak % 14];
   if (reward.type === 'balance') state.balance += reward.amount;
-  else if (reward.type === 'perClick') state.perClickLevel += reward.amount;
-  else if (reward.type === 'auto') state.autoLevel += reward.amount;
+  else if (reward.type === 'clickBonus') state.bonusPerClick += reward.amount;
+  else if (reward.type === 'autoBonus') state.bonusPerSecond += reward.amount;
   else if (reward.type === 'nft') state.ownedNFTs[reward.nftId] = (state.ownedNFTs[reward.nftId] || 0) + 1;
-  
-  state.lastClaimTime = Date.now(); 
-  state.dailyStreak++;
-  saveState(); updateUI(); closeDailyModal();
+  state.lastClaimTime = Date.now();
+  state.dailyStreak = (state.dailyStreak + 1) % 14;
+  state.totalDailyClaims = (state.totalDailyClaims || 0) + 1;
+  await saveStateNow();
+  updateUI(); closeDailyModal();
   showToast(`🎉 Получено: ${reward.text}!`);
 }
 
+// ===== Магазин дня =====
 function getTodayDateStrMSK() {
-  const now = new Date();
-  const mskTime = new Date(now.toLocaleString("en-US", {timeZone: "Europe/Moscow"}));
-  if (mskTime.getHours() < 12) mskTime.setDate(mskTime.getDate() - 1);
-  return mskTime.toDateString();
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Europe/Moscow',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false
+  });
+  const parts = {};
+  fmt.formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
+  let day = parseInt(parts.day, 10), month = parseInt(parts.month, 10), year = parseInt(parts.year, 10);
+  const hour = parseInt(parts.hour, 10);
+  if (hour < 12) {
+    const d = new Date(Date.UTC(year, month - 1, day));
+    d.setUTCDate(d.getUTCDate() - 1);
+    year = d.getUTCFullYear(); month = d.getUTCMonth() + 1; day = d.getUTCDate();
+  }
+  return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+}
+
+function hashCode32(str) {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash = hash & 0x7fffffff;
+  }
+  return hash;
 }
 
 function getTodayNft() {
   const dateStr = getTodayDateStrMSK();
-  const seed = dateStr + state.myId;
-  
-  let hash = 0;
-  for (let i = 0; i < seed.length; i++) {
-    hash = ((hash << 5) - hash) + seed.charCodeAt(i);
-    hash |= 0;
-  }
-  
-  const r = Math.abs(hash) % 100; // 0..99
-  
+  const seed = dateStr + '|' + state.myId;
+  const hash = hashCode32(seed);
+  const r = hash % 100;
   if (r < 95) {
-    const normalIndex = Math.abs(hash) % 10;
+    const normalIndex = hash % 10;
     const n = NFTS[normalIndex];
     return { nft: { ...n, rarity: 'Магазин дня: ' + n.rarity, cost: Math.floor(n.cost * 0.5) }, dateStr };
   } else {
-    const index = Math.abs(hash) % DAILY_NFTS.length;
+    const index = hash % DAILY_NFTS.length;
     return { nft: DAILY_NFTS[index], dateStr };
   }
 }
@@ -978,22 +1210,20 @@ window.switchNftShopTab = function(tab) {
   document.getElementById('nftListDaily').style.display = tab === 'daily' ? 'flex' : 'none';
 }
 
+// ===== NFT в столбик =====
 function renderNFTsNormal() {
   const list = document.getElementById('nftListNormal');
   list.innerHTML = '';
-  const shopNfts = NFTS.filter(n => n.cost !== null);
-  
-  shopNfts.forEach(n => {
+  NFTS.filter(n => n.cost !== null).forEach(n => {
     const count = state.ownedNFTs[n.id] || 0;
     const canBuy = state.balance >= n.cost;
-    
     const card = document.createElement('div');
-    card.className = 'card nft';
+    card.className = 'nft-card';
     card.innerHTML = `
       <div class="emoji">${n.emoji}</div>
       <div class="info">
         <h4>${n.name} ${count > 0 ? `<span class="count-badge">x${count}</span>` : ''}</h4>
-        <p style="color: #ffd700;">${n.rarity}</p>
+        <p>${n.rarity}</p>
       </div>
       <button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(n.cost)}</button>
     `;
@@ -1005,7 +1235,6 @@ function renderNFTsNormal() {
 function renderNFTsDaily() {
   const list = document.getElementById('nftListDaily');
   list.innerHTML = '';
-  
   const todayData = getTodayNft();
   const nft = todayData.nft;
   const isBought = state.dailyNftPurchaseDate === todayData.dateStr;
@@ -1016,7 +1245,7 @@ function renderNFTsDaily() {
     secretBox.className = 'secret-box';
     secretBox.onclick = () => {
       state.lastDailyNftOpenedDate = todayData.dateStr;
-      saveState();
+      scheduleSave();
       renderNFTsDaily();
     };
     secretBox.innerHTML = `
@@ -1029,12 +1258,11 @@ function renderNFTsDaily() {
   }
 
   const card = document.createElement('div');
-  card.className = 'card nft';
+  card.className = 'nft-card';
   card.style.flexDirection = 'column';
   card.style.padding = '20px';
   card.style.background = 'linear-gradient(135deg, rgba(255,215,0,0.1), rgba(0,0,0,0.8))';
   card.style.border = '2px solid #ffd700';
-  
   const canBuy = state.balance >= nft.cost && !isBought;
   const pic = nft.svg || nft.emoji;
 
@@ -1045,33 +1273,28 @@ function renderNFTsDaily() {
     <h3 style="font-size: 20px; margin-bottom: 5px; color: #fff;">${nft.name}</h3>
     <p style="color: #ffd700; font-weight: bold; margin-bottom: 15px;">${nft.rarity}</p>
     <p style="font-size: 14px; margin-bottom: 20px; opacity: 0.7; text-align: center;">Персональный NFT. Обновляется в 12:00 МСК.</p>
-    
     ${isBought 
       ? `<button class="buy-btn max" disabled style="width:100%; padding:15px; font-size:16px;">✓ Куплено сегодня</button>`
       : `<button class="buy-btn" ${canBuy ? '' : 'disabled'} style="width:100%; padding:15px; font-size:16px;">Купить за ◈ ${formatNum(nft.cost)}</button>`
     }
   `;
-  
-  if (!isBought) {
-    card.querySelector('.buy-btn').addEventListener('click', () => buyDailyNFT(nft, todayData.dateStr));
-  }
-  
+  if (!isBought) card.querySelector('.buy-btn').addEventListener('click', () => buyDailyNFT(nft, todayData.dateStr));
   list.appendChild(card);
 }
 
-function buyDailyNFT(nft, dateStr) {
+async function buyDailyNFT(nft, dateStr) {
   if (state.balance < nft.cost) return;
-  
   state.balance -= nft.cost;
-  
-  const uniqueId = nft.id + '_' + dateStr.replace(/\s/g, '');
-  state.ownedNFTs[uniqueId] = 1;
+  if (!state.ownedDailyNfts.find(d => d.templateId === nft.id && d.date === dateStr)) {
+    state.ownedDailyNfts.push({ templateId: nft.id, date: dateStr });
+  }
   state.dailyNftPurchaseDate = dateStr;
-  
-  saveState(); updateUI(); playClickSound();
+  await saveStateNow();
+  updateUI(); playClickSound();
   showToast(`🌟 Куплен NFT дня: ${nft.name}!`);
 }
 
+// ===== Звук =====
 let audioCtx = null;
 function playClickSound() {
   try {
@@ -1090,6 +1313,7 @@ function playClickSound() {
   } catch (e) {}
 }
 
+// ===== Клик =====
 const coin = document.getElementById('coin');
 const clickerZone = document.getElementById('clickerZone');
 
@@ -1101,7 +1325,6 @@ function spawnFloatingText(x, y, text) {
   clickerZone.appendChild(el);
   setTimeout(() => el.remove(), 900);
 }
-
 function spawnSparks(x, y) {
   for (let i = 0; i < 5; i++) {
     const s = document.createElement('div');
@@ -1120,29 +1343,33 @@ function handleClick(e) {
   const gain = calcPerClick();
   state.balance += gain;
   state.totalClicks++;
-  saveState();
+  state.totalEarned = (state.totalEarned || 0) + gain;
+  scheduleSave();
   playClickSound();
   const rect = clickerZone.getBoundingClientRect();
-  let x, y;
-  if (e.touches) { x = e.touches[0].clientX - rect.left; y = e.touches[0].clientY - rect.top; }
-  else { x = e.clientX - rect.left; y = e.clientY - rect.top; }
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
   spawnFloatingText(x - 20, y - 20, '+' + formatNum(gain));
   spawnSparks(x, y);
   updateUI();
 }
 
-coin.addEventListener('click', handleClick);
-coin.addEventListener('touchstart', (e) => { e.preventDefault(); handleClick(e); }, { passive: false });
+coin.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  handleClick(e);
+});
 
 setInterval(() => {
   const income = calcPerSecond();
   if (income > 0) {
     state.balance += income;
-    saveState();
+    state.totalEarned = (state.totalEarned || 0) + income;
+    scheduleSave();
     updateUI();
   }
 }, 1000);
 
+// ===== Апгрейды =====
 function renderUpgrades() {
   const list = document.getElementById('upgradesList');
   list.innerHTML = '';
@@ -1151,14 +1378,11 @@ function renderUpgrades() {
     const isMax = lvl >= u.maxLevel;
     const cost = isMax ? 0 : upgradeCost(u);
     const canBuy = !isMax && state.balance >= cost;
-    
     const card = document.createElement('div');
     card.className = 'card';
-    
-    let btnHtml = '';
-    if (isMax) btnHtml = `<button class="buy-btn max" disabled>МАКС</button>`;
-    else btnHtml = `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(cost)}</button>`;
-
+    const btnHtml = isMax
+      ? `<button class="buy-btn max" disabled>МАКС</button>`
+      : `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(cost)}</button>`;
     card.innerHTML = `
       <div class="emoji">${u.emoji}</div>
       <div class="info">
@@ -1172,31 +1396,30 @@ function renderUpgrades() {
   });
 }
 
-function buyUpgrade(u) {
+async function buyUpgrade(u) {
   const lvl = state[u.levelKey];
   if (lvl >= u.maxLevel) return;
   const cost = upgradeCost(u);
   if (state.balance < cost) return;
   state.balance -= cost;
   state[u.levelKey]++;
-  saveState(); updateUI(); playClickSound();
+  await saveStateNow();
+  updateUI(); playClickSound();
   showToast(`${u.emoji} ${u.name} улучшен до ур.${state[u.levelKey]}!`);
 }
 
+// ===== Подарки =====
 function renderGifts() {
   const list = document.getElementById('giftsList');
   list.innerHTML = '';
   GIFTS.forEach(g => {
     const owned = state.ownedGifts[g.id];
     const canBuy = state.balance >= g.cost && !owned;
-    
     const card = document.createElement('div');
     card.className = 'card' + (owned ? ' owned' : '');
-    
-    let btnHtml = '';
-    if (owned) btnHtml = `<span class="owned-tag" style="color:#5ee0ff;">✓ В коллекции</span>`;
-    else btnHtml = `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>`;
-
+    const btnHtml = owned
+      ? `<span class="owned-tag" style="color:#5ee0ff;">✓ В коллекции</span>`
+      : `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>`;
     card.innerHTML = `
       <div class="emoji">${g.emoji}</div>
       <div class="info">
@@ -1210,21 +1433,23 @@ function renderGifts() {
   });
 }
 
-function buyGift(g) {
+async function buyGift(g) {
   if (state.ownedGifts[g.id]) return;
   if (state.balance < g.cost) return;
   state.balance -= g.cost;
   state.ownedGifts[g.id] = 1;
-  saveState(); updateUI(); playClickSound();
+  await saveStateNow();
+  updateUI(); playClickSound();
   showToast(`🎉 Подарок «${g.name}» добавлен в коллекцию!`);
 }
 
-function buyNFT(n) {
+async function buyNFT(n) {
   if (n.cost === null) return;
   if (state.balance < n.cost) return;
   state.balance -= n.cost;
   state.ownedNFTs[n.id] = (state.ownedNFTs[n.id] || 0) + 1;
-  saveState(); updateUI(); playClickSound();
+  await saveStateNow();
+  updateUI(); playClickSound();
   showToast(`💎 Куплено NFT: ${n.emoji} ${n.name} (x${state.ownedNFTs[n.id]})!`);
 }
 
@@ -1239,57 +1464,52 @@ function renderInventory() {
   const gridGifts = document.getElementById('invGridGifts');
   gridGifts.innerHTML = '';
   let hasGifts = false;
-  
   GIFTS.forEach(g => {
     if (state.ownedGifts[g.id]) {
       hasGifts = true;
       const item = document.createElement('div');
       item.className = 'inv-item';
-      item.innerHTML = `
-        <div class="badge">И</div>
-        <div class="emoji">${g.emoji}</div>
-        <div class="name">${g.name}</div>
-      `;
+      item.innerHTML = `<div class="badge">И</div><div class="emoji">${g.emoji}</div><div class="name">${g.name}</div>`;
       gridGifts.appendChild(item);
     }
   });
-  
   if (!hasGifts) gridGifts.innerHTML = '<div class="inv-empty">У тебя пока нет подарков. Купи их в магазине!</div>';
 
   const gridNft = document.getElementById('invGridNft');
   gridNft.innerHTML = '';
   let hasNft = false;
-  
+
+  // 1. Перерожденческие NFT (в начале, с золотой рамкой)
+  (state.rebirthNFTs || []).forEach(r => {
+    const tpl = REBIRTH_NFTS.find(n => n.id === r.id);
+    if (tpl) {
+      hasNft = true;
+      const item = document.createElement('div');
+      item.className = 'inv-item nft rebirth-nft';
+      item.innerHTML = `<div class="badge">🔥</div><div class="emoji">${tpl.svg || tpl.emoji}</div><div class="name">${tpl.name}</div>`;
+      gridNft.appendChild(item);
+    }
+  });
+
+  // 2. Обычные + daily NFT
   const ownedNfts = [];
   NFTS.forEach(n => {
     const count = state.ownedNFTs[n.id] || 0;
-    for(let i=0; i<count; i++) ownedNfts.push(n);
+    for (let i = 0; i < count; i++) ownedNfts.push(n);
   });
-  
-  Object.keys(state.ownedNFTs).forEach(id => {
-    if (id.startsWith('daily_')) {
-      const baseId = id.substring(0, id.indexOf('_', 6));
-      const nftTemplate = DAILY_NFTS.find(d => d.id === baseId) || NFTS.find(n => n.id === baseId);
-      if (nftTemplate) {
-        ownedNfts.push({ ...nftTemplate, emoji: nftTemplate.svg || nftTemplate.emoji, cost: nftTemplate.cost });
-      }
-    }
+  (state.ownedDailyNfts || []).forEach(d => {
+    const tpl = DAILY_NFTS.find(n => n.id === d.templateId);
+    if (tpl) ownedNfts.push({ ...tpl, emoji: tpl.svg || '🌟', cost: tpl.cost });
   });
-  
-  ownedNfts.sort((a, b) => (b.cost || 999999999) - (a.cost || 999999999));
+  ownedNfts.sort((a, b) => (b.cost || 0) - (a.cost || 0));
 
   ownedNfts.forEach(n => {
     hasNft = true;
     const item = document.createElement('div');
     item.className = 'inv-item nft';
-    item.innerHTML = `
-      <div class="badge gold">₸</div>
-      <div class="emoji">${n.emoji}</div>
-      <div class="name">${n.name}</div>
-    `;
+    item.innerHTML = `<div class="badge gold">₸</div><div class="emoji">${n.emoji}</div><div class="name">${n.name}</div>`;
     gridNft.appendChild(item);
   });
-  
   if (!hasNft) gridNft.innerHTML = '<div class="inv-empty">У тебя пока нет NFT. Собери коллекцию!</div>';
 }
 
@@ -1311,32 +1531,36 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
 }
 
+// ===== Офлайн =====
 let pendingOfflineReward = 0;
 function checkOfflineEarnings() {
   const now = Date.now();
   const lastPlayed = state.lastPlayedTime || now;
-  const diffMs = now - lastPlayed;
-  const diffMinutes = Math.floor(diffMs / 60000);
-
-  if (diffMinutes >= 5 && state.autoLevel > 0) {
-    const cycles = Math.floor(diffMinutes / 5);
-    const incomePerCycle = calcPerSecond();
-    pendingOfflineReward = cycles * incomePerCycle;
+  const diffMinutes = Math.floor((now - lastPlayed) / 60000);
+  if (diffMinutes >= 1 && state.autoLevel > 0) {
+    const effectiveMinutes = Math.min(diffMinutes, OFFLINE_CAP_MINUTES);
+    pendingOfflineReward = Math.floor(effectiveMinutes * 60 * calcPerSecond() * OFFLINE_EFFICIENCY);
     if (pendingOfflineReward > 0) {
-      document.getElementById('offlineTime').textContent = `Тебя не было ${diffMinutes} минут`;
+      const hours = Math.floor(diffMinutes / 60);
+      const mins = diffMinutes % 60;
+      const timeStr = hours > 0 ? `${hours} ч ${mins} мин` : `${mins} мин`;
+      document.getElementById('offlineTime').textContent =
+        `Тебя не было ${timeStr}${diffMinutes > OFFLINE_CAP_MINUTES ? ' (максимум 8 ч)' : ''}`;
       document.getElementById('offlineAmount').textContent = `+${formatNum(pendingOfflineReward)} TON`;
       document.getElementById('offlineModal').classList.add('active');
     }
   }
   state.lastPlayedTime = now;
-  saveState();
+  scheduleSave();
 }
 
-window.claimOfflineEarnings = function() {
+window.claimOfflineEarnings = async function() {
   if (pendingOfflineReward > 0) {
     state.balance += pendingOfflineReward;
+    state.totalEarned = (state.totalEarned || 0) + pendingOfflineReward;
     pendingOfflineReward = 0;
-    saveState(); updateUI();
+    await saveStateNow();
+    updateUI();
     showToast("🎉 Офлайн-доход зачислен на баланс!");
   }
   document.getElementById('offlineModal').classList.remove('active');
@@ -1344,15 +1568,20 @@ window.claimOfflineEarnings = function() {
 
 window.addEventListener('beforeunload', () => {
   state.lastPlayedTime = Date.now();
-  localStorage.setItem('tonClickerSave', JSON.stringify(state));
+  try { localStorage.setItem('tonClickerSave', JSON.stringify(state)); } catch(e) {}
+  flushCloudSave();
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') {
     state.lastPlayedTime = Date.now();
-    saveState();
+    try { localStorage.setItem('tonClickerSave', JSON.stringify(state)); } catch(e) {}
+    flushCloudSave();
+  } else if (document.visibilityState === 'visible') {
+    checkOfflineEarnings();
   }
 });
 
+// ===== Загрузка из облака =====
 async function loadCloud() {
   if (!window.firebaseDB) {
     updateUI(); checkOfflineEarnings();
@@ -1372,15 +1601,36 @@ async function loadCloud() {
         cloudData.ownedNFTs = {};
         oldArr.forEach(id => { cloudData.ownedNFTs[id] = 1; });
       }
+      if (!cloudData.ownedDailyNfts) cloudData.ownedDailyNfts = [];
+      Object.keys(cloudData.ownedNFTs).forEach(key => {
+        if (key.startsWith('daily_')) {
+          const match = key.match(/^(daily_[a-z]+)_(.+)$/);
+          if (match && !cloudData.ownedDailyNfts.find(d => d.templateId === match[1] && d.date === match[2])) {
+            cloudData.ownedDailyNfts.push({ templateId: match[1], date: match[2] });
+          }
+          delete cloudData.ownedNFTs[key];
+        }
+      });
+      if (cloudData.dailyStreak >= 14) {
+        cloudData.totalDailyClaims = cloudData.totalDailyClaims || cloudData.dailyStreak;
+        cloudData.dailyStreak = cloudData.dailyStreak % 14;
+      }
+      if (!Array.isArray(cloudData.rebirthNFTs)) cloudData.rebirthNFTs = [];
+      if (typeof cloudData.rebirthCount !== 'number') cloudData.rebirthCount = 0;
+
       state = { ...DEFAULT_STATE, ...cloudData };
       if (!state.myId) state.myId = 'TON-' + Math.random().toString(36).substr(2, 4).toUpperCase();
-      console.log("Загружено из облака:", state);
+
+      if (clampLegacyLevels(state)) {
+        console.warn('⚠️ Облако содержало раздутые уровни — обрезано и перезаписано');
+        state.lastPlayedTime = Date.now();
+        await saveStateNow();
+      }
+      console.log("Загружено из облака");
     }
   } catch(e) { console.error("Ошибка загрузки:", e); }
-  
   updateUI();
   checkOfflineEarnings();
-  
   if (canClaimDaily()) {
     setTimeout(() => { openDailyModal(); }, 1000);
   }
