@@ -462,19 +462,17 @@ if (tg) { tg.ready(); tg.expand(); }
 // ===== Константы =====
 const MAX_CLICK_LEVEL = 25;
 const MAX_AUTO_LEVEL = 15;
-const CLICK_MULT = 1.6;
+const CLICK_MULT = 1.8;   // ИСПРАВЛЕНО: было 1.6, теперь ×1.8 как у автокликера
 const AUTO_MULT = 1.8;
 const OFFLINE_CAP_MINUTES = 8 * 60;
 const OFFLINE_EFFICIENCY = 0.5;
 
 // ===== Перерождения =====
-const REBIRTH_THRESHOLDS = [100e6, 1e9, 10e9, 50e9, 250e9]; // 100M, 1B, 10B, 50B, 250B
+const REBIRTH_THRESHOLDS = [100e6, 1e9, 10e9, 50e9, 250e9];
 const MAX_REBIRTHS = 5;
-const REBIRTH_MULT_PER = 0.5; // +0.5 к множителю за каждое
-
+const REBIRTH_MULT_PER = 0.5;
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
 
-// Уникальные NFT за перерождение
 const REBIRTH_NFTS = [
   {
     id: 'rebirth_phoenix',
@@ -560,8 +558,9 @@ const DEFAULT_STATE = {
   dailyNftPurchaseDate: "",
   lastDailyNftOpenedDate: "",
   rebirthCount: 0,
-  rebirthNFTs: [], // [{ id, name }]
-  totalEarned: 0
+  rebirthNFTs: [],
+  totalEarned: 0,
+  fixVersion: 0
 };
 
 let state = loadState();
@@ -583,6 +582,18 @@ function clampLegacyLevels(s) {
   if ((s.bonusPerClick || 0) > 5000) { s.bonusPerClick = 5000; changed = true; }
   if ((s.bonusPerSecond || 0) > 50000) { s.bonusPerSecond = 50000; changed = true; }
   return changed;
+}
+
+// ===== ОДНОРАЗОВЫЙ ФИКС: обнуляем бонусы, чтобы доход считался только от уровней =====
+function applyFixVersion(s) {
+  const FIX_VERSION = 3;
+  if ((s.fixVersion || 0) < FIX_VERSION) {
+    s.bonusPerClick = 0;
+    s.bonusPerSecond = 0;
+    s.fixVersion = FIX_VERSION;
+    return true;
+  }
+  return false;
 }
 
 // Миграция старых форматов
@@ -621,6 +632,10 @@ if (typeof state.rebirthCount !== 'number') state.rebirthCount = 0;
 
 if (clampLegacyLevels(state)) {
   console.warn('⚠️ Локальное сохранение содержало раздутые уровни — обрезано');
+  state.lastPlayedTime = Date.now();
+}
+if (applyFixVersion(state)) {
+  console.warn('⚠️ Бонусы обнулены (fixVersion 3) — доход считается только от уровней');
   state.lastPlayedTime = Date.now();
 }
 
@@ -690,21 +705,22 @@ const DAILY_NFTS = [
   { id: 'daily_dragon', name: 'Алмазный Дракон', rarity: 'Сверх Легендарный', cost: 500000000, svg: `<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="drg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FFFF"/><stop offset="50%" stop-color="#1E90FF"/><stop offset="100%" stop-color="#4B0082"/></linearGradient><linearGradient id="drgWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8A2BE2"/><stop offset="100%" stop-color="#00BFFF"/></linearGradient><filter id="glow4"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow4)"><path d="M50 90 Q30 80 25 60 Q10 55 5 40 Q20 40 30 50 Q25 35 35 20 Q45 35 50 25 Q55 35 65 20 Q75 35 70 50 Q80 40 95 40 Q90 55 75 60 Q70 80 50 90 Z" fill="url(#drg1)" stroke="#E0FFFF" stroke-width="1.5"/><path d="M50 90 Q45 65 50 25 Q55 65 50 90" fill="#FFFFFF" opacity="0.3"/><path d="M25 60 Q5 40 5 40 Q20 40 30 50" fill="url(#drgWing)" stroke="#FFF" stroke-width="1"/><path d="M75 60 Q95 40 95 40 Q80 40 70 50" fill="url(#drgWing)" stroke="#FFF" stroke-width="1"/><circle cx="40" cy="40" r="3" fill="#FF0000"/><circle cx="60" cy="40" r="3" fill="#FF0000"/><circle cx="40" cy="40" r="1" fill="#FFF"/><circle cx="60" cy="40" r="1" fill="#FFF"/><path d="M40 65 L50 75 L60 65" fill="none" stroke="#FFF" stroke-width="1.5"/><circle cx="50" cy="85" r="2" fill="#00FFFF"/></g></svg>` }
 ];
 
+// ИСПРАВЛЕНО: дни 4, 5, 9, 10, 13 теперь дают баланс, а не бонусы к клику/секунде
 const DAILY_REWARDS = [
-  { day: 1,  type: 'balance',     amount: 100,    emoji: '🪙', text: '100 TON' },
-  { day: 2,  type: 'balance',     amount: 500,    emoji: '💰', text: '500 TON' },
-  { day: 3,  type: 'balance',     amount: 2500,   emoji: '💎', text: '2500 TON' },
-  { day: 4,  type: 'clickBonus',  amount: 50,     emoji: '👆', text: '+50 к клику' },
-  { day: 5,  type: 'autoBonus',   amount: 100,    emoji: '🤖', text: '+100/сек' },
-  { day: 6,  type: 'balance',     amount: 15000,  emoji: '🏦', text: '15000 TON' },
-  { day: 7,  type: 'nft',         nftId: 'nft_box', emoji: '🎁', text: 'Эксклюзив NFT' },
-  { day: 8,  type: 'balance',     amount: 50000,  emoji: '💸', text: '50K TON' },
-  { day: 9,  type: 'clickBonus',  amount: 200,    emoji: '👆', text: '+200 к клику' },
-  { day: 10, type: 'autoBonus',   amount: 500,    emoji: '🤖', text: '+500/сек' },
-  { day: 11, type: 'balance',     amount: 250000, emoji: '💰', text: '250K TON' },
-  { day: 12, type: 'nft',         nftId: 'nft_skull', emoji: '💀', text: 'NFT Череп' },
-  { day: 13, type: 'clickBonus',  amount: 500,    emoji: '👆', text: '+500 к клику' },
-  { day: 14, type: 'nft',         nftId: 'nft_medal', emoji: '🏅', text: 'Эксклюзив NFT' }
+  { day: 1,  type: 'balance', amount: 100,    emoji: '🪙', text: '100 TON' },
+  { day: 2,  type: 'balance', amount: 500,    emoji: '💰', text: '500 TON' },
+  { day: 3,  type: 'balance', amount: 2500,   emoji: '💎', text: '2500 TON' },
+  { day: 4,  type: 'balance', amount: 10000,  emoji: '👆', text: '10K TON' },
+  { day: 5,  type: 'balance', amount: 25000,  emoji: '🤖', text: '25K TON' },
+  { day: 6,  type: 'balance', amount: 15000,  emoji: '🏦', text: '15000 TON' },
+  { day: 7,  type: 'nft',     nftId: 'nft_box', emoji: '🎁', text: 'Эксклюзив NFT' },
+  { day: 8,  type: 'balance', amount: 50000,  emoji: '💸', text: '50K TON' },
+  { day: 9,  type: 'balance', amount: 100000, emoji: '👆', text: '100K TON' },
+  { day: 10, type: 'balance', amount: 250000, emoji: '🤖', text: '250K TON' },
+  { day: 11, type: 'balance', amount: 250000, emoji: '💰', text: '250K TON' },
+  { day: 12, type: 'nft',     nftId: 'nft_skull', emoji: '💀', text: 'NFT Череп' },
+  { day: 13, type: 'balance', amount: 500000, emoji: '👆', text: '500K TON' },
+  { day: 14, type: 'nft',     nftId: 'nft_medal', emoji: '🏅', text: 'Эксклюзив NFT' }
 ];
 
 function loadState() {
@@ -796,7 +812,6 @@ function canRebirth() {
   return calcAccountValue() >= th;
 }
 
-// ===== UI =====
 function updateUI() {
   document.getElementById('balance').textContent = formatNum(state.balance);
   document.getElementById('perClick').textContent = '+' + formatNum(calcPerClick());
@@ -806,7 +821,6 @@ function updateUI() {
   document.getElementById('profileIncome').textContent = formatNum(calcPerSecond()) + '/сек';
   document.getElementById('myIdText').textContent = state.myId;
 
-  // Ник и перерождение в профиле
   document.getElementById('profileNick').textContent = state.nickname || 'Игрок';
   document.getElementById('profileIdShort').textContent = state.myId;
   const rebirthEl = document.getElementById('profileRebirth');
@@ -846,7 +860,6 @@ window.copyMyId = function() {
   navigator.clipboard.writeText(state.myId).then(() => showToast("📋 ID скопирован!"));
 }
 
-// ===== Ник =====
 window.saveNick = async function() {
   const input = document.getElementById('nickInput');
   const val = input.value.trim();
@@ -867,7 +880,6 @@ window.saveNick = async function() {
   showToast("✅ Ник сохранён!");
 }
 
-// ===== Перерождение UI =====
 function renderRebirthBox() {
   const box = document.getElementById('rebirthBox');
   const nextTh = getNextRebirthThreshold();
@@ -917,7 +929,6 @@ window.confirmRebirth = async function() {
   if (!canRebirth()) return;
   state.rebirthCount++;
 
-  // Сброс прогресса
   state.balance = 0;
   state.perClickLevel = 0;
   state.autoLevel = 0;
@@ -929,7 +940,6 @@ window.confirmRebirth = async function() {
   state.dailyNftPurchaseDate = "";
   state.lastDailyNftOpenedDate = "";
 
-  // Выдаём NFT за перерождение
   const idx = state.rebirthCount - 1;
   if (idx >= 0 && idx < REBIRTH_NFTS.length) {
     const nft = REBIRTH_NFTS[idx];
@@ -944,7 +954,6 @@ window.confirmRebirth = async function() {
   showToast(`🔥 Перерождение ${ROMAN[state.rebirthCount]}! ×${getRebirthMultiplier().toFixed(1)} к доходу`);
 }
 
-// ===== Друзья =====
 window.addFriend = async function() {
   const input = document.getElementById('friendIdInput');
   const friendId = input.value.trim().toUpperCase();
@@ -1025,7 +1034,6 @@ window.viewFriendProfile = async function(docId) {
 
     const invGrid = document.getElementById('fInventory');
     invGrid.innerHTML = '';
-    // Перерожденческие NFT
     (data.rebirthNFTs || []).forEach(r => {
       const tpl = REBIRTH_NFTS.find(n => n.id === r.id);
       if (tpl) invGrid.innerHTML += `<div class="friend-inv-item" style="border:2px solid #ffd700; box-shadow:0 0 10px rgba(255,215,0,0.5);">${tpl.svg || tpl.emoji}</div>`;
@@ -1085,7 +1093,6 @@ async function loadLeaderboard() {
   }
 }
 
-// ===== Ежедневки =====
 function getEkbParts(date = new Date()) {
   const fmt = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Yekaterinburg',
@@ -1161,7 +1168,6 @@ async function claimDailyReward() {
   showToast(`🎉 Получено: ${reward.text}!`);
 }
 
-// ===== Магазин дня =====
 function getTodayDateStrMSK() {
   const fmt = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Europe/Moscow',
@@ -1210,7 +1216,6 @@ window.switchNftShopTab = function(tab) {
   document.getElementById('nftListDaily').style.display = tab === 'daily' ? 'flex' : 'none';
 }
 
-// ===== NFT в столбик =====
 function renderNFTsNormal() {
   const list = document.getElementById('nftListNormal');
   list.innerHTML = '';
@@ -1294,7 +1299,6 @@ async function buyDailyNFT(nft, dateStr) {
   showToast(`🌟 Куплен NFT дня: ${nft.name}!`);
 }
 
-// ===== Звук =====
 let audioCtx = null;
 function playClickSound() {
   try {
@@ -1313,7 +1317,6 @@ function playClickSound() {
   } catch (e) {}
 }
 
-// ===== Клик =====
 const coin = document.getElementById('coin');
 const clickerZone = document.getElementById('clickerZone');
 
@@ -1369,7 +1372,6 @@ setInterval(() => {
   }
 }, 1000);
 
-// ===== Апгрейды =====
 function renderUpgrades() {
   const list = document.getElementById('upgradesList');
   list.innerHTML = '';
@@ -1408,7 +1410,6 @@ async function buyUpgrade(u) {
   showToast(`${u.emoji} ${u.name} улучшен до ур.${state[u.levelKey]}!`);
 }
 
-// ===== Подарки =====
 function renderGifts() {
   const list = document.getElementById('giftsList');
   list.innerHTML = '';
@@ -1479,7 +1480,6 @@ function renderInventory() {
   gridNft.innerHTML = '';
   let hasNft = false;
 
-  // 1. Перерожденческие NFT (в начале, с золотой рамкой)
   (state.rebirthNFTs || []).forEach(r => {
     const tpl = REBIRTH_NFTS.find(n => n.id === r.id);
     if (tpl) {
@@ -1491,7 +1491,6 @@ function renderInventory() {
     }
   });
 
-  // 2. Обычные + daily NFT
   const ownedNfts = [];
   NFTS.forEach(n => {
     const count = state.ownedNFTs[n.id] || 0;
@@ -1531,7 +1530,6 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
 }
 
-// ===== Офлайн =====
 let pendingOfflineReward = 0;
 function checkOfflineEarnings() {
   const now = Date.now();
@@ -1581,7 +1579,6 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-// ===== Загрузка из облака =====
 async function loadCloud() {
   if (!window.firebaseDB) {
     updateUI(); checkOfflineEarnings();
@@ -1623,6 +1620,11 @@ async function loadCloud() {
 
       if (clampLegacyLevels(state)) {
         console.warn('⚠️ Облако содержало раздутые уровни — обрезано и перезаписано');
+        state.lastPlayedTime = Date.now();
+        await saveStateNow();
+      }
+      if (applyFixVersion(state)) {
+        console.warn('⚠️ Бонусы обнулены (fixVersion 3) — доход считается только от уровней');
         state.lastPlayedTime = Date.now();
         await saveStateNow();
       }
