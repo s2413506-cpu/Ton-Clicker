@@ -33,4 +33,6 @@ jobs:
       - name: Deploy Functions
         run: |
           export GOOGLE_APPLICATION_CREDENTIALS=/tmp/sa.json
-          firebase deploy --only functions --project ton-clicker-2bcf3 --force
+          firebase deploy --only functions --project ton-clicker-2bcf3 --force --non-interactive
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
