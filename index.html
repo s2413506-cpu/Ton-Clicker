@@ -7,6 +7,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { overflow: hidden; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #030812; color: #fff; height: 100vh; display: flex; justify-content: center; overflow: hidden; user-select: none; position: relative; }
   .bg-pattern { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 5L75 40L40 75L5 40L40 5Z' fill='none' stroke='%230088cc' stroke-width='1' stroke-opacity='0.1'/%3E%3C/svg%3E"); background-size: 80px 80px; z-index: -2; }
   .glow-circle { position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; opacity: 0.6; }
@@ -21,7 +22,7 @@
   .logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,136,204,0.8); }
   .logo span { color: #5ee0ff; }
   .header-right { display: flex; align-items: center; gap: 6px; }
-  .icon-btn { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; position: relative; transition: transform 0.1s, background 0.2s; }
+  .icon-btn { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; position: relative; transition: transform 0.1s; }
   .icon-btn:active { transform: scale(0.85); background: rgba(255, 255, 255, 0.2); }
   .calendar-btn.has-bonus::after { content: ''; position: absolute; top: 2px; right: 2px; width: 8px; height: 8px; background: #ff3b30; border-radius: 50%; border: 2px solid #030812; }
   .balance-wrap { display: flex; align-items: center; gap: 4px; }
@@ -45,20 +46,21 @@
   .nav button { flex: 1; background: transparent; border: none; color: #fff; font-size: 10px; font-weight: 600; padding: 8px 1px; border-radius: 14px; cursor: pointer; transition: all 0.1s; font-family: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .nav button:active { transform: scale(0.95); }
   .nav button.active { background: linear-gradient(135deg, #5ee0ff, #0088cc); box-shadow: 0 4px 15px rgba(94, 224, 255, 0.4); color: #030812; }
-  .panel { display: none; flex-direction: column; gap: 10px; padding-bottom: 20px; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .panel { display: none; flex-direction: column; gap: 10px; padding-bottom: 20px; flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
   .panel.active { display: flex; }
+  .panel * { max-width: 100%; }
   .panel-title { font-size: 18px; font-weight: 800; margin: 6px 0; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
   .panel-title small { font-size: 12px; opacity: 0.6; font-weight: 400; display: block; }
-  #upgradesList, #giftsList, #nftListNormal, #nftListDaily { display: flex; flex-direction: column; gap: 10px; }
+  #upgradesList, #giftsList, #nftListNormal, #nftListDaily { display: flex; flex-direction: column; gap: 10px; width: 100%; }
   .card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; transition: transform 0.1s; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
   .card:active { transform: scale(0.96); }
   .card .emoji { font-size: 32px; width: 44px; text-align: center; flex-shrink: 0; display: flex; justify-content: center; align-items: center; }
   .card .info { flex: 1; min-width: 0; }
   .card .info h4 { font-size: 15px; margin-bottom: 2px; }
   .card .info p { font-size: 12px; opacity: 0.65; }
-  .card .buy-btn { background: linear-gradient(135deg, #5ee0ff, #0088cc); border: none; color: #030812; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; transition: transform 0.1s; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+  .card .buy-btn { background: linear-gradient(135deg, #5ee0ff, #0088cc); border: none; color: #030812; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
   .card .buy-btn:active { transform: scale(0.9); }
-  .card .buy-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; transform: none; }
+  .card .buy-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; }
   .card .buy-btn.max { background: #ffd700; color: #000; font-weight: 900; cursor: default; }
   .count-badge { background: rgba(94, 224, 255, 0.2); color: #5ee0ff; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 800; margin-left: 8px; }
   .nft-card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 215, 0, 0.4); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; position: relative; overflow: hidden; transition: transform 0.1s; }
@@ -68,17 +70,17 @@
   .nft-card .info { flex: 1; min-width: 0; }
   .nft-card .info h4 { font-size: 15px; margin-bottom: 2px; color: #fff; }
   .nft-card .info p { font-size: 12px; color: #ffd700; opacity: 0.9; }
-  .nft-card .buy-btn { background: linear-gradient(135deg, #ffd700, #ff8c00); border: none; color: #000; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; transition: transform 0.1s; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+  .nft-card .buy-btn { background: linear-gradient(135deg, #ffd700, #ff8c00); border: none; color: #000; font-weight: 800; font-size: 13px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
   .nft-card .buy-btn:active { transform: scale(0.9); }
-  .nft-card .buy-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; transform: none; }
+  .nft-card .buy-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; }
   .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #5ee0ff; color: #030812; padding: 12px 22px; border-radius: 30px; font-weight: 800; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); opacity: 0; transition: all 0.3s ease; z-index: 1000; pointer-events: none; }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   .spark { position: absolute; width: 8px; height: 8px; background: #8af0ff; border-radius: 50%; pointer-events: none; animation: spark 0.6s ease-out forwards; z-index: 99; box-shadow: 0 0 15px #5ee0ff; }
   @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
-  .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 2000; }
+  .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 2000; touch-action: none; }
   .modal-overlay.active { display: flex; }
-  .modal-content { background: #0d1526; border: 1px solid rgba(94, 224, 255, 0.3); border-radius: 24px; padding: 20px; width: 95%; max-width: 450px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.8); position: relative; max-height: 90vh; overflow-y: auto; }
-  .modal-close { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; opacity: 0.7; transition: transform 0.1s; }
+  .modal-content { background: #0d1526; border: 1px solid rgba(94, 224, 255, 0.3); border-radius: 24px; padding: 20px; width: 95%; max-width: 450px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.8); position: relative; max-height: 90vh; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; }
+  .modal-close { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; opacity: 0.7; }
   .modal-close:active { transform: scale(0.8); }
   .modal-title { font-size: 22px; font-weight: 800; margin-bottom: 5px; color: #5ee0ff; }
   .modal-subtitle { font-size: 13px; opacity: 0.7; margin-bottom: 15px; }
@@ -92,18 +94,20 @@
   .day-card.claimed::after { content: '✓'; position: absolute; top: 2px; right: 4px; color: #5ee0ff; font-weight: bold; font-size: 10px; }
   .day-card.current { border-color: #5ee0ff; box-shadow: 0 0 15px rgba(94, 224, 255, 0.3); transform: scale(1.05); background: rgba(94, 224, 255, 0.1); }
   .day-card.locked { opacity: 0.4; }
-  .claim-btn { background: linear-gradient(135deg, #5ee0ff, #0088cc); color: #030812; border: none; padding: 14px 30px; border-radius: 16px; font-weight: 800; font-size: 16px; width: 100%; cursor: pointer; box-shadow: 0 4px 15px rgba(94, 224, 255, 0.4); transition: transform 0.1s; }
+  .claim-btn { background: linear-gradient(135deg, #5ee0ff, #0088cc); color: #030812; border: none; padding: 14px 30px; border-radius: 16px; font-weight: 800; font-size: 16px; width: 100%; cursor: pointer; box-shadow: 0 4px 15px rgba(94, 224, 255, 0.4); }
   .claim-btn:active { transform: scale(0.95); }
-  .claim-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; transform: none; }
+  .claim-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; }
   .inv-tabs { display: flex; gap: 6px; background: rgba(15, 25, 45, 0.6); border-radius: 14px; padding: 4px; margin-bottom: 10px; border: 1px solid rgba(255, 255, 255, 0.1); }
   .inv-tabs button { flex: 1; background: transparent; border: none; color: #fff; font-size: 14px; font-weight: 700; padding: 8px; border-radius: 10px; cursor: pointer; transition: all 0.2s; }
   .inv-tabs button.active { background: rgba(94, 224, 255, 0.2); color: #5ee0ff; }
-  .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .inv-item { background: #1a1f2e; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; position: relative; border: 1px solid rgba(255, 255, 255, 0.05); }
+  .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+  .inv-item { background: #1a1f2e; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; align-items: center; position: relative; border: 1px solid rgba(255, 255, 255, 0.05); overflow: hidden; }
   .inv-item .badge { position: absolute; top: 8px; left: 8px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fff; color: #000; font-size: 10px; font-weight: bold; z-index: 2; }
   .inv-item .badge.gold { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #fff; border: 1px solid #fff; }
   .inv-item .emoji { font-size: 60px; margin: 15px 0 10px 0; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5)); display:flex; justify-content:center; align-items:center; width: 100%; height: 80px; }
-  .inv-item .name { font-size: 12px; font-weight: 600; text-align: center; opacity: 0.9; }
+  .inv-item .emoji.svg-emoji { font-size: 0; padding: 0; }
+  .inv-item .emoji.svg-emoji svg { width: 80px; height: 80px; display: block; }
+  .inv-item .name { font-size: 12px; font-weight: 600; text-align: center; opacity: 0.9; word-break: break-word; }
   .inv-item .count { position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.6); color: #fff; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: bold; }
   .inv-item.nft { border-color: rgba(255, 215, 0, 0.2); }
   .inv-item.nft .badge { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #fff; border: 1px solid #fff; }
@@ -111,70 +115,76 @@
   @keyframes rebirthGlow { 0%, 100% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.6), inset 0 0 15px rgba(255, 215, 0, 0.1); } 50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.9), inset 0 0 20px rgba(255, 215, 0, 0.2); } }
   .inv-item.rebirth-nft .badge { background: linear-gradient(135deg, #ff6b00, #ffd700); color: #fff; border: 1px solid #fff; font-size: 10px; }
   .inv-empty { text-align: center; opacity: 0.5; font-size: 13px; padding: 40px 20px; font-style: italic; grid-column: span 3; }
-  .profile-header { display: flex; align-items: center; gap: 15px; background: rgba(15, 25, 45, 0.8); padding: 20px; border-radius: 20px; border: 1px solid rgba(94, 224, 255, 0.2); margin-bottom: 20px; }
-  .profile-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #5ee0ff, #0088cc); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .profile-header { display: flex; align-items: center; gap: 15px; background: rgba(15, 25, 45, 0.8); padding: 20px; border-radius: 20px; border: 1px solid rgba(94, 224, 255, 0.2); margin-bottom: 20px; flex-shrink: 0; }
+  .profile-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #5ee0ff, #0088cc); display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+  .profile-info { flex: 1; min-width: 0; }
   .profile-info h3 { font-size: 20px; margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
   .profile-info p { font-size: 13px; color: #5ee0ff; }
-  .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; flex-shrink: 0; }
   .p-stat { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 16px; text-align: center; }
   .p-stat .label { font-size: 11px; opacity: 0.7; margin-bottom: 5px; }
   .p-stat .val { font-size: 18px; font-weight: 800; color: #5ee0ff; }
-  .my-id-box { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 16px; text-align: center; margin-bottom: 20px; border: 1px dashed #5ee0ff; }
+  .my-id-box { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 16px; text-align: center; margin-bottom: 20px; border: 1px dashed #5ee0ff; flex-shrink: 0; }
   .my-id-box span { display: block; font-size: 24px; font-weight: 900; letter-spacing: 2px; color: #fff; margin-top: 5px; }
-  .add-friend-box { display: flex; gap: 10px; margin-bottom: 20px; }
-  .add-friend-box input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px; color: #fff; font-size: 16px; text-align: center; outline: none; }
-  .add-friend-box button { background: linear-gradient(135deg, #5ee0ff, #0088cc); color: #000; border: none; padding: 0 20px; border-radius: 12px; font-weight: 800; cursor: pointer; }
-  .leaderboard-list { display: flex; flex-direction: column; gap: 10px; }
+  .add-friend-box { display: flex; gap: 10px; margin-bottom: 20px; flex-shrink: 0; }
+  .add-friend-box input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px; color: #fff; font-size: 16px; text-align: center; outline: none; min-width: 0; }
+  .add-friend-box button { background: linear-gradient(135deg, #5ee0ff, #0088cc); color: #000; border: none; padding: 0 20px; border-radius: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .leaderboard-list { display: flex; flex-direction: column; gap: 10px; width: 100%; }
   .leader-item { display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 16px; }
   .leader-item.top-1 { background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(0,0,0,0.5)); border: 1px solid #ffd700; }
   .leader-item.top-2 { background: linear-gradient(135deg, rgba(192,192,192,0.2), rgba(0,0,0,0.5)); border: 1px solid #c0c0c0; }
   .leader-item.top-3 { background: linear-gradient(135deg, rgba(205,127,50,0.2), rgba(0,0,0,0.5)); border: 1px solid #cd7f32; }
-  .rank { font-size: 18px; font-weight: 900; width: 30px; text-align: center; color: #5ee0ff; }
-  .leader-name { flex: 1; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
-  .leader-cost { font-weight: 800; color: #ffd700; }
+  .rank { font-size: 18px; font-weight: 900; width: 30px; text-align: center; color: #5ee0ff; flex-shrink: 0; }
+  .leader-name { flex: 1; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .leader-name .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .leader-cost { font-weight: 800; color: #ffd700; flex-shrink: 0; }
   .friend-inv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 10px; }
-  .friend-inv-item { font-size: 30px; text-align: center; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px; display:flex; justify-content:center; align-items:center; width: 100%; height: 60px; }
-  .secret-box { background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(20,20,50,0.8)); border: 2px dashed #5ee0ff; border-radius: 20px; padding: 30px; text-align: center; cursor: pointer; transition: transform 0.2s; margin-bottom: 10px; }
+  .friend-inv-item { font-size: 30px; text-align: center; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 5px; display:flex; justify-content:center; align-items:center; width: 100%; height: 60px; overflow: hidden; }
+  .friend-inv-item svg { width: 50px; height: 50px; }
+  .secret-box { background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(20,20,50,0.8)); border: 2px dashed #5ee0ff; border-radius: 20px; padding: 30px; text-align: center; cursor: pointer; margin-bottom: 10px; }
   .secret-box:active { transform: scale(0.97); }
   .question-mark { font-size: 80px; font-weight: 900; color: #5ee0ff; text-shadow: 0 0 30px rgba(94, 224, 255, 0.8); margin-bottom: 10px; animation: pulseQM 2s infinite; }
   @keyframes pulseQM { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 0.8; } }
   .offline-modal .modal-content { border-color: #ffd700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); }
   .offline-modal .modal-title { color: #ffd700; }
-  .offline-amount { font-size: 32px; font-weight: 900; color: #5ee0ff; margin: 15px 0; text-shadow: 0 0 20px rgba(94, 224, 255, 0.5); }
+  .offline-amount { font-size: 32px; font-weight: 900; color: #5ee0ff; margin: 15px 0; }
   .offline-time { font-size: 13px; opacity: 0.7; margin-bottom: 20px; }
-  .rebirth-roman { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ff6b00, #ffd700); color: #000; font-weight: 900; font-size: 11px; padding: 2px 7px; border-radius: 8px; min-width: 24px; height: 20px; box-shadow: 0 0 10px rgba(255, 215, 0, 0.6); letter-spacing: 1px; }
-  .rebirth-box { background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(255,215,0,0.1)); border: 2px solid #ffd700; border-radius: 20px; padding: 20px; margin-bottom: 20px; text-align: center; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); }
+  .rebirth-roman { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ff6b00, #ffd700); color: #000; font-weight: 900; font-size: 11px; padding: 2px 7px; border-radius: 8px; min-width: 24px; height: 20px; box-shadow: 0 0 10px rgba(255, 215, 0, 0.6); letter-spacing: 1px; flex-shrink: 0; }
+  .rebirth-box { background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(255,215,0,0.1)); border: 2px solid #ffd700; border-radius: 20px; padding: 20px; margin-bottom: 20px; text-align: center; box-shadow: 0 0 30px rgba(255, 215, 0, 0.2); flex-shrink: 0; }
   .rebirth-box h3 { color: #ffd700; font-size: 18px; margin-bottom: 8px; }
-  .rebirth-box .mult { font-size: 28px; font-weight: 900; color: #fff; margin: 10px 0; text-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+  .rebirth-box .mult { font-size: 28px; font-weight: 900; color: #fff; margin: 10px 0; }
   .rebirth-box .req { font-size: 13px; opacity: 0.8; margin-bottom: 15px; }
   .rebirth-box .req b { color: #5ee0ff; }
-  .rebirth-btn { background: linear-gradient(135deg, #ff6b00, #ffd700); color: #000; border: none; padding: 14px 30px; border-radius: 16px; font-weight: 900; font-size: 16px; width: 100%; cursor: pointer; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.5); transition: transform 0.1s; }
+  .rebirth-btn { background: linear-gradient(135deg, #ff6b00, #ffd700); color: #000; border: none; padding: 14px 30px; border-radius: 16px; font-weight: 900; font-size: 16px; width: 100%; cursor: pointer; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.5); }
   .rebirth-btn:active { transform: scale(0.95); }
-  .rebirth-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; transform: none; }
+  .rebirth-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); box-shadow: none; cursor: not-allowed; }
   .rebirth-box .next-nft { font-size: 13px; margin-top: 12px; opacity: 0.9; }
-  .rebirth-box .next-nft .nft-preview { font-size: 40px; margin: 8px 0; width: 90px; height: 90px; display:flex; justify-content:center; align-items:center; margin: 8px auto; }
-  .nick-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-  .nick-row input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 10px 14px; color: #fff; font-size: 15px; outline: none; font-weight: 600; }
-  .nick-row button { background: linear-gradient(135deg, #5ee0ff, #0088cc); color: #000; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 14px; }
-  .nick-row button:active { transform: scale(0.95); }
+  .rebirth-box .next-nft .nft-preview { width: 90px; height: 90px; margin: 8px auto; display:flex; justify-content:center; align-items:center; }
+  .rebirth-box .next-nft .nft-preview svg { width: 90px; height: 90px; }
+  .nick-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-shrink: 0; }
+  .nick-row input { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 10px 14px; color: #fff; font-size: 15px; outline: none; font-weight: 600; min-width: 0; }
+  .nick-row button { background: linear-gradient(135deg, #5ee0ff, #0088cc); color: #000; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 14px; flex-shrink: 0; }
   .warn-checkbox { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 15px; cursor: pointer; font-size: 14px; }
   .warn-checkbox input { width: 18px; height: 18px; accent-color: #ffd700; cursor: pointer; }
   .boost-active-banner { background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(0,0,0,0.4)); border: 1px solid #ffd700; border-radius: 14px; padding: 12px; margin-bottom: 15px; color: #ffd700; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .boost-item { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px; margin-bottom: 10px; transition: transform 0.1s; }
+  .boost-item { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px; margin-bottom: 10px; cursor: pointer; }
   .boost-item:active { transform: scale(0.97); }
   .boost-item .emoji { font-size: 32px; flex-shrink: 0; }
-  .boost-item .info { flex: 1; text-align: left; }
+  .boost-item .info { flex: 1; text-align: left; min-width: 0; }
   .boost-item .info h4 { font-size: 15px; margin-bottom: 2px; }
   .boost-item .info p { font-size: 12px; opacity: 0.65; }
   .boost-item .price-btn { background: linear-gradient(135deg, #5ee0ff, #7c4dff); border: none; color: #fff; font-weight: 800; font-size: 14px; padding: 10px 14px; border-radius: 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
-  .boost-item .price-btn:active { transform: scale(0.92); }
   .boost-item .price-btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; box-shadow: none; }
   .boost-item .price-btn.owned { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; cursor: default; }
   .stars-balance-box { background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.4); border-radius: 16px; padding: 14px; margin-bottom: 15px; text-align: center; }
-  @media (max-width: 360px) {
-    .nav button { font-size: 9px; padding: 8px 1px; }
-    .plus-btn { width: 22px; height: 22px; font-size: 14px; }
-  }
+  @keyframes gentlePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.015); } }
+  @keyframes gentleFlicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
+  @keyframes verySlowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes gentleSway { 0%, 100% { transform: rotate(-0.5deg); } 50% { transform: rotate(0.5deg); } }
+  .anim-pulse { animation: gentlePulse 20s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  .anim-flicker { animation: gentleFlicker 15s ease-in-out infinite; }
+  .anim-spin { animation: verySlowSpin 180s linear infinite; transform-origin: center; transform-box: fill-box; }
+  .anim-sway { animation: gentleSway 30s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 </style>
 </head>
 <body>
@@ -192,23 +202,14 @@
       <div class="icon-btn calendar-btn" id="calendarBtn" onclick="openDailyModal()">📅</div>
       <div class="balance-wrap">
         <button class="plus-btn" onclick="openStarsModal()">+</button>
-        <div class="balance-box">
-          <span class="ton-icon">◈</span>
-          <span id="balance">0</span>
-        </div>
+        <div class="balance-box"><span class="ton-icon">◈</span><span id="balance">0</span></div>
       </div>
     </div>
   </div>
 
   <div class="stats-row">
-    <div class="stat-card">
-      <div class="label">За клик</div>
-      <div class="value" id="perClick">1</div>
-    </div>
-    <div class="stat-card">
-      <div class="label">В секунду</div>
-      <div class="value" id="perSecond">0</div>
-    </div>
+    <div class="stat-card"><div class="label">За клик</div><div class="value" id="perClick">1</div></div>
+    <div class="stat-card"><div class="label">В секунду</div><div class="value" id="perSecond">0</div></div>
   </div>
   
   <div class="panel active" id="panel-click">
@@ -218,15 +219,8 @@
     </div>
   </div>
   
-  <div class="panel" id="panel-upgrades">
-    <div class="panel-title">Улучшения <small>Увеличивай доход</small></div>
-    <div id="upgradesList"></div>
-  </div>
-  
-  <div class="panel" id="panel-gifts">
-    <div class="panel-title">Подарки <small>Магазин предметов</small></div>
-    <div id="giftsList"></div>
-  </div>
+  <div class="panel" id="panel-upgrades"><div class="panel-title">Улучшения <small>Увеличивай доход</small></div><div id="upgradesList"></div></div>
+  <div class="panel" id="panel-gifts"><div class="panel-title">Подарки <small>Магазин предметов</small></div><div id="giftsList"></div></div>
 
   <div class="panel" id="panel-nft">
     <div class="panel-title">NFT Магазин <small>Коллекционные предметы</small></div>
@@ -257,39 +251,20 @@
         <p>ID для друзей: <span id="profileIdShort">...</span></p>
       </div>
     </div>
-
-    <div class="nick-row">
-      <input type="text" id="nickInput" placeholder="Твой ник..." maxlength="20">
-      <button onclick="saveNick()">Сохранить</button>
-    </div>
-
-    <div class="my-id-box">
-      Твой ID (нажми, чтобы скопировать)
-      <span id="myIdText" onclick="copyMyId()">...</span>
-    </div>
+    <div class="nick-row"><input type="text" id="nickInput" placeholder="Твой ник..." maxlength="20"><button onclick="saveNick()">Сохранить</button></div>
+    <div class="my-id-box">Твой ID (нажми, чтобы скопировать)<span id="myIdText" onclick="copyMyId()">...</span></div>
     <div class="profile-stats">
-      <div class="p-stat">
-        <div class="label">Стоимость аккаунта</div>
-        <div class="val" id="accountValue">0</div>
-      </div>
-      <div class="p-stat">
-        <div class="label">Доход в сек.</div>
-        <div class="val" id="profileIncome">0</div>
-      </div>
+      <div class="p-stat"><div class="label">Стоимость аккаунта</div><div class="val" id="accountValue">0</div></div>
+      <div class="p-stat"><div class="label">Доход в сек.</div><div class="val" id="profileIncome">0</div></div>
     </div>
-
     <div class="rebirth-box" id="rebirthBox"></div>
-
-    <div class="add-friend-box">
-      <input type="text" id="friendIdInput" placeholder="Введи ID друга...">
-      <button onclick="addFriend()">Добавить</button>
-    </div>
+    <div class="add-friend-box"><input type="text" id="friendIdInput" placeholder="Введи ID друга..."><button onclick="addFriend()">Добавить</button></div>
     <div class="panel-title">Мои друзья</div>
     <div id="friendsList" class="leaderboard-list"></div>
   </div>
 
   <div class="panel" id="panel-leaderboard">
-    <div class="panel-title">Таблица лидеров <small>Топ по стоимости аккаунта</small></div>
+    <div class="panel-title">Таблица лидеров <small>Сначала по перерождениям, потом по стоимости</small></div>
     <div id="leaderboardList" class="leaderboard-list"></div>
   </div>
 
@@ -305,14 +280,8 @@
         </div>
       </div>
       <div class="profile-stats">
-        <div class="p-stat">
-          <div class="label">Стоимость</div>
-          <div class="val" id="fValue">0</div>
-        </div>
-        <div class="p-stat">
-          <div class="label">Доход/сек</div>
-          <div class="val" id="fIncome">0</div>
-        </div>
+        <div class="p-stat"><div class="label">Стоимость</div><div class="val" id="fValue">0</div></div>
+        <div class="p-stat"><div class="label">Доход/сек</div><div class="val" id="fIncome">0</div></div>
       </div>
       <div style="text-align:left; font-size:14px; margin-top:15px; color:#5ee0ff;">Инвентарь:</div>
       <div class="friend-inv-grid" id="fInventory"></div>
@@ -352,10 +321,8 @@
     <button class="modal-close" onclick="closeRebirthConfirm()">×</button>
     <div class="modal-title" style="color:#ffd700;">Перерождение</div>
     <div style="font-size:14px; opacity:0.8; margin:15px 0; line-height:1.6;">
-      Ты сбросишь:<br>
-      <b style="color:#ff6b6b;">баланс, апгрейды, подарки, обычные NFT, daily NFT</b><br><br>
-      Ты получишь:<br>
-      <b style="color:#5ee0ff;" id="rebirthConfirmMult">×1.5 к клику</b><br>
+      Ты сбросишь:<br><b style="color:#ff6b6b;">баланс, апгрейды, подарки, обычные NFT, daily NFT</b><br><br>
+      Ты получишь:<br><b style="color:#5ee0ff;" id="rebirthConfirmMult">×1.5 к клику</b><br>
       и уникальный NFT <b style="color:#ffd700;" id="rebirthConfirmNft">🔥 Феникс</b>
     </div>
     <button class="rebirth-btn" onclick="confirmRebirth()">Переродиться</button>
@@ -367,10 +334,7 @@
     <button class="modal-close" onclick="closeStarsModal()">×</button>
     <div class="modal-title" style="color:#ffd700;">⭐ Звёзды</div>
     <div class="modal-subtitle">Пополни баланс и трать на бусты</div>
-    <div class="stars-balance-box">
-      <span style="font-size:14px; opacity:0.8;">Твой баланс:</span>
-      <div style="font-size:28px; font-weight:900; color:#ffd700; margin-top:4px;">⭐ <span id="starsBalanceDisplay">0</span></div>
-    </div>
+    <div class="stars-balance-box"><span style="font-size:14px; opacity:0.8;">Твой баланс:</span><div style="font-size:28px; font-weight:900; color:#ffd700; margin-top:4px;">⭐ <span id="starsBalanceDisplay">0</span></div></div>
     <div class="inv-tabs" style="margin-bottom:15px;">
       <button id="tab-stars-topup" class="active" onclick="switchStarsTab('topup')">💳 Пополнить</button>
       <button id="tab-stars-boosts" onclick="switchStarsTab('boosts')">👑 Бусты</button>
@@ -388,10 +352,7 @@
       Их <b>нельзя вывести</b>, обменять на реальные деньги или перевести на другой аккаунт.<br><br>
       Это часть игрового прогресса и коллекции.
     </div>
-    <label class="warn-checkbox">
-      <input type="checkbox" id="warnDontShow">
-      Больше не показывать
-    </label>
+    <label class="warn-checkbox"><input type="checkbox" id="warnDontShow">Больше не показывать</label>
     <button class="rebirth-btn" onclick="closeWarning()">Закрыть</button>
   </div>
 </div>
@@ -413,16 +374,9 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-  window.firebaseDB = db;
-  window.fbDoc = doc;
-  window.fbSetDoc = setDoc;
-  window.fbGetDoc = getDoc;
-  window.fbCollection = collection;
-  window.fbGetDocs = getDocs;
-  window.fbQuery = query;
-  window.fbOrderBy = orderBy;
-  window.fbLimit = limit;
-  window.fbWhere = where;
+  window.firebaseDB = db; window.fbDoc = doc; window.fbSetDoc = setDoc; window.fbGetDoc = getDoc;
+  window.fbCollection = collection; window.fbGetDocs = getDocs; window.fbQuery = query;
+  window.fbOrderBy = orderBy; window.fbLimit = limit; window.fbWhere = where;
 </script>
 
 <script>
@@ -446,19 +400,357 @@ const BOOST_INFO = {
   month:   { emoji: '🔥', name: '×1.5 на месяц',   desc: '30 дней' },
   forever: { emoji: '👑', name: '×1.5 навсегда',   desc: 'постоянно' },
 };
- const REBIRTH_NFTS = [
-  { id: 'rebirth_phoenix', name: 'Феникс', emoji: '🔥', rarity: 'Перерождение I', svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="phBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#3a1a00"/><stop offset="50%" stop-color="#1a0800"/><stop offset="100%" stop-color="#050200"/></radialGradient><radialGradient id="phGlow2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF9800" stop-opacity="0.65"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient><radialGradient id="phBody" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="18%" stop-color="#FFEB3B"/><stop offset="40%" stop-color="#FFC107"/><stop offset="65%" stop-color="#FF9800"/><stop offset="85%" stop-color="#FF5722"/><stop offset="100%" stop-color="#8B2500"/></radialGradient><linearGradient id="phWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="30%" stop-color="#FFC107"/><stop offset="70%" stop-color="#FF9800"/><stop offset="100%" stop-color="#E65100"/></linearGradient><linearGradient id="phWingLow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF9800"/><stop offset="50%" stop-color="#FF5722"/><stop offset="100%" stop-color="#8B2500"/></linearGradient><radialGradient id="phCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFF176"/><stop offset="70%" stop-color="#FF9800" stop-opacity="0.7"/><stop offset="100%" stop-color="#FF5722" stop-opacity="0"/></radialGradient><linearGradient id="phTail" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFB300"/><stop offset="50%" stop-color="#FF5722"/><stop offset="100%" stop-color="#6D1100"/></linearGradient><filter id="phStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="phSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs><rect width="200" height="200" fill="url(#phBg)"/><ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#phGlow2)"/><g opacity="0.25" class="anim-spin"><path d="M100 100 L-10 -10 M100 100 L210 -10 M100 100 L-10 210 M100 100 L210 210 M100 100 L-30 100 M100 100 L230 100 M100 100 L100 -30 M100 100 L100 230" stroke="#FFD54F" stroke-width="1.5"/></g><ellipse cx="100" cy="192" rx="45" ry="6" fill="#000" opacity="0.6" filter="url(#phSoft)"/><g filter="url(#phStrong)" class="anim-sway"><path d="M100 98 Q48 48 8 62 Q20 88 45 94 Q18 104 5 128 Q42 130 68 112 Q48 144 42 174 Q80 162 94 118 Z" fill="url(#phWing)" stroke="#FFF8DC" stroke-width="2.2" stroke-linejoin="round"/><path d="M100 98 Q152 48 192 62 Q180 88 155 94 Q182 104 195 128 Q158 130 132 112 Q152 144 158 174 Q120 162 106 118 Z" fill="url(#phWing)" stroke="#FFF8DC" stroke-width="2.2" stroke-linejoin="round"/><path d="M40 78 Q58 68 78 76" fill="none" stroke="#E65100" stroke-width="1.5" opacity="0.6"/><path d="M34 104 Q54 94 76 98" fill="none" stroke="#E65100" stroke-width="1.5" opacity="0.6"/><path d="M160 78 Q142 68 122 76" fill="none" stroke="#E65100" stroke-width="1.5" opacity="0.6"/><path d="M166 104 Q146 94 124 98" fill="none" stroke="#E65100" stroke-width="1.5" opacity="0.6"/></g><g filter="url(#phStrong)" class="anim-sway"><path d="M98 122 Q66 138 48 166 Q62 172 74 158 Q86 144 100 134 Z" fill="url(#phWingLow)" stroke="#FFD54F" stroke-width="1.5"/><path d="M102 122 Q134 138 152 166 Q138 172 126 158 Q114 144 100 134 Z" fill="url(#phWingLow)" stroke="#FFD54F" stroke-width="1.5"/></g><g filter="url(#phStrong)"><path d="M100 158 Q94 176 88 192 Q96 184 100 170 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1.2"/><path d="M100 158 Q98 178 98 194 Q102 178 102 170 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1.2"/><path d="M100 158 Q106 178 112 192 Q104 184 100 170 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1.2"/><path d="M100 160 Q82 172 70 180 Q82 176 94 166 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1"/><path d="M100 160 Q118 172 130 180 Q118 176 106 166 Z" fill="url(#phTail)" stroke="#FFD54F" stroke-width="1"/></g><g filter="url(#phStrong)"><path d="M100 40 Q72 48 68 86 Q68 118 82 144 Q92 160 100 164 Q108 160 118 144 Q132 118 132 86 Q128 48 100 40 Z" fill="url(#phBody)" stroke="#FFF8DC" stroke-width="2.2"/><path d="M82 100 Q100 114 118 100" fill="none" stroke="#8B2500" stroke-width="1.5" opacity="0.5"/><path d="M78 120 Q100 134 122 120" fill="none" stroke="#8B2500" stroke-width="1.5" opacity="0.5"/><path d="M82 140 Q100 152 118 140" fill="none" stroke="#8B2500" stroke-width="1.5" opacity="0.5"/></g><circle cx="100" cy="112" r="24" fill="url(#phCore)" opacity="0.95" class="anim-pulse"/><circle cx="100" cy="112" r="11" fill="#FFFFFF" opacity="0.9"/><g filter="url(#phStrong)"><path d="M84 42 Q76 14 86 2 Q94 24 96 40 Z" fill="#FFEB3B" stroke="#FF6F00" stroke-width="1.2"/><path d="M96 40 Q96 8 100 -4 Q104 8 104 40 Z" fill="#FFD54F" stroke="#FF6F00" stroke-width="1.2"/><path d="M104 42 Q112 18 120 6 Q116 28 116 44 Z" fill="#FFEB3B" stroke="#FF6F00" stroke-width="1.2"/></g><ellipse cx="84" cy="78" rx="8" ry="10" fill="#1A0000"/><ellipse cx="116" cy="78" rx="8" ry="10" fill="#1A0000"/><ellipse cx="84" cy="78" rx="5" ry="7" fill="#FFEB3B" class="anim-pulse"/><ellipse cx="116" cy="78" rx="5" ry="7" fill="#FFEB3B" class="anim-pulse"/><circle cx="82" cy="75" r="2.2" fill="#FFF"/><circle cx="114" cy="75" r="2.2" fill="#FFF"/><path d="M94 92 L100 110 L106 92 Q100 96 94 92 Z" fill="#FFC107" stroke="#8B2500" stroke-width="1.2"/><g filter="url(#phSoft)" class="anim-flicker"><circle cx="34" cy="46" r="4" fill="#FFF176"/><circle cx="166" cy="42" r="5" fill="#FFF176"/><circle cx="22" cy="105" r="3.5" fill="#FFC107"/><circle cx="178" cy="112" r="4" fill="#FFC107"/><circle cx="100" cy="8" r="4" fill="#FFFFFF"/><circle cx="64" cy="22" r="2.5" fill="#FFF176"/><circle cx="136" cy="20" r="2.5" fill="#FFF176"/></g></svg>` },
-  { id: 'rebirth_void_dragon', name: 'Дракон Пустоты', emoji: '🌑', rarity: 'Перерождение II', svg: `<svg class="rebirth-anim" viewBox="0 0 200 200"><defs><radialGradient id="drBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#2a0e5e"/><stop offset="50%" stop-color="#12022e"/><stop offset="100%" stop-color="#05000d"/></radialGradient><radialGradient id="drAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#B388FF" stop-opacity="0.6"/><stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/></radialGradient><radialGradient id="drBody" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="18%" stop-color="#D1A3FF"/><stop offset="40%" stop-color="#7C4DFF"/><stop offset="70%" stop-color="#4A148C"/><stop offset="100%" stop-color="#12002E"/></radialGradient><linearGradient id="drWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D1A3FF"/><stop offset="35%" stop-color="#7C4DFF"/><stop offset="75%" stop-color="#4A148C"/><stop offset="100%" stop-color="#1A0033"/></linearGradient><radialGradient id="drCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E040FB"/><stop offset="70%" stop-color="#7C4DFF" stop-opacity="0.6"/><stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/></radialGradient><filter id="drStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="200" height="200" fill="url(#drBg)"/><ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#drAura)"/><g filter="url(#drStrong)" class="anim-sway"><path d="M100 86 Q55 32 10 56 Q25 82 46 90 Q25 100 14 122 Q46 124 66 106 Q46 138 40 168 Q78 156 92 118 Z" fill="url(#drWing)" stroke="#E040FB" stroke-width="2.5"/><path d="M100 86 Q145 32 190 56 Q175 82 154 90 Q175 100 186 122 Q154 124 134 106 Q154 138 160 168 Q122 156 108 118 Z" fill="url(#drWing)" stroke="#E040FB" stroke-width="2.5"/></g><g filter="url(#drStrong)"><path d="M100 36 Q76 40 72 60 Q70 76 78 86 Q86 96 100 98 Q114 96 122 86 Q130 76 128 60 Q124 40 100 36 Z" fill="url(#drBody)" stroke="#E040FB" stroke-width="2.5"/><path d="M76 46 Q60 16 80 2 Q86 18 90 42 Z" fill="#1A0033" stroke="#E040FB" stroke-width="2"/><path d="M124 46 Q140 16 120 2 Q114 18 110 42 Z" fill="#1A0033" stroke="#E040FB" stroke-width="2"/></g><ellipse cx="86" cy="64" rx="9" ry="11" fill="#000"/><ellipse cx="114" cy="64" rx="9" ry="11" fill="#000"/><ellipse cx="86" cy="64" rx="5.5" ry="8" fill="#FF00FF" class="anim-pulse"/><ellipse cx="114" cy="64" rx="5.5" ry="8" fill="#FF00FF" class="anim-pulse"/><polygon points="100,110 112,128 100,146 88,128" fill="url(#drCore)" class="anim-pulse"/><polygon points="100,116 106,128 100,140 94,128" fill="#FFFFFF" opacity="0.85"/></svg>` },
-  { id: 'rebirth_ice_titan', name: 'Ледяной Титан', emoji: '❄️', rarity: 'Перерождение III', svg: `<svg class="rebirth-anim" viewBox="0 0 200 200"><defs><radialGradient id="icBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#0a4a7a"/><stop offset="50%" stop-color="#052040"/><stop offset="100%" stop-color="#000a14"/></radialGradient><radialGradient id="icBody" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="18%" stop-color="#B2EBF2"/><stop offset="42%" stop-color="#4DD0E1"/><stop offset="72%" stop-color="#0288D1"/><stop offset="100%" stop-color="#003A4D"/></radialGradient><linearGradient id="icCry" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E0F7FA"/><stop offset="70%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#007C91"/></linearGradient><radialGradient id="icCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#80DEEA"/><stop offset="70%" stop-color="#00ACC1" stop-opacity="0.6"/><stop offset="100%" stop-color="#007C91" stop-opacity="0"/></radialGradient><filter id="icStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="200" height="200" fill="url(#icBg)"/><ellipse cx="100" cy="100" rx="95" ry="95" fill="#4DD0E1" opacity="0.3"/><g filter="url(#icStrong)"><path d="M100 96 Q72 92 66 118 Q64 144 82 160 Q92 166 100 166 Q108 166 118 160 Q136 144 134 118 Q128 92 100 96 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="2"/><path d="M100 46 Q78 50 74 70 Q74 88 84 96 Q92 102 100 104 Q108 102 116 96 Q126 88 126 70 Q122 50 100 46 Z" fill="url(#icBody)" stroke="#E0F7FA" stroke-width="2.5"/><polygon points="74,54 66,24 82,40 92,16 100,34 108,16 118,40 134,24 126,54" fill="url(#icCry)" stroke="#FFF" stroke-width="1.8"/></g><circle cx="100" cy="132" r="18" fill="url(#icCore)" class="anim-pulse"/><polygon points="100,120 108,132 100,144 92,132" fill="#FFFFFF" opacity="0.9"/></svg>` },
-  { id: 'rebirth_thunder', name: 'Громовержец', emoji: '⚡', rarity: 'Перерождение IV', svg: `<svg class="rebirth-anim" viewBox="0 0 200 200"><defs><radialGradient id="thBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#4a3000"/><stop offset="50%" stop-color="#1a1000"/><stop offset="100%" stop-color="#050300"/></radialGradient><radialGradient id="thBody" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="18%" stop-color="#FFEB3B"/><stop offset="42%" stop-color="#FFC107"/><stop offset="72%" stop-color="#FF6F00"/><stop offset="100%" stop-color="#3E2723"/></radialGradient><radialGradient id="thCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#FFEB3B"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient><filter id="thStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="200" height="200" fill="url(#thBg)"/><ellipse cx="100" cy="100" rx="95" ry="95" fill="#FFC107" opacity="0.25"/><g filter="url(#thStrong)" class="anim-flicker"><path d="M22 18 L42 44 L32 54 L54 82" fill="none" stroke="#FFEB3B" stroke-width="5" stroke-linecap="round"/><path d="M178 14 L158 40 L168 50 L146 78" fill="none" stroke="#FFEB3B" stroke-width="5" stroke-linecap="round"/></g><g filter="url(#thStrong)"><path d="M100 96 Q72 92 66 118 Q64 144 82 160 Q92 166 100 166 Q108 166 118 160 Q136 144 134 118 Q128 92 100 96 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="2"/><path d="M100 46 Q78 50 74 70 Q74 88 84 96 Q92 102 100 104 Q108 102 116 96 Q126 88 126 70 Q122 50 100 46 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="2.5"/></g><circle cx="100" cy="132" r="16" fill="url(#thCore)" class="anim-pulse"/><polygon points="100,120 108,132 100,144 92,132" fill="#FFFFFF" opacity="0.9"/></svg>` },
-  { id: 'rebirth_cosmic', name: 'Космический Владыка', emoji: '🌌', rarity: 'Перерождение V', svg: `<svg class="rebirth-anim" viewBox="0 0 200 200"><defs><radialGradient id="coBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#3a1a6a"/><stop offset="50%" stop-color="#160030"/><stop offset="100%" stop-color="#03000a"/></radialGradient><radialGradient id="coBody" cx="40%" cy="25%" r="75%"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="18%" stop-color="#CE93D8"/><stop offset="45%" stop-color="#7B1FA2"/><stop offset="75%" stop-color="#311B92"/><stop offset="100%" stop-color="#05001A"/></radialGradient><radialGradient id="coCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="25%" stop-color="#00E5FF"/><stop offset="55%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient><filter id="coStrong" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="200" height="200" fill="url(#coBg)"/><g filter="url(#coStrong)"><path d="M100 96 Q66 92 60 118 Q56 144 76 160 Q90 166 100 166 Q110 166 124 160 Q144 144 140 118 Q134 92 100 96 Z" fill="url(#coBody)" stroke="#E1BEE7" stroke-width="2"/><path d="M100 40 Q74 44 70 68 Q70 88 82 96 Q92 102 100 104 Q108 102 118 96 Q130 88 130 68 Q126 44 100 40 Z" fill="url(#coBody)" stroke="#E1BEE7" stroke-width="2.5"/></g><circle cx="100" cy="132" r="24" fill="url(#coCore)" class="anim-pulse"/><circle cx="100" cy="132" r="10" fill="#FFFFFF" opacity="0.9"/></svg>` }
+ // ===== NFT ЗА ПЕРЕРОЖДЕНИЯ — ПЕРЕРИСОВАНЫ С НУЛЯ =====
+const REBIRTH_NFTS = [
+  {
+    id: 'rebirth_phoenix', name: 'Феникс', emoji: '🔥', rarity: 'Перерождение I',
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="phxBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#3a1500"/><stop offset="50%" stop-color="#180600"/><stop offset="100%" stop-color="#050200"/></radialGradient>
+        <radialGradient id="phxAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF9800" stop-opacity="0.6"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
+        <linearGradient id="phxBody" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="25%" stop-color="#FFEB3B"/><stop offset="55%" stop-color="#FF9800"/><stop offset="100%" stop-color="#C62828"/></linearGradient>
+        <linearGradient id="phxWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="40%" stop-color="#FFC107"/><stop offset="100%" stop-color="#E65100"/></linearGradient>
+        <radialGradient id="phxCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFF176"/><stop offset="100%" stop-color="#FF5722" stop-opacity="0"/></radialGradient>
+        <filter id="phxGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="200" height="200" fill="url(#phxBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#phxAura)"/>
+      <g opacity="0.2" class="anim-spin"><path d="M100 100 L0 0 M100 100 L200 0 M100 100 L0 200 M100 100 L200 200 M100 100 L-20 100 M100 100 L220 100 M100 100 L100 -20 M100 100 L100 220" stroke="#FFD54F" stroke-width="1.5"/></g>
+      <ellipse cx="100" cy="192" rx="40" ry="5" fill="#000" opacity="0.5"/>
+      <!-- Хвост из 3 перьев -->
+      <g filter="url(#phxGlow)" class="anim-sway">
+        <path d="M100 150 Q92 172 84 192 Q94 180 100 165 Z" fill="#FF9800" stroke="#FFD54F" stroke-width="1"/>
+        <path d="M100 150 Q98 174 98 194 Q102 174 102 165 Z" fill="#FFB300" stroke="#FFD54F" stroke-width="1"/>
+        <path d="M100 150 Q108 172 116 192 Q106 180 100 165 Z" fill="#FF9800" stroke="#FFD54F" stroke-width="1"/>
+      </g>
+      <!-- Крылья -->
+      <g filter="url(#phxGlow)" class="anim-sway">
+        <path d="M100 92 Q55 45 10 60 Q22 84 44 90 Q20 100 8 124 Q44 128 68 108 Q48 140 42 168 Q80 158 94 116 Z" fill="url(#phxWing)" stroke="#FFF8DC" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M100 92 Q145 45 190 60 Q178 84 156 90 Q180 100 192 124 Q156 128 132 108 Q152 140 158 168 Q120 158 106 116 Z" fill="url(#phxWing)" stroke="#FFF8DC" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+      <!-- Тело -->
+      <g filter="url(#phxGlow)">
+        <path d="M100 38 Q72 46 68 84 Q68 116 82 142 Q92 158 100 162 Q108 158 118 142 Q132 116 132 84 Q128 46 100 38 Z" fill="url(#phxBody)" stroke="#FFF8DC" stroke-width="2"/>
+        <path d="M82 98 Q100 112 118 98" fill="none" stroke="#8B2500" stroke-width="1.5" opacity="0.5"/>
+        <path d="M78 118 Q100 132 122 118" fill="none" stroke="#8B2500" stroke-width="1.5" opacity="0.5"/>
+        <path d="M82 138 Q100 150 118 138" fill="none" stroke="#8B2500" stroke-width="1.5" opacity="0.5"/>
+      </g>
+      <!-- Ядро -->
+      <circle cx="100" cy="110" r="20" fill="url(#phxCore)" class="anim-pulse"/>
+      <circle cx="100" cy="110" r="9" fill="#FFFFFF" opacity="0.9"/>
+      <!-- Хохолок -->
+      <g filter="url(#phxGlow)">
+        <path d="M84 40 Q76 12 86 2 Q94 22 96 38 Z" fill="#FFEB3B" stroke="#FF6F00" stroke-width="1"/>
+        <path d="M96 38 Q96 6 100 -4 Q104 6 104 38 Z" fill="#FFD54F" stroke="#FF6F00" stroke-width="1"/>
+        <path d="M104 40 Q112 16 120 6 Q116 26 116 42 Z" fill="#FFEB3B" stroke="#FF6F00" stroke-width="1"/>
+      </g>
+      <!-- Глаза -->
+      <ellipse cx="84" cy="74" rx="7" ry="9" fill="#1A0000"/>
+      <ellipse cx="116" cy="74" rx="7" ry="9" fill="#1A0000"/>
+      <ellipse cx="84" cy="74" rx="4.5" ry="6.5" fill="#FFEB3B" class="anim-pulse"/>
+      <ellipse cx="116" cy="74" rx="4.5" ry="6.5" fill="#FFEB3B" class="anim-pulse"/>
+      <circle cx="82.5" cy="71.5" r="1.8" fill="#FFF"/>
+      <circle cx="114.5" cy="71.5" r="1.8" fill="#FFF"/>
+      <!-- Клюв -->
+      <path d="M92 88 L100 108 L108 88 Q100 94 92 88 Z" fill="#FFC107" stroke="#8B2500" stroke-width="1.2"/>
+      <!-- Искры -->
+      <g class="anim-flicker">
+        <circle cx="30" cy="42" r="3.5" fill="#FFF176"/>
+        <circle cx="170" cy="38" r="4" fill="#FFF176"/>
+        <circle cx="20" cy="100" r="3" fill="#FFC107"/>
+        <circle cx="180" cy="108" r="3.5" fill="#FFC107"/>
+        <circle cx="100" cy="8" r="3.5" fill="#FFFFFF"/>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'rebirth_void_dragon', name: 'Дракон Пустоты', emoji: '🌑', rarity: 'Перерождение II',
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="drgBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#2a0e5e"/><stop offset="50%" stop-color="#12022e"/><stop offset="100%" stop-color="#05000d"/></radialGradient>
+        <radialGradient id="drgAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#B388FF" stop-opacity="0.6"/><stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/></radialGradient>
+        <radialGradient id="drgBody" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="18%" stop-color="#D1A3FF"/><stop offset="40%" stop-color="#7C4DFF"/><stop offset="70%" stop-color="#4A148C"/><stop offset="100%" stop-color="#12002E"/></radialGradient>
+        <linearGradient id="drgWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D1A3FF"/><stop offset="50%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#1A0033"/></linearGradient>
+        <radialGradient id="drgCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E040FB"/><stop offset="100%" stop-color="#7C4DFF" stop-opacity="0"/></radialGradient>
+        <filter id="drgGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="200" height="200" fill="url(#drgBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#drgAura)"/>
+      <g fill="#E1BEE7" class="anim-flicker"><circle cx="20" cy="26" r="1.5"/><circle cx="180" cy="20" r="2"/><circle cx="14" cy="88" r="1.2"/><circle cx="188" cy="94" r="1.6"/><circle cx="100" cy="6" r="2"/></g>
+      <ellipse cx="100" cy="192" rx="55" ry="6" fill="#000" opacity="0.5"/>
+      <!-- Хвост с шипами -->
+      <g filter="url(#drgGlow)">
+        <path d="M100 152 Q116 172 138 182 Q154 188 168 184 Q156 180 142 170 Q124 160 108 146 Z" fill="url(#drgBody)" stroke="#E040FB" stroke-width="1.5"/>
+        <polygon points="124,164 130,156 134,168" fill="#4A148C" stroke="#E040FB" stroke-width="0.8"/>
+        <polygon points="146,176 153,170 152,182" fill="#4A148C" stroke="#E040FB" stroke-width="0.8"/>
+      </g>
+      <!-- Крылья -->
+      <g filter="url(#drgGlow)" class="anim-sway">
+        <path d="M100 86 Q55 32 10 56 Q25 82 46 90 Q25 100 14 122 Q46 124 66 106 Q46 138 40 168 Q78 156 92 118 Z" fill="url(#drgWing)" stroke="#E040FB" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M100 86 Q145 32 190 56 Q175 82 154 90 Q175 100 186 122 Q154 124 134 106 Q154 138 160 168 Q122 156 108 118 Z" fill="url(#drgWing)" stroke="#E040FB" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M40 72 Q56 64 74 72" fill="none" stroke="#E040FB" stroke-width="1.2" opacity="0.7"/>
+        <path d="M160 72 Q144 64 126 72" fill="none" stroke="#E040FB" stroke-width="1.2" opacity="0.7"/>
+      </g>
+      <!-- Тело (шея) -->
+      <g filter="url(#drgGlow)">
+        <path d="M100 96 Q76 92 70 116 Q68 140 84 156 Q92 164 100 166 Q108 164 116 156 Q132 140 130 116 Q124 92 100 96 Z" fill="url(#drgBody)" stroke="#E040FB" stroke-width="2"/>
+      </g>
+      <!-- Лапы -->
+      <g filter="url(#drgGlow)">
+        <path d="M80 138 Q68 152 72 166 Q76 172 82 168 Q86 158 84 144 Z" fill="url(#drgBody)" stroke="#E040FB" stroke-width="1.2"/>
+        <path d="M120 138 Q132 152 128 166 Q124 172 118 168 Q114 158 116 144 Z" fill="url(#drgBody)" stroke="#E040FB" stroke-width="1.2"/>
+      </g>
+      <!-- Голова дракона с рогами -->
+      <g filter="url(#drgGlow)">
+        <path d="M100 34 Q76 38 72 58 Q70 76 78 86 Q86 96 100 98 Q114 96 122 86 Q130 76 128 58 Q124 38 100 34 Z" fill="url(#drgBody)" stroke="#E040FB" stroke-width="2.5"/>
+        <!-- Рога -->
+        <path d="M76 44 Q60 14 80 2 Q86 18 90 40 Z" fill="#1A0033" stroke="#E040FB" stroke-width="1.8"/>
+        <path d="M124 44 Q140 14 120 2 Q114 18 110 40 Z" fill="#1A0033" stroke="#E040FB" stroke-width="1.8"/>
+        <!-- Шипы на голове -->
+        <polygon points="92,34 96,24 100,34" fill="#4A148C" stroke="#E040FB" stroke-width="0.8"/>
+        <polygon points="100,34 104,24 108,34" fill="#4A148C" stroke="#E040FB" stroke-width="0.8"/>
+      </g>
+      <!-- Глаза -->
+      <ellipse cx="86" cy="62" rx="8" ry="10" fill="#000"/>
+      <ellipse cx="114" cy="62" rx="8" ry="10" fill="#000"/>
+      <ellipse cx="86" cy="62" rx="5" ry="7" fill="#FF00FF" class="anim-pulse"/>
+      <ellipse cx="114" cy="62" rx="5" ry="7" fill="#FF00FF" class="anim-pulse"/>
+      <circle cx="84.5" cy="59.5" r="2" fill="#FFF"/>
+      <circle cx="112.5" cy="59.5" r="2" fill="#FFF"/>
+      <!-- Ядро -->
+      <polygon points="100,108 111,126 100,144 89,126" fill="url(#drgCore)" class="anim-pulse"/>
+      <polygon points="100,114 105,126 100,138 95,126" fill="#FFFFFF" opacity="0.85"/>
+      <!-- Пасть с клыками -->
+      <path d="M80 86 Q90 98 100 100 Q110 98 120 86 Q110 106 100 108 Q90 106 80 86 Z" fill="#1A0033" stroke="#E040FB" stroke-width="1.5"/>
+      <path d="M84 90 L88 102 L94 96 M106 96 L112 102 L116 90" fill="#FFF" stroke="#1A0033" stroke-width="0.8"/>
+    </svg>`
+  },
+  {
+    id: 'rebirth_ice_titan', name: 'Ледяной Титан', emoji: '❄️', rarity: 'Перерождение III',
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="iceBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#0a4a7a"/><stop offset="50%" stop-color="#052040"/><stop offset="100%" stop-color="#000a14"/></radialGradient>
+        <radialGradient id="iceAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4DD0E1" stop-opacity="0.6"/><stop offset="100%" stop-color="#00ACC1" stop-opacity="0"/></radialGradient>
+        <radialGradient id="iceBody" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="18%" stop-color="#B2EBF2"/><stop offset="42%" stop-color="#4DD0E1"/><stop offset="72%" stop-color="#0288D1"/><stop offset="100%" stop-color="#003A4D"/></radialGradient>
+        <linearGradient id="iceCry" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#E0F7FA"/><stop offset="70%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#007C91"/></linearGradient>
+        <radialGradient id="iceCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#80DEEA"/><stop offset="100%" stop-color="#007C91" stop-opacity="0"/></radialGradient>
+        <filter id="iceGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="200" height="200" fill="url(#iceBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#iceAura)"/>
+      <ellipse cx="100" cy="192" rx="50" ry="6" fill="#000" opacity="0.5"/>
+      <!-- Ноги -->
+      <g filter="url(#iceGlow)">
+        <path d="M84 156 Q80 176 86 188 Q92 192 98 188 Q100 176 96 156 Z" fill="url(#iceBody)" stroke="#E0F7FA" stroke-width="1.5"/>
+        <path d="M116 156 Q120 176 114 188 Q108 192 102 188 Q100 176 104 156 Z" fill="url(#iceBody)" stroke="#E0F7FA" stroke-width="1.5"/>
+      </g>
+      <!-- Торс великана -->
+      <g filter="url(#iceGlow)">
+        <path d="M100 94 Q72 90 66 116 Q64 142 82 158 Q92 164 100 164 Q108 164 118 158 Q136 142 134 116 Q128 90 100 94 Z" fill="url(#iceBody)" stroke="#E0F7FA" stroke-width="2"/>
+      </g>
+      <!-- Руки -->
+      <g filter="url(#iceGlow)">
+        <path d="M66 106 Q48 124 46 150 Q48 162 58 162 Q64 150 70 130 Z" fill="url(#iceBody)" stroke="#E0F7FA" stroke-width="1.5"/>
+        <path d="M134 106 Q152 124 154 150 Q152 162 142 162 Q136 150 130 130 Z" fill="url(#iceBody)" stroke="#E0F7FA" stroke-width="1.5"/>
+      </g>
+      <!-- Наплечники-кристаллы -->
+      <g filter="url(#iceGlow)">
+        <polygon points="66,94 50,66 72,76 78,98" fill="url(#iceCry)" stroke="#FFF" stroke-width="1.5"/>
+        <polygon points="134,94 150,66 128,76 122,98" fill="url(#iceCry)" stroke="#FFF" stroke-width="1.5"/>
+      </g>
+      <!-- Посох -->
+      <g filter="url(#iceGlow)">
+        <line x1="44" y1="174" x2="40" y2="58" stroke="#B2EBF2" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="40,48 48,34 56,48 48,62" fill="url(#iceCry)" stroke="#FFF" stroke-width="1.5"/>
+        <circle cx="48" cy="48" r="3" fill="#FFFFFF" class="anim-pulse"/>
+      </g>
+      <!-- Голова -->
+      <g filter="url(#iceGlow)">
+        <path d="M100 44 Q78 48 74 68 Q74 86 84 94 Q92 100 100 102 Q108 100 116 94 Q126 86 126 68 Q122 48 100 44 Z" fill="url(#iceBody)" stroke="#E0F7FA" stroke-width="2.5"/>
+        <!-- Борода из льда -->
+        <path d="M84 90 Q88 104 100 108 Q112 104 116 90 Q108 98 100 98 Q92 98 84 90 Z" fill="#80DEEA" opacity="0.7"/>
+      </g>
+      <!-- Корона -->
+      <g filter="url(#iceGlow)">
+        <polygon points="74,52 66,22 82,38 92,14 100,32 108,14 118,38 134,22 126,52" fill="url(#iceCry)" stroke="#FFF" stroke-width="1.8"/>
+        <circle cx="100" cy="32" r="3.5" fill="#FFFFFF" class="anim-pulse"/>
+      </g>
+      <!-- Глаза -->
+      <ellipse cx="86" cy="70" rx="6" ry="8" fill="#003A4D"/>
+      <ellipse cx="114" cy="70" rx="6" ry="8" fill="#003A4D"/>
+      <ellipse cx="86" cy="70" rx="4" ry="6" fill="#80DEEA" class="anim-pulse"/>
+      <ellipse cx="114" cy="70" rx="4" ry="6" fill="#80DEEA" class="anim-pulse"/>
+      <circle cx="84.5" cy="67.5" r="1.8" fill="#FFF"/>
+      <circle cx="112.5" cy="67.5" r="1.8" fill="#FFF"/>
+      <!-- Ядро -->
+      <circle cx="100" cy="130" r="16" fill="url(#iceCore)" class="anim-pulse"/>
+      <polygon points="100,118 107,130 100,142 93,130" fill="#FFFFFF" opacity="0.9"/>
+      <!-- Снежинки -->
+      <g class="anim-flicker">
+        <circle cx="30" cy="38" r="3.5" fill="#FFFFFF"/>
+        <circle cx="170" cy="34" r="4" fill="#FFFFFF"/>
+        <circle cx="20" cy="100" r="3" fill="#B2EBF2"/>
+        <circle cx="180" cy="108" r="3.5" fill="#B2EBF2"/>
+        <circle cx="100" cy="6" r="3.5" fill="#FFFFFF"/>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'rebirth_thunder', name: 'Громовержец', emoji: '⚡', rarity: 'Перерождение IV',
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="thBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#4a3000"/><stop offset="50%" stop-color="#1a1000"/><stop offset="100%" stop-color="#050300"/></radialGradient>
+        <radialGradient id="thAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFC107" stop-opacity="0.6"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
+        <radialGradient id="thBody" cx="35%" cy="25%" r="75%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="18%" stop-color="#FFEB3B"/><stop offset="42%" stop-color="#FFC107"/><stop offset="72%" stop-color="#FF6F00"/><stop offset="100%" stop-color="#3E2723"/></radialGradient>
+        <linearGradient id="thBolt" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFEB3B"/><stop offset="100%" stop-color="#FF6F00"/></linearGradient>
+        <radialGradient id="thCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFEB3B"/><stop offset="100%" stop-color="#FF6F00" stop-opacity="0"/></radialGradient>
+        <filter id="thGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="200" height="200" fill="url(#thBg)"/>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#thAura)"/>
+      <ellipse cx="100" cy="192" rx="50" ry="6" fill="#000" opacity="0.5"/>
+      <!-- Молнии по углам -->
+      <g filter="url(#thGlow)" class="anim-flicker">
+        <path d="M22 18 L42 44 L32 54 L54 82" fill="none" stroke="#FFFDE7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 18 L42 44 L32 54 L54 82" fill="none" stroke="#FFEB3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M178 14 L158 40 L168 50 L146 78" fill="none" stroke="#FFFDE7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M178 14 L158 40 L168 50 L146 78" fill="none" stroke="#FFEB3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- Ноги -->
+      <g filter="url(#thGlow)">
+        <path d="M84 156 Q80 176 86 188 Q92 192 98 188 Q100 176 96 156 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="1.5"/>
+        <path d="M116 156 Q120 176 114 188 Q108 192 102 188 Q100 176 104 156 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="1.5"/>
+      </g>
+      <!-- Торс -->
+      <g filter="url(#thGlow)">
+        <path d="M100 94 Q72 90 66 116 Q64 142 82 158 Q92 164 100 164 Q108 164 118 158 Q136 142 134 116 Q128 90 100 94 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="2"/>
+        <path d="M94 116 L88 132 L98 126 L102 146 L110 128 L118 138 L112 116" fill="#FFF" stroke="#FF6F00" stroke-width="1.2"/>
+      </g>
+      <!-- Руки -->
+      <g filter="url(#thGlow)">
+        <path d="M66 106 Q48 124 46 150 Q48 162 58 162 Q64 150 70 130 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="1.5"/>
+        <path d="M134 106 Q152 124 154 150 Q152 162 142 162 Q136 150 130 130 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="1.5"/>
+      </g>
+      <!-- Молот -->
+      <g filter="url(#thGlow)">
+        <line x1="140" y1="174" x2="158" y2="72" stroke="#8B4513" stroke-width="5" stroke-linecap="round"/>
+        <rect x="144" y="56" width="34" height="22" rx="4" fill="url(#thBolt)" stroke="#FFFDE7" stroke-width="2" transform="rotate(15 161 67)"/>
+        <circle cx="161" cy="52" r="3" fill="#FFFDE7" class="anim-pulse"/>
+      </g>
+      <!-- Голова -->
+      <g filter="url(#thGlow)">
+        <path d="M100 44 Q78 48 74 68 Q74 86 84 94 Q92 100 100 102 Q108 100 116 94 Q126 86 126 68 Q122 48 100 44 Z" fill="url(#thBody)" stroke="#FFEB3B" stroke-width="2.5"/>
+      </g>
+      <!-- Шлем -->
+      <g filter="url(#thGlow)">
+        <path d="M74 64 Q70 46 88 40 Q100 36 112 40 Q130 46 126 64 Q120 54 110 52 Q100 48 90 52 Q80 54 74 64 Z" fill="url(#thBolt)" stroke="#FFFDE7" stroke-width="1.5"/>
+      </g>
+      <!-- Рога-молнии -->
+      <g filter="url(#thGlow)">
+        <path d="M76 54 L66 26 L82 42 L86 20 L96 44" fill="none" stroke="#FFFDE7" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M124 54 L134 26 L118 42 L114 20 L104 44" fill="none" stroke="#FFFDE7" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+      <!-- Глаза -->
+      <ellipse cx="86" cy="70" rx="6" ry="8" fill="#1A0F00"/>
+      <ellipse cx="114" cy="70" rx="6" ry="8" fill="#1A0F00"/>
+      <ellipse cx="86" cy="70" rx="4" ry="6" fill="#FFEB3B" class="anim-pulse"/>
+      <ellipse cx="114" cy="70" rx="4" ry="6" fill="#FFEB3B" class="anim-pulse"/>
+      <circle cx="84.5" cy="67.5" r="1.8" fill="#FFF"/>
+      <circle cx="112.5" cy="67.5" r="1.8" fill="#FFF"/>
+      <!-- Ядро -->
+      <circle cx="100" cy="130" r="15" fill="url(#thCore)" class="anim-pulse"/>
+      <polygon points="100,118 107,130 100,142 93,130" fill="#FFFFFF" opacity="0.9"/>
+    </svg>`
+  },
+  {
+    id: 'rebirth_cosmic', name: 'Космический Владыка', emoji: '🌌', rarity: 'Перерождение V',
+    svg: `<svg class="rebirth-anim" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="cosBg" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#3a1a6a"/><stop offset="50%" stop-color="#160030"/><stop offset="100%" stop-color="#03000a"/></radialGradient>
+        <radialGradient id="cosAura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#9C27B0" stop-opacity="0.6"/><stop offset="100%" stop-color="#311B92" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cosBody" cx="40%" cy="25%" r="75%"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="18%" stop-color="#CE93D8"/><stop offset="45%" stop-color="#7B1FA2"/><stop offset="75%" stop-color="#311B92"/><stop offset="100%" stop-color="#05001A"/></radialGradient>
+        <radialGradient id="cosCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="25%" stop-color="#00E5FF"/><stop offset="55%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient>
+        <radialGradient id="cosPlanet1" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="35%" stop-color="#FFEB3B"/><stop offset="70%" stop-color="#FF6F00"/><stop offset="100%" stop-color="#4A148C"/></radialGradient>
+        <radialGradient id="cosPlanet2" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#00E5FF"/><stop offset="70%" stop-color="#0288D1"/><stop offset="100%" stop-color="#003A4D"/></radialGradient>
+        <filter id="cosGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="200" height="200" fill="url(#cosBg)"/>
+      <g fill="#FFF" class="anim-flicker">
+        <circle cx="20" cy="22" r="1.5"/><circle cx="180" cy="16" r="2"/><circle cx="14" cy="80" r="1.2"/><circle cx="188" cy="88" r="1.6"/>
+        <circle cx="30" cy="172" r="1.5"/><circle cx="170" cy="176" r="1.8"/><circle cx="100" cy="6" r="2"/>
+      </g>
+      <ellipse cx="100" cy="100" rx="95" ry="95" fill="url(#cosAura)"/>
+      <ellipse cx="100" cy="192" rx="55" ry="6" fill="#000" opacity="0.5"/>
+      <!-- Планеты -->
+      <g filter="url(#cosGlow)">
+        <circle cx="38" cy="54" r="14" fill="url(#cosPlanet1)" stroke="#FFEB3B" stroke-width="1.2"/>
+        <ellipse cx="38" cy="54" rx="22" ry="4" fill="none" stroke="#FFEB3B" stroke-width="2.5" opacity="0.9" transform="rotate(-25 38 54)"/>
+        <circle cx="164" cy="136" r="11" fill="url(#cosPlanet2)" stroke="#FFF" stroke-width="1"/>
+        <ellipse cx="164" cy="136" rx="17" ry="3.5" fill="none" stroke="#00E5FF" stroke-width="2.2" opacity="0.9" transform="rotate(20 164 136)"/>
+      </g>
+      <!-- Ноги/мантия -->
+      <g filter="url(#cosGlow)">
+        <path d="M84 156 Q78 176 84 188 Q92 192 100 192 Q108 192 116 188 Q122 176 116 156 Z" fill="url(#cosBody)" stroke="#E1BEE7" stroke-width="1.5"/>
+      </g>
+      <!-- Торс -->
+      <g filter="url(#cosGlow)">
+        <path d="M100 94 Q66 90 60 116 Q56 142 76 158 Q90 164 100 164 Q110 164 124 158 Q144 142 140 116 Q134 90 100 94 Z" fill="url(#cosBody)" stroke="#E1BEE7" stroke-width="2"/>
+        <circle cx="80" cy="128" r="2" fill="#00E5FF" class="anim-pulse"/>
+        <circle cx="120" cy="128" r="2" fill="#00E5FF" class="anim-pulse"/>
+      </g>
+      <!-- Руки -->
+      <g filter="url(#cosGlow)">
+        <path d="M60 106 Q42 126 42 150 Q46 162 58 160 Q64 148 68 130 Z" fill="url(#cosBody)" stroke="#E1BEE7" stroke-width="1.5"/>
+        <path d="M140 106 Q158 126 158 150 Q154 162 142 160 Q136 148 132 130 Z" fill="url(#cosBody)" stroke="#E1BEE7" stroke-width="1.5"/>
+      </g>
+      <!-- Голова в капюшоне -->
+      <g filter="url(#cosGlow)">
+        <path d="M100 38 Q74 42 70 66 Q70 86 82 94 Q92 100 100 102 Q108 100 118 94 Q130 86 130 66 Q126 42 100 38 Z" fill="url(#cosBody)" stroke="#E1BEE7" stroke-width="2.5"/>
+        <ellipse cx="100" cy="70" rx="22" ry="26" fill="#05001A" opacity="0.85"/>
+      </g>
+      <!-- Звёздная корона -->
+      <g filter="url(#cosGlow)">
+        <polygon points="76,46 72,12 86,30 96,6 100,24 104,6 114,30 128,12 124,46" fill="url(#cosCore)" stroke="#FFF" stroke-width="1.8"/>
+        <circle cx="72" cy="12" r="3.5" fill="#FFF" class="anim-pulse"/>
+        <circle cx="96" cy="6" r="3.5" fill="#FFF" class="anim-pulse"/>
+        <circle cx="100" cy="24" r="3" fill="#FFEB3B"/>
+        <circle cx="104" cy="6" r="3.5" fill="#FFF" class="anim-pulse"/>
+        <circle cx="128" cy="12" r="3.5" fill="#FFF" class="anim-pulse"/>
+      </g>
+      <!-- Глаза -->
+      <ellipse cx="86" cy="68" rx="6" ry="8" fill="#000"/>
+      <ellipse cx="114" cy="68" rx="6" ry="8" fill="#000"/>
+      <ellipse cx="86" cy="68" rx="4" ry="6" fill="#00E5FF" class="anim-pulse"/>
+      <ellipse cx="114" cy="68" rx="4" ry="6" fill="#00E5FF" class="anim-pulse"/>
+      <circle cx="84.5" cy="65.5" r="1.8" fill="#FFF"/>
+      <circle cx="112.5" cy="65.5" r="1.8" fill="#FFF"/>
+      <!-- Галактика-ядро -->
+      <circle cx="100" cy="130" r="22" fill="url(#cosCore)" class="anim-pulse"/>
+      <circle cx="100" cy="130" r="9" fill="#FFFFFF" opacity="0.9"/>
+      <ellipse cx="100" cy="130" rx="28" ry="5.5" fill="none" stroke="#00E5FF" stroke-width="1.5" opacity="0.8" transform="rotate(-20 100 130)" class="anim-spin"/>
+      <ellipse cx="100" cy="130" rx="28" ry="5.5" fill="none" stroke="#7C4DFF" stroke-width="1.5" opacity="0.8" transform="rotate(40 100 130)" class="anim-spin"/>
+    </svg>`
+  }
 ];
 
+// ===== СВЕРХЛЕГЕНДАРНЫЕ NFT =====
 const DAILY_NFTS = [
-  { id: 'daily_crystal', name: 'Кристалл Тона', rarity: 'Сверх Легендарный', cost: 150000000, svg: `<svg class="daily-static" viewBox="0 0 200 200"><defs><linearGradient id="cr1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0FFFF"/><stop offset="50%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#0288D1"/></linearGradient></defs><polygon points="100,14 158,62 126,84 74,84 42,62" fill="url(#cr1)" stroke="#FFF" stroke-width="2"/><polygon points="42,62 74,84 82,154 34,136" fill="#00ACC1" stroke="#E0FFFF" stroke-width="2"/><polygon points="158,62 126,84 118,154 166,136" fill="#01579B" stroke="#0288D1" stroke-width="2"/><polygon points="74,84 126,84 118,154 82,154" fill="#4DD0E1" stroke="#FFF" stroke-width="2"/></svg>` },
-  { id: 'daily_star', name: 'Звезда Сатоши', rarity: 'Сверх Легендарный', cost: 200000000, svg: `<svg class="daily-static" viewBox="0 0 200 200"><polygon points="100,6 116,68 182,56 134,104 172,170 108,140 100,196 92,140 28,170 66,104 18,56 84,68" fill="#FFD700" stroke="#FFF8DC" stroke-width="3"/><circle cx="100" cy="98" r="18" fill="#FFEB3B"/><circle cx="100" cy="98" r="9" fill="#FFF"/></svg>` },
-  { id: 'daily_skull', name: 'Золотой Череп', rarity: 'Сверх Легендарный', cost: 300000000, svg: `<svg class="daily-static" viewBox="0 0 200 200"><path d="M 38 42 L 42 8 Q 44 6 46 8 L 62 26 L 78 2 Q 80 0 82 2 L 96 20 L 104 20 L 118 2 Q 120 0 122 2 L 138 26 L 154 8 Q 156 6 158 8 L 162 42 Z" fill="#FFD700" stroke="#FFFDE7" stroke-width="2"/><path d="M 44 184 Q 38 176 38 164 Q 38 152 42 140 Q 30 138 28 128 Q 26 116 36 110 Q 34 96 42 82 Q 52 66 70 58 Q 84 52 100 52 Q 116 52 130 58 Q 148 66 158 82 Q 166 96 164 110 Q 174 116 172 128 Q 170 138 158 140 Q 162 152 162 164 Q 162 176 156 184 Z" fill="#FFD54F" stroke="#FFFDE7" stroke-width="3"/><ellipse cx="70" cy="116" rx="22" ry="26" fill="#1A0800" stroke="#FFD700" stroke-width="2.5"/><ellipse cx="130" cy="116" rx="22" ry="26" fill="#1A0800" stroke="#FFD700" stroke-width="2.5"/><circle cx="70" cy="118" r="4.5" fill="#FFFFFF"/><circle cx="130" cy="118" r="4.5" fill="#FFFFFF"/><path d="M 100 128 L 88 152 Q 88 156 92 156 L 100 150 L 108 156 Q 112 156 112 152 Z" fill="#1A0800" stroke="#FFD700" stroke-width="2"/><path d="M 54 178 Q 54 170 58 166 Q 76 170 100 170 Q 124 170 142 166 Q 146 170 146 178 Q 124 182 100 182 Q 76 182 54 178 Z" fill="#FFE082" stroke="#6D3B00" stroke-width="1.5"/></svg>` },
-  { id: 'daily_dragon', name: 'Алмазный Дракон', rarity: 'Сверх Легендарный', cost: 500000000, svg: `<svg class="daily-static" viewBox="0 0 200 200"><path d="M100 86 Q40 42 12 72 Q22 94 38 100 Q22 116 18 142 Q46 138 60 120 Q48 148 44 176 Q76 160 88 128 Z" fill="#7C4DFF" stroke="#E0FFFF" stroke-width="2"/><path d="M100 86 Q160 42 188 72 Q178 94 162 100 Q178 116 182 142 Q154 138 140 120 Q152 148 156 176 Q124 160 112 128 Z" fill="#7C4DFF" stroke="#E0FFFF" stroke-width="2"/><path d="M100 30 Q66 38 62 72 Q62 102 78 124 Q92 138 100 142 Q108 138 122 124 Q138 102 138 72 Q134 38 100 30 Z" fill="#00E5FF" stroke="#E0FFFF" stroke-width="2.8"/><ellipse cx="80" cy="74" rx="11" ry="13" fill="#000"/><ellipse cx="120" cy="74" rx="11" ry="13" fill="#000"/><circle cx="78" cy="70" r="3" fill="#FFFFFF"/><circle cx="118" cy="70" r="3" fill="#FFFFFF"/><circle cx="100" cy="158" r="14" fill="#00E5FF"/><polygon points="100,146 110,158 100,170 90,158" fill="#E0FFFF"/></svg>` }
+  {
+    id: 'daily_crystal', name: 'Кристалл Тона', rarity: 'Сверх Легендарный', cost: 150000000,
+    svg: `<svg class="daily-static" viewBox="0 0 200 200"><defs><linearGradient id="crTop" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#E0FFFF"/><stop offset="100%" stop-color="#80DEEA"/></linearGradient><linearGradient id="crLeft" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#007C91"/></linearGradient><linearGradient id="crRight" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0288D1"/><stop offset="100%" stop-color="#002433"/></linearGradient></defs><polygon points="100,14 158,62 126,84 74,84 42,62" fill="url(#crTop)" stroke="#FFF" stroke-width="2"/><polygon points="42,62 74,84 82,154 34,136" fill="url(#crLeft)" stroke="#E0FFFF" stroke-width="2"/><polygon points="158,62 126,84 118,154 166,136" fill="url(#crRight)" stroke="#00ACC1" stroke-width="2"/><polygon points="74,84 126,84 118,154 82,154" fill="#4DD0E1" stroke="#FFF" stroke-width="2"/><polygon points="82,154 118,154 110,186 90,186" fill="#003A4D"/><line x1="100" y1="14" x2="100" y2="56" stroke="#FFF" stroke-width="2"/></svg>`
+  },
+  {
+    id: 'daily_star', name: 'Звезда Сатоши', rarity: 'Сверх Легендарный', cost: 200000000,
+    svg: `<svg class="daily-static" viewBox="0 0 200 200"><defs><radialGradient id="stOuter" cx="40%" cy="30%" r="80%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#FFF176"/><stop offset="70%" stop-color="#FFD700"/><stop offset="100%" stop-color="#BF360C"/></radialGradient></defs><polygon points="100,6 116,68 182,56 134,104 172,170 108,140 100,196 92,140 28,170 66,104 18,56 84,68" fill="url(#stOuter)" stroke="#FFF8DC" stroke-width="2.5"/><polygon points="100,32 112,76 154,70 122,102 146,144 110,124 100,162 90,124 54,144 78,102 46,70 88,76" fill="#FFF176" opacity="0.7"/><circle cx="100" cy="98" r="16" fill="#FFFFFF"/><circle cx="96" cy="94" r="3" fill="#FFFDE7"/></svg>`
+  },
+  {
+    id: 'daily_skull', name: 'Золотой Череп', rarity: 'Сверх Легендарный', cost: 300000000,
+    svg: `<svg class="daily-static" viewBox="0 0 200 200"><defs><radialGradient id="bone" cx="35%" cy="25%" r="85%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="30%" stop-color="#FFD54F"/><stop offset="70%" stop-color="#FFA000"/><stop offset="100%" stop-color="#4A2800"/></radialGradient></defs><path d="M 38 42 L 42 8 Q 44 6 46 8 L 62 26 L 78 2 Q 80 0 82 2 L 96 20 L 104 20 L 118 2 Q 120 0 122 2 L 138 26 L 154 8 Q 156 6 158 8 L 162 42 Z" fill="#FFD700" stroke="#FFFDE7" stroke-width="2"/><path d="M 44 184 Q 38 176 38 164 Q 38 152 42 140 Q 30 138 28 128 Q 26 116 36 110 Q 34 96 42 82 Q 52 66 70 58 Q 84 52 100 52 Q 116 52 130 58 Q 148 66 158 82 Q 166 96 164 110 Q 174 116 172 128 Q 170 138 158 140 Q 162 152 162 164 Q 162 176 156 184 Z" fill="url(#bone)" stroke="#FFFDE7" stroke-width="2.8"/><ellipse cx="70" cy="116" rx="22" ry="26" fill="#1A0800" stroke="#FFD700" stroke-width="2.5"/><ellipse cx="130" cy="116" rx="22" ry="26" fill="#1A0800" stroke="#FFD700" stroke-width="2.5"/><circle cx="70" cy="118" r="5" fill="#FF1744"/><circle cx="130" cy="118" r="5" fill="#FF1744"/><circle cx="68.5" cy="116.5" r="2" fill="#FFF"/><circle cx="128.5" cy="116.5" r="2" fill="#FFF"/><path d="M 100 128 L 88 152 Q 88 156 92 156 L 100 150 L 108 156 Q 112 156 112 152 Z" fill="#1A0800" stroke="#FFD700" stroke-width="2"/><path d="M 54 178 Q 54 170 58 166 Q 76 170 100 170 Q 124 170 142 166 Q 146 170 146 178 Q 124 182 100 182 Q 76 182 54 178 Z" fill="#FFE082" stroke="#6D3B00" stroke-width="1.5"/><line x1="66" y1="170" x2="66" y2="180" stroke="#3E1F00" stroke-width="2"/><line x1="78" y1="170" x2="78" y2="182" stroke="#3E1F00" stroke-width="2"/><line x1="90" y1="170" x2="90" y2="182" stroke="#3E1F00" stroke-width="2"/><line x1="110" y1="170" x2="110" y2="182" stroke="#3E1F00" stroke-width="2"/><line x1="122" y1="170" x2="122" y2="182" stroke="#3E1F00" stroke-width="2"/><line x1="134" y1="170" x2="134" y2="180" stroke="#3E1F00" stroke-width="2"/></svg>`
+  },
+  {
+    id: 'daily_dragon', name: 'Алмазный Дракон', rarity: 'Сверх Легендарный', cost: 500000000,
+    svg: `<svg class="daily-static" viewBox="0 0 200 200"><defs><radialGradient id="dgBody" cx="40%" cy="30%" r="80%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="25%" stop-color="#B2EBF2"/><stop offset="55%" stop-color="#00E5FF"/><stop offset="85%" stop-color="#4A148C"/><stop offset="100%" stop-color="#1A0033"/></radialGradient><linearGradient id="dgWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E040FB"/><stop offset="50%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#00E5FF"/></linearGradient></defs><path d="M100 86 Q40 42 12 72 Q22 94 38 100 Q22 116 18 142 Q46 138 60 120 Q48 148 44 176 Q76 160 88 128 Z" fill="url(#dgWing)" stroke="#E0FFFF" stroke-width="2"/><path d="M100 86 Q160 42 188 72 Q178 94 162 100 Q178 116 182 142 Q154 138 140 120 Q152 148 156 176 Q124 160 112 128 Z" fill="url(#dgWing)" stroke="#E0FFFF" stroke-width="2"/><path d="M100 150 Q116 172 138 182 Q154 188 168 184 Q156 180 142 170 Q124 160 108 146 Z" fill="url(#dgBody)" stroke="#00E5FF" stroke-width="1.5"/><polygon points="124,166 130,156 134,170" fill="#80DEEA" stroke="#FFF" stroke-width="1"/><polygon points="146,178 153,170 152,184" fill="#80DEEA" stroke="#FFF" stroke-width="1"/><path d="M100 30 Q66 38 62 72 Q62 102 78 124 Q92 138 100 142 Q108 138 122 124 Q138 102 138 72 Q134 38 100 30 Z" fill="url(#dgBody)" stroke="#E0FFFF" stroke-width="2.5"/><path d="M70 42 Q54 12 78 2 Q84 18 88 40 Z" fill="#1A0033" stroke="#00E5FF" stroke-width="2"/><path d="M130 42 Q146 12 122 2 Q116 18 112 40 Z" fill="#1A0033" stroke="#00E5FF" stroke-width="2"/><ellipse cx="80" cy="74" rx="10" ry="12" fill="#000" stroke="#00E5FF" stroke-width="1.5"/><ellipse cx="120" cy="74" rx="10" ry="12" fill="#000" stroke="#00E5FF" stroke-width="1.5"/><circle cx="78" cy="71" r="3" fill="#FF1744"/><circle cx="118" cy="71" r="3" fill="#FF1744"/><circle cx="77" cy="70" r="1" fill="#FFF"/><circle cx="117" cy="70" r="1" fill="#FFF"/><path d="M78 116 Q100 134 122 116" fill="none" stroke="#1A0033" stroke-width="3"/><path d="M82 118 L86 132 L94 122 M106 122 L114 132 L118 118" fill="#FFFFFF" stroke="#1A0033" stroke-width="1"/><circle cx="100" cy="158" r="12" fill="#00E5FF"/><polygon points="100,148 109,158 100,168 91,158" fill="#E0FFFF"/></svg>`
+  }
 ];
 
 const DAILY_REWARDS = [
@@ -579,7 +871,6 @@ function updateUI() {
   if (state.rebirthCount > 0) { rebirthEl.style.display = 'inline-flex'; rebirthEl.textContent = ROMAN[state.rebirthCount] || state.rebirthCount; } else { rebirthEl.style.display = 'none'; }
   renderUpgrades(); renderGifts(); renderNFTsNormal(); renderNFTsDaily(); renderInventory(); renderRebirthBox(); updateDailyButtonState();
 }
-
 window.openPanel = function(panelId) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
@@ -588,7 +879,7 @@ window.openPanel = function(panelId) {
   if (navBtn) navBtn.classList.add('active');
   if (panelId === 'profile') { loadFriends(); document.getElementById('nickInput').value = state.nickname || ''; }
   else if (panelId === 'leaderboard') loadLeaderboard();
-}
+};
 
 window.copyMyId = function() { navigator.clipboard.writeText(state.myId).then(() => showToast("📋 ID скопирован!")); };
 
@@ -633,6 +924,7 @@ window.confirmRebirth = async function() {
 
 function ensureRebirthNFTs(s) { let changed = false; for (let i = 0; i < s.rebirthCount && i < REBIRTH_NFTS.length; i++) { const nft = REBIRTH_NFTS[i]; if (!s.rebirthNFTs.find(r => r.id === nft.id)) { s.rebirthNFTs.push({ id: nft.id, name: nft.name }); changed = true; } } return changed; }
 
+// ===== ЗВЁЗДЫ (сервер начисляет, клиент только читает) =====
 window.openStarsModal = function() { renderStarsModal(); document.getElementById('starsModal').classList.add('active'); };
 window.closeStarsModal = function() { document.getElementById('starsModal').classList.remove('active'); };
 window.switchStarsTab = function(tab) {
@@ -645,21 +937,35 @@ window.switchStarsTab = function(tab) {
 function renderStarsModal() {
   document.getElementById('starsBalanceDisplay').textContent = state.starsBalance || 0;
   const topupList = document.getElementById('starsTopupList'); topupList.innerHTML = '';
-  STAR_PACKS.forEach(amount => { const item = document.createElement('div'); item.className = 'boost-item'; item.innerHTML = `<div class="emoji">⭐</div><div class="info"><h4>${amount} звёзд</h4><p>Пополнить баланс</p></div><button class="price-btn">${amount} ⭐</button>`; item.querySelector('.price-btn').addEventListener('click', () => buyStarPack(amount)); topupList.appendChild(item); });
+  STAR_PACKS.forEach(amount => {
+    const item = document.createElement('div'); item.className = 'boost-item';
+    item.innerHTML = `<div class="emoji">⭐</div><div class="info"><h4>${amount} звёзд</h4><p>Пополнить баланс</p></div><button class="price-btn">${amount} ⭐</button>`;
+    item.querySelector('.price-btn').addEventListener('click', (e) => { e.stopPropagation(); buyStarPack(amount); });
+    topupList.appendChild(item);
+  });
   const boostList = document.getElementById('starsBoostsList'); boostList.innerHTML = '';
   if (state.boostForever) { const b = document.createElement('div'); b.className = 'boost-active-banner'; b.textContent = '👑 ×1.5 активен навсегда'; boostList.appendChild(b); }
   else if (state.boostExpiresAt > Date.now()) { const left = state.boostExpiresAt - Date.now(); const d = Math.floor(left/86400000); const h = Math.floor((left%86400000)/3600000); const m = Math.floor((left%3600000)/60000); const b = document.createElement('div'); b.className = 'boost-active-banner'; b.textContent = `⚡ ×1.5 ещё ${d}д ${h}ч ${m}м`; boostList.appendChild(b); }
-  Object.keys(BOOST_INFO).forEach(type => { const b = BOOST_INFO[type]; const price = BOOST_PRICES[type]; const owned = type === 'forever' && state.boostForever; const canBuy = (state.starsBalance || 0) >= price; const item = document.createElement('div'); item.className = 'boost-item'; item.innerHTML = `<div class="emoji">${b.emoji}</div><div class="info"><h4>${b.name}</h4><p>${b.desc}</p></div><button class="price-btn ${owned?'owned':''}" ${owned?'disabled':(!canBuy?'disabled':'')}>${owned?'✓ Куплено':price+' ⭐'}</button>`; if (!owned && canBuy) item.querySelector('.price-btn').addEventListener('click', () => buyBoostWithStars(type)); boostList.appendChild(item); });
+  Object.keys(BOOST_INFO).forEach(type => {
+    const b = BOOST_INFO[type]; const price = BOOST_PRICES[type]; const owned = type === 'forever' && state.boostForever;
+    const canBuy = (state.starsBalance || 0) >= price;
+    const item = document.createElement('div'); item.className = 'boost-item';
+    item.innerHTML = `<div class="emoji">${b.emoji}</div><div class="info"><h4>${b.name}</h4><p>${b.desc}</p></div><button class="price-btn ${owned?'owned':''}" ${owned?'disabled':(!canBuy?'disabled':'')}>${owned?'✓ Куплено':price+' ⭐'}</button>`;
+    if (!owned && canBuy) item.querySelector('.price-btn').addEventListener('click', (e) => { e.stopPropagation(); buyBoostWithStars(type); });
+    boostList.appendChild(item);
+  });
 }
 
 window.buyStarPack = function(amount) {
-  if (!window.Telegram?.WebApp?.openInvoice) { showToast("Оплата недоступна"); return; }
+  if (!window.Telegram?.WebApp?.openInvoice) { showToast("Оплата недоступна: открой игру в Telegram"); return; }
   const invoice = { title: 'Пополнение звёзд', description: `${amount} звёзд`, payload: 'stars_pack_' + amount, currency: 'XTR', prices: [{ label: `${amount} звёзд`, amount: amount }] };
-  window.Telegram.WebApp.openInvoice(invoice, (status) => {
-    if (status === 'paid') { showToast('✅ Оплата прошла, звёзды зачисляются...'); setTimeout(reloadFromCloud, 2000); }
-    else if (status === 'cancelled') showToast('Оплата отменена');
-    else showToast('Оплата не удалась');
-  });
+  try {
+    window.Telegram.WebApp.openInvoice(invoice, (status) => {
+      if (status === 'paid') { showToast('✅ Оплата прошла, звёзды зачисляются...'); setTimeout(reloadFromCloud, 2000); }
+      else if (status === 'cancelled') showToast('Оплата отменена');
+      else showToast('Оплата не удалась: ' + status);
+    });
+  } catch (e) { console.error('openInvoice error:', e); showToast('Ошибка оплаты'); }
 };
 
 async function reloadFromCloud() {
@@ -684,17 +990,64 @@ window.addFriend = async function() {
 async function loadFriends() {
   const list = document.getElementById('friendsList'); list.innerHTML = '';
   if (state.friends.length === 0) { list.innerHTML = '<div style="text-align:center; opacity:0.5; font-size:13px; padding:20px;">У тебя пока нет друзей</div>'; return; }
-  try { const playersRef = window.fbCollection(window.firebaseDB, "players"); const allDocs = []; for (let i = 0; i < state.friends.length; i += 10) { const batch = state.friends.slice(i, i + 10); const q = window.fbQuery(playersRef, window.fbWhere("myId", "in", batch)); const snap = await window.fbGetDocs(q); snap.forEach(doc => allDocs.push({ docId: doc.id, data: doc.data() })); } allDocs.forEach(({ docId, data }) => { const displayName = data.nickname || data.myId || 'Игрок'; const rebirthBadge = (data.rebirthCount || 0) > 0 ? `<span class="rebirth-roman">${ROMAN[data.rebirthCount] || data.rebirthCount}</span>` : ''; const item = document.createElement('div'); item.className = 'leader-item'; item.innerHTML = `<div class="rank" style="font-size:20px;">👤</div><div class="leader-name">${displayName} ${rebirthBadge}</div><button onclick="viewFriendProfile('${docId}')" style="background:#5ee0ff; border:none; padding:6px 12px; border-radius:8px; font-weight:bold; cursor:pointer;">Профиль</button>`; list.appendChild(item); }); } catch(e) { console.error(e); list.innerHTML = '<div style="text-align:center; opacity:0.5; padding:20px;">Ошибка загрузки</div>'; }
+  try {
+    const playersRef = window.fbCollection(window.firebaseDB, "players"); const allDocs = [];
+    for (let i = 0; i < state.friends.length; i += 10) { const batch = state.friends.slice(i, i + 10); const q = window.fbQuery(playersRef, window.fbWhere("myId", "in", batch)); const snap = await window.fbGetDocs(q); snap.forEach(doc => allDocs.push({ docId: doc.id, data: doc.data() })); }
+    allDocs.forEach(({ docId, data }) => { const displayName = data.nickname || data.myId || 'Игрок'; const rebirthBadge = (data.rebirthCount || 0) > 0 ? `<span class="rebirth-roman">${ROMAN[data.rebirthCount] || data.rebirthCount}</span>` : ''; const item = document.createElement('div'); item.className = 'leader-item'; item.innerHTML = `<div class="rank" style="font-size:20px;">👤</div><div class="leader-name"><span class="n">${displayName}</span> ${rebirthBadge}</div><button onclick="viewFriendProfile('${docId}')" style="background:#5ee0ff; border:none; padding:6px 12px; border-radius:8px; font-weight:bold; cursor:pointer;">Профиль</button>`; list.appendChild(item); });
+  } catch(e) { console.error(e); list.innerHTML = '<div style="text-align:center; opacity:0.5; padding:20px;">Ошибка загрузки</div>'; }
 }
 
 window.viewFriendProfile = async function(docId) {
-  try { const docRef = window.fbDoc(window.firebaseDB, "players", docId); const docSnap = await window.fbGetDoc(docRef); if (!docSnap.exists()) return; const data = docSnap.data(); document.getElementById('fName').textContent = data.nickname || data.myId || 'Игрок'; document.getElementById('fId').textContent = 'ID: ' + (data.myId || '???'); const fReb = document.getElementById('fRebirth'); if ((data.rebirthCount || 0) > 0) { fReb.style.display = 'inline-flex'; fReb.textContent = ROMAN[data.rebirthCount] || data.rebirthCount; } else { fReb.style.display = 'none'; } document.getElementById('fValue').textContent = formatNum(data.accountValue || 0); const mult = 1 + REBIRTH_MULT_PER * (data.rebirthCount || 0); const passiveMult = (data.rebirthCount || 0) >= 3 ? mult : 1; const boostMult = (data.boostForever || (data.boostExpiresAt && data.boostExpiresAt > Date.now())) ? 1.5 : 1; document.getElementById('fIncome').textContent = formatNum(Math.floor((1 + (data.bonusPerSecond||0)) * Math.pow(AUTO_MULT, data.autoLevel||0) * passiveMult * boostMult)) + '/сек'; const invGrid = document.getElementById('fInventory'); invGrid.innerHTML = ''; (data.rebirthNFTs || []).forEach(r => { const tpl = REBIRTH_NFTS.find(n => n.id === r.id); if (tpl) invGrid.innerHTML += `<div class="friend-inv-item" style="border:2px solid #ffd700;">${tpl.svg || tpl.emoji}</div>`; }); GIFTS.forEach(g => { if (data.ownedGifts && data.ownedGifts[g.id]) invGrid.innerHTML += `<div class="friend-inv-item">${g.emoji}</div>`; }); NFTS.forEach(n => { const count = data.ownedNFTs ? (data.ownedNFTs[n.id] || 0) : 0; for(let i=0; i<count; i++) invGrid.innerHTML += `<div class="friend-inv-item">${n.emoji}</div>`; }); (data.ownedDailyNfts || []).forEach(d => { const tpl = DAILY_NFTS.find(n => n.id === d.templateId); if (tpl) invGrid.innerHTML += `<div class="friend-inv-item">${tpl.svg || '🌟'}</div>`; }); if (invGrid.innerHTML === '') invGrid.innerHTML = '<div style="grid-column:span 4; opacity:0.5;">Инвентарь пуст</div>'; document.getElementById('friendProfileModal').classList.add('active'); } catch(e) { showToast("Ошибка загрузки профиля"); }
+  try {
+    const docRef = window.fbDoc(window.firebaseDB, "players", docId); const docSnap = await window.fbGetDoc(docRef); if (!docSnap.exists()) return;
+    const data = docSnap.data();
+    document.getElementById('fName').textContent = data.nickname || data.myId || 'Игрок';
+    document.getElementById('fId').textContent = 'ID: ' + (data.myId || '???');
+    const fReb = document.getElementById('fRebirth'); if ((data.rebirthCount || 0) > 0) { fReb.style.display = 'inline-flex'; fReb.textContent = ROMAN[data.rebirthCount] || data.rebirthCount; } else { fReb.style.display = 'none'; }
+    document.getElementById('fValue').textContent = formatNum(data.accountValue || 0);
+    const mult = 1 + REBIRTH_MULT_PER * (data.rebirthCount || 0); const passiveMult = (data.rebirthCount || 0) >= 3 ? mult : 1; const boostMult = (data.boostForever || (data.boostExpiresAt && data.boostExpiresAt > Date.now())) ? 1.5 : 1;
+    document.getElementById('fIncome').textContent = formatNum(Math.floor((1 + (data.bonusPerSecond||0)) * Math.pow(AUTO_MULT, data.autoLevel||0) * passiveMult * boostMult)) + '/сек';
+    const invGrid = document.getElementById('fInventory'); invGrid.innerHTML = '';
+    (data.rebirthNFTs || []).forEach(r => { const tpl = REBIRTH_NFTS.find(n => n.id === r.id); if (tpl) invGrid.innerHTML += `<div class="friend-inv-item" style="border:2px solid #ffd700;">${tpl.svg || tpl.emoji}</div>`; });
+    GIFTS.forEach(g => { if (data.ownedGifts && data.ownedGifts[g.id]) invGrid.innerHTML += `<div class="friend-inv-item">${g.emoji}</div>`; });
+    NFTS.forEach(n => { const count = data.ownedNFTs ? (data.ownedNFTs[n.id] || 0) : 0; for(let i=0; i<count; i++) invGrid.innerHTML += `<div class="friend-inv-item">${n.emoji}</div>`; });
+    (data.ownedDailyNfts || []).forEach(d => { const tpl = DAILY_NFTS.find(n => n.id === d.templateId); if (tpl) invGrid.innerHTML += `<div class="friend-inv-item">${tpl.svg || '🌟'}</div>`; });
+    if (invGrid.innerHTML === '') invGrid.innerHTML = '<div style="grid-column:span 4; opacity:0.5;">Инвентарь пуст</div>';
+    document.getElementById('friendProfileModal').classList.add('active');
+  } catch(e) { showToast("Ошибка загрузки профиля"); }
 }
 window.closeFriendProfile = function() { document.getElementById('friendProfileModal').classList.remove('active'); };
 
+// ===== ЛИДЕРБОРД: сначала по перерождениям, потом по стоимости =====
 async function loadLeaderboard() {
   const list = document.getElementById('leaderboardList'); list.innerHTML = '<div style="text-align:center; padding:20px;">Загрузка...</div>';
-  try { const playersRef = window.fbCollection(window.firebaseDB, "players"); const q = window.fbQuery(playersRef, window.fbOrderBy("accountValue", "desc"), window.fbLimit(10)); const querySnapshot = await window.fbGetDocs(q); list.innerHTML = ''; let rank = 1; querySnapshot.forEach((doc) => { const data = doc.data(); const displayName = data.nickname || data.myId || 'Аноним'; const rebirthBadge = (data.rebirthCount || 0) > 0 ? `<span class="rebirth-roman">${ROMAN[data.rebirthCount] || data.rebirthCount}</span>` : ''; const item = document.createElement('div'); item.className = 'leader-item' + (rank <= 3 ? ' top-' + rank : ''); let medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank; item.innerHTML = `<div class="rank">${medal}</div><div class="leader-name">${displayName} ${rebirthBadge}</div><div class="leader-cost">${formatNum(data.accountValue || 0)} TON</div>`; list.appendChild(item); rank++; }); if (list.innerHTML === '') list.innerHTML = '<div style="text-align:center; padding:20px;">Пока нет игроков</div>'; } catch(e) { console.error(e); list.innerHTML = '<div style="text-align:center; padding:20px; color:#ff6b6b;">Ошибка загрузки</div>'; }
+  try {
+    const playersRef = window.fbCollection(window.firebaseDB, "players");
+    const q = window.fbQuery(playersRef, window.fbOrderBy("accountValue", "desc"), window.fbLimit(50));
+    const querySnapshot = await window.fbGetDocs(q);
+    const arr = [];
+    querySnapshot.forEach(doc => arr.push(doc.data()));
+    arr.sort((a, b) => {
+      const ra = a.rebirthCount || 0, rb = b.rebirthCount || 0;
+      if (rb !== ra) return rb - ra;
+      return (b.accountValue || 0) - (a.accountValue || 0);
+    });
+    const top = arr.slice(0, 10);
+    list.innerHTML = '';
+    let rank = 1;
+    top.forEach(data => {
+      const displayName = data.nickname || data.myId || 'Аноним';
+      const rbCount = data.rebirthCount || 0;
+      const rebirthBadge = rbCount > 0 ? `<span class="rebirth-roman">${ROMAN[rbCount] || rbCount}</span>` : '';
+      const item = document.createElement('div');
+      item.className = 'leader-item' + (rank <= 3 ? ' top-' + rank : '');
+      let medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+      item.innerHTML = `<div class="rank">${medal}</div><div class="leader-name"><span class="n">${displayName}</span> ${rebirthBadge}</div><div class="leader-cost">${formatNum(data.accountValue || 0)} TON</div>`;
+      list.appendChild(item);
+      rank++;
+    });
+    if (list.innerHTML === '') list.innerHTML = '<div style="text-align:center; padding:20px;">Пока нет игроков</div>';
+  } catch(e) { console.error(e); list.innerHTML = '<div style="text-align:center; padding:20px; color:#ff6b6b;">Ошибка загрузки</div>'; }
 }
 
 function getEkbParts(date = new Date()) { const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Yekaterinburg', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }); const parts = {}; fmt.formatToParts(date).forEach(p => { parts[p.type] = p.value; }); return { dateStr: `${parts.year}-${parts.month}-${parts.day}`, hour: parseInt(parts.hour, 10) }; }
@@ -721,22 +1074,11 @@ async function claimDailyReward() {
   await saveStateNow(); updateUI(); closeDailyModal(); showToast(`🎉 Получено: ${reward.text}!`);
 }
 
-function getTodayDateStrMSK() {
-  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false });
-  const parts = {}; fmt.formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
-  let day = parseInt(parts.day, 10), month = parseInt(parts.month, 10), year = parseInt(parts.year, 10); const hour = parseInt(parts.hour, 10);
-  if (hour < 12) { const d = new Date(Date.UTC(year, month - 1, day)); d.setUTCDate(d.getUTCDate() - 1); year = d.getUTCFullYear(); month = d.getUTCMonth() + 1; day = d.getUTCDate(); }
-  return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-}
+function getTodayDateStrMSK() { const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }); const parts = {}; fmt.formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; }); let day = parseInt(parts.day, 10), month = parseInt(parts.month, 10), year = parseInt(parts.year, 10); const hour = parseInt(parts.hour, 10); if (hour < 12) { const d = new Date(Date.UTC(year, month - 1, day)); d.setUTCDate(d.getUTCDate() - 1); year = d.getUTCFullYear(); month = d.getUTCMonth() + 1; day = d.getUTCDate(); } return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`; }
 function hashCode32(str) { let hash = 0; for (let i = 0; i < str.length; i++) { hash = ((hash << 5) - hash) + str.charCodeAt(i); hash = hash & 0x7fffffff; } return hash; }
 function getTodayNft() { const dateStr = getTodayDateStrMSK(); const seed = dateStr + '|' + state.myId; const hash = hashCode32(seed); const r = hash % 100; if (r < 95) { const normalIndex = hash % 10; const n = NFTS[normalIndex]; return { nft: { ...n, rarity: 'Магазин дня: ' + n.rarity, cost: Math.floor(n.cost * 0.5) }, dateStr }; } else { const index = hash % DAILY_NFTS.length; return { nft: DAILY_NFTS[index], dateStr }; } }
 
-window.switchNftShopTab = function(tab) {
-  document.getElementById('tab-nft-normal').classList.toggle('active', tab === 'normal');
-  document.getElementById('tab-nft-daily').classList.toggle('active', tab === 'daily');
-  document.getElementById('nftListNormal').style.display = tab === 'normal' ? 'flex' : 'none';
-  document.getElementById('nftListDaily').style.display = tab === 'daily' ? 'flex' : 'none';
-};
+window.switchNftShopTab = function(tab) { document.getElementById('tab-nft-normal').classList.toggle('active', tab === 'normal'); document.getElementById('tab-nft-daily').classList.toggle('active', tab === 'daily'); document.getElementById('nftListNormal').style.display = tab === 'normal' ? 'flex' : 'none'; document.getElementById('nftListDaily').style.display = tab === 'daily' ? 'flex' : 'none'; };
 
 function renderNFTsNormal() {
   const list = document.getElementById('nftListNormal'); list.innerHTML = '';
@@ -764,35 +1106,39 @@ function spawnSparks(x, y) { for (let i = 0; i < 5; i++) { const s = document.cr
 
 const clickLog = []; const MAX_CPS = 15; const INTERVAL_STD_MIN = 5; const COORD_SPREAD_MIN = 3; const LOG_SIZE = 12; let lastWarnTs = 0;
 function warnFast() { const now = Date.now(); if (now - lastWarnTs < 3000) return; lastWarnTs = now; showToast("⚠️ Слишком быстро!"); }
-function isAutoClicker(e, x, y) {
-  if (!e.isTrusted) return 'untrusted';
-  const now = Date.now(); clickLog.push({ ts: now, x, y }); if (clickLog.length > LOG_SIZE) clickLog.shift();
-  const lastSec = clickLog.filter(c => c.ts > now - 1000); if (lastSec.length > MAX_CPS) return 'too_fast';
-  if (clickLog.length >= 6) { const intervals = []; for (let i = 1; i < clickLog.length; i++) intervals.push(clickLog[i].ts - clickLog[i-1].ts); const avg = intervals.reduce((a,b) => a+b, 0) / intervals.length; const variance = intervals.reduce((a,b) => a + Math.pow(b-avg, 2), 0) / intervals.length; if (Math.sqrt(variance) < INTERVAL_STD_MIN && avg < 300) return 'uniform'; }
-  if (clickLog.length >= 6) { const xs = clickLog.map(c => c.x); const ys = clickLog.map(c => c.y); if (Math.max(...xs) - Math.min(...xs) < COORD_SPREAD_MIN && Math.max(...ys) - Math.min(...ys) < COORD_SPREAD_MIN) return 'same_coord'; }
-  return null;
-}
-function handleClick(e) {
-  const rect = clickerZone.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top;
-  const suspicious = isAutoClicker(e, x, y); if (suspicious) { console.warn('🛡️ Автокликер:', suspicious); warnFast(); return; }
-  const gain = calcPerClick(); state.balance += gain; state.totalClicks++; state.totalEarned = (state.totalEarned || 0) + gain;
-  scheduleSave(); playClickSound(); spawnFloatingText(x - 20, y - 20, '+' + formatNum(gain)); spawnSparks(x, y); updateUI();
-}
+function isAutoClicker(e, x, y) { if (!e.isTrusted) return 'untrusted'; const now = Date.now(); clickLog.push({ ts: now, x, y }); if (clickLog.length > LOG_SIZE) clickLog.shift(); const lastSec = clickLog.filter(c => c.ts > now - 1000); if (lastSec.length > MAX_CPS) return 'too_fast'; if (clickLog.length >= 6) { const intervals = []; for (let i = 1; i < clickLog.length; i++) intervals.push(clickLog[i].ts - clickLog[i-1].ts); const avg = intervals.reduce((a,b) => a+b, 0) / intervals.length; const variance = intervals.reduce((a,b) => a + Math.pow(b-avg, 2), 0) / intervals.length; if (Math.sqrt(variance) < INTERVAL_STD_MIN && avg < 300) return 'uniform'; } if (clickLog.length >= 6) { const xs = clickLog.map(c => c.x); const ys = clickLog.map(c => c.y); if (Math.max(...xs) - Math.min(...xs) < COORD_SPREAD_MIN && Math.max(...ys) - Math.min(...ys) < COORD_SPREAD_MIN) return 'same_coord'; } return null; }
+function handleClick(e) { const rect = clickerZone.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const suspicious = isAutoClicker(e, x, y); if (suspicious) { console.warn('🛡️ Автокликер:', suspicious); warnFast(); return; } const gain = calcPerClick(); state.balance += gain; state.totalClicks++; state.totalEarned = (state.totalEarned || 0) + gain; scheduleSave(); playClickSound(); spawnFloatingText(x - 20, y - 20, '+' + formatNum(gain)); spawnSparks(x, y); updateUI(); }
 coin.addEventListener('pointerdown', (e) => { e.preventDefault(); handleClick(e); });
 
-setInterval(() => { const income = calcPerSecond(); if (income > 0) { state.balance += income; state.totalEarned = (state.totalEarned || 0) + income; scheduleSave(); updateUI(); } }, 1000);
+// Пассив только когда вкладка видна
+setInterval(() => {
+  if (document.visibilityState !== 'visible') return;
+  const income = calcPerSecond();
+  if (income > 0) { state.balance += income; state.totalEarned = (state.totalEarned || 0) + income; scheduleSave(); updateUI(); }
+}, 1000);
+
+// Офлайн-доход раз в 5 минут
+setInterval(() => {
+  if (document.visibilityState === 'visible') { state.lastPlayedTime = Date.now(); scheduleSave(); return; }
+  const now = Date.now();
+  const lastPlayed = state.lastPlayedTime || now;
+  const diffMinutes = Math.floor((now - lastPlayed) / 60000);
+  if (diffMinutes >= 5 && state.autoLevel > 0) {
+    const effectiveMinutes = Math.min(diffMinutes, OFFLINE_CAP_MINUTES);
+    const reward = Math.floor(effectiveMinutes * 60 * calcPerSecond() * OFFLINE_EFFICIENCY);
+    if (reward > 0) { state.balance += reward; state.totalEarned = (state.totalEarned || 0) + reward; state.lastPlayedTime = now; scheduleSave(); updateUI(); }
+  }
+}, 5 * 60 * 1000);
+
 setInterval(() => { if (state.boostExpiresAt && state.boostExpiresAt <= Date.now()) { state.boostExpiresAt = 0; state.boostType = ''; scheduleSave(); updateUI(); } if (document.getElementById('starsModal').classList.contains('active')) renderStarsModal(); }, 60000);
 
-function renderUpgrades() {
-  const list = document.getElementById('upgradesList'); list.innerHTML = '';
-  UPGRADES.forEach(u => { const lvl = state[u.levelKey]; const isMax = lvl >= u.maxLevel; const cost = isMax ? 0 : upgradeCost(u); const canBuy = !isMax && state.balance >= cost; const card = document.createElement('div'); card.className = 'card'; const btnHtml = isMax ? `<button class="buy-btn max" disabled>МАКС</button>` : `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(cost)}</button>`; card.innerHTML = `<div class="emoji">${u.emoji}</div><div class="info"><h4>${u.name} <span style="color:#5ee0ff">ур.${lvl}/${u.maxLevel}</span></h4><p>${u.desc} · ${u.effect(lvl + 1)}</p></div>${btnHtml}`; if (!isMax) card.querySelector('.buy-btn').addEventListener('click', () => buyUpgrade(u)); list.appendChild(card); });
-}
+// Авто-обновление лидерборда
+setInterval(() => { if (document.getElementById('panel-leaderboard').classList.contains('active')) loadLeaderboard(); }, 10000);
+
+function renderUpgrades() { const list = document.getElementById('upgradesList'); list.innerHTML = ''; UPGRADES.forEach(u => { const lvl = state[u.levelKey]; const isMax = lvl >= u.maxLevel; const cost = isMax ? 0 : upgradeCost(u); const canBuy = !isMax && state.balance >= cost; const card = document.createElement('div'); card.className = 'card'; const btnHtml = isMax ? `<button class="buy-btn max" disabled>МАКС</button>` : `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(cost)}</button>`; card.innerHTML = `<div class="emoji">${u.emoji}</div><div class="info"><h4>${u.name} <span style="color:#5ee0ff">ур.${lvl}/${u.maxLevel}</span></h4><p>${u.desc} · ${u.effect(lvl + 1)}</p></div>${btnHtml}`; if (!isMax) card.querySelector('.buy-btn').addEventListener('click', () => buyUpgrade(u)); list.appendChild(card); }); }
 async function buyUpgrade(u) { const lvl = state[u.levelKey]; if (lvl >= u.maxLevel) return; const cost = upgradeCost(u); if (state.balance < cost) return; state.balance -= cost; state[u.levelKey]++; await saveStateNow(); updateUI(); playClickSound(); showToast(`${u.emoji} ${u.name} улучшен до ур.${state[u.levelKey]}!`); }
 
-function renderGifts() {
-  const list = document.getElementById('giftsList'); list.innerHTML = '';
-  GIFTS.forEach(g => { const owned = state.ownedGifts[g.id]; const canBuy = state.balance >= g.cost && !owned; const card = document.createElement('div'); card.className = 'card' + (owned ? ' owned' : ''); const btnHtml = owned ? `<span class="owned-tag" style="color:#5ee0ff;">✓ В коллекции</span>` : `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>`; card.innerHTML = `<div class="emoji">${g.emoji}</div><div class="info"><h4>${g.name}</h4><p>${g.rarity}</p></div>${btnHtml}`; if (!owned) card.querySelector('.buy-btn').addEventListener('click', () => buyGift(g)); list.appendChild(card); });
-}
+function renderGifts() { const list = document.getElementById('giftsList'); list.innerHTML = ''; GIFTS.forEach(g => { const owned = state.ownedGifts[g.id]; const canBuy = state.balance >= g.cost && !owned; const card = document.createElement('div'); card.className = 'card' + (owned ? ' owned' : ''); const btnHtml = owned ? `<span class="owned-tag" style="color:#5ee0ff;">✓ В коллекции</span>` : `<button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>`; card.innerHTML = `<div class="emoji">${g.emoji}</div><div class="info"><h4>${g.name}</h4><p>${g.rarity}</p></div>${btnHtml}`; if (!owned) card.querySelector('.buy-btn').addEventListener('click', () => buyGift(g)); list.appendChild(card); }); }
 async function buyGift(g) { if (state.ownedGifts[g.id]) return; if (state.balance < g.cost) return; state.balance -= g.cost; state.ownedGifts[g.id] = 1; await saveStateNow(); updateUI(); playClickSound(); showToast(`🎉 Подарок «${g.name}» добавлен в коллекцию!`); }
 async function buyNFT(n) { if (n.cost === null) return; if (state.balance < n.cost) return; state.balance -= n.cost; state.ownedNFTs[n.id] = (state.ownedNFTs[n.id] || 0) + 1; await saveStateNow(); updateUI(); playClickSound(); showToast(`💎 Куплено NFT: ${n.emoji} ${n.name} (x${state.ownedNFTs[n.id]})!`); }
 
@@ -802,10 +1148,21 @@ function renderInventory() {
   const gridGifts = document.getElementById('invGridGifts'); gridGifts.innerHTML = ''; let hasGifts = false;
   GIFTS.forEach(g => { if (state.ownedGifts[g.id]) { hasGifts = true; const item = document.createElement('div'); item.className = 'inv-item'; item.innerHTML = `<div class="badge">И</div><div class="emoji">${g.emoji}</div><div class="name">${g.name}</div>`; gridGifts.appendChild(item); } });
   if (!hasGifts) gridGifts.innerHTML = '<div class="inv-empty">У тебя пока нет подарков. Купи их в магазине!</div>';
+
   const gridNft = document.getElementById('invGridNft'); gridNft.innerHTML = ''; let hasNft = false;
-  (state.rebirthNFTs || []).forEach(r => { const tpl = REBIRTH_NFTS.find(n => n.id === r.id); if (tpl) { hasNft = true; const item = document.createElement('div'); item.className = 'inv-item nft rebirth-nft'; item.innerHTML = `<div class="badge">🔥</div><div class="emoji">${tpl.svg || tpl.emoji}</div><div class="name">${tpl.name}</div>`; gridNft.appendChild(item); } });
+  (state.rebirthNFTs || []).forEach(r => {
+    const tpl = REBIRTH_NFTS.find(n => n.id === r.id);
+    if (tpl) {
+      hasNft = true;
+      const item = document.createElement('div');
+      item.className = 'inv-item nft rebirth-nft';
+      item.innerHTML = `<div class="badge">🔥</div><div class="emoji svg-emoji">${tpl.svg}</div><div class="name">${tpl.name}</div>`;
+      gridNft.appendChild(item);
+    }
+  });
+
   const ownedNfts = []; NFTS.forEach(n => { const count = state.ownedNFTs[n.id] || 0; for (let i = 0; i < count; i++) ownedNfts.push(n); }); (state.ownedDailyNfts || []).forEach(d => { const tpl = DAILY_NFTS.find(n => n.id === d.templateId); if (tpl) ownedNfts.push({ ...tpl, emoji: tpl.svg || '🌟', cost: tpl.cost }); }); ownedNfts.sort((a, b) => (b.cost || 0) - (a.cost || 0));
-  ownedNfts.forEach(n => { hasNft = true; const item = document.createElement('div'); item.className = 'inv-item nft'; item.innerHTML = `<div class="badge gold">₸</div><div class="emoji">${n.emoji}</div><div class="name">${n.name}</div>`; gridNft.appendChild(item); });
+  ownedNfts.forEach(n => { hasNft = true; const item = document.createElement('div'); item.className = 'inv-item nft'; item.innerHTML = `<div class="badge gold">₸</div><div class="emoji${n.svg ? ' svg-emoji' : ''}">${n.svg || n.emoji}</div><div class="name">${n.name}</div>`; gridNft.appendChild(item); });
   if (!hasNft) gridNft.innerHTML = '<div class="inv-empty">У тебя пока нет NFT. Собери коллекцию!</div>';
 }
 
