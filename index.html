@@ -58,7 +58,7 @@
   .panel.active { display: flex; }
   .panel-title { font-size: 18px; font-weight: 800; margin: 6px 0; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
   .panel-title small { font-size: 12px; opacity: 0.6; font-weight: 400; display: block; }
-  #upgradesList, #casesList, #giftsShopList { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  #upgradesList, #casesList, #giftsShopList, #marketListings { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 
   .card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; transition: transform 0.1s; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
   .card:active { transform: scale(0.96); }
@@ -174,6 +174,18 @@
   .friend-inv-item { font-size: 30px; text-align: center; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 5px; display:flex; justify-content:center; align-items:center; width: 100%; height: 60px; overflow: hidden; }
   .friend-inv-item svg { width: 50px; height: 50px; }
 
+  .market-lot { background: rgba(15, 25, 45, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 12px; }
+  .market-lot .pic { width: 60px; height: 60px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .market-lot .pic svg { width: 60px; height: 60px; }
+  .market-lot .info { flex: 1; min-width: 0; text-align: left; }
+  .market-lot .info h4 { font-size: 14px; margin-bottom: 2px; }
+  .market-lot .info p { font-size: 11px; opacity: 0.65; }
+  .market-lot .price { font-weight: 900; color: #ffd700; font-size: 14px; white-space: nowrap; }
+  .market-lot .btn { background: linear-gradient(135deg, #5ee0ff, #0088cc); border: none; color: #030812; font-weight: 800; font-size: 12px; padding: 8px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+  .market-lot .btn:active { transform: scale(0.92); }
+  .market-lot .btn:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.3); cursor: not-allowed; }
+  .market-lot .btn.sell { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; }
+
   .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 2000; touch-action: none; }
   .modal-overlay.active { display: flex; }
   .modal-content { background: #0d1526; border: 1px solid rgba(94, 224, 255, 0.3); border-radius: 24px; padding: 20px; width: 95%; max-width: 450px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.8); position: relative; max-height: 90vh; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; }
@@ -234,6 +246,7 @@
   <div class="header">
     <div class="logo">TON<span>Clicker</span> 💎</div>
     <div class="header-right">
+      <div class="icon-btn" onclick="openPanel('market')" style="font-size:16px;">🛒</div>
       <div class="icon-btn" onclick="openPanel('profile')" style="font-size:16px;">👤</div>
       <div class="icon-btn" onclick="openPanel('leaderboard')" style="font-size:16px;">🏆</div>
       <div class="balance-wrap">
@@ -303,6 +316,16 @@
   <div class="panel" id="panel-leaderboard">
     <div class="panel-title">Таблица лидеров <small>Сначала по перерождениям, потом по стоимости</small></div>
     <div id="leaderboardList" class="leaderboard-list"></div>
+  </div>
+
+  <div class="panel" id="panel-market">
+    <div class="panel-title">Торговая площадка <small>Покупай и продавай NFT</small></div>
+    <div class="inv-tabs">
+      <button id="tab-market-buy" class="active" onclick="switchMarketTab('buy')">🛒 Купить</button>
+      <button id="tab-market-sell" onclick="switchMarketTab('sell')">💰 Продать</button>
+    </div>
+    <div id="marketBuyList" class="leaderboard-list"></div>
+    <div id="marketSellList" class="leaderboard-list" style="display:none;"></div>
   </div>
 
   <div class="modal-overlay" id="friendProfileModal">
@@ -442,7 +465,13 @@ const BOOST_INFO = {
 };
 const PURPLE_CASE_PRICE = 100000000;
 
-// ===== ДЕТАЛИЗИРОВАННЫЕ SVG ДЛЯ ВСЕХ NFT =====
+const BAD_WORDS = ['хуй','хуя','пизд','ебан','еба','бля','сука','пидор','пидр','гандон','мудак','мудила','долбоеб','долбаеб','залуп','манда','шлюх','проститут','говно','говн','нахуй','похуй','уебок','уебан','дебил','идиот','кретин'];
+function containsBadWord(str) {
+  if (!str) return false;
+  const s = String(str).toLowerCase().replace(/[^a-zа-яё0-9]/gi, '');
+  return BAD_WORDS.some(w => s.includes(w));
+}
+
 const NFT_SVGS = {
   cb_lumen: `<svg viewBox="0 0 200 200"><defs><radialGradient id="lum1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#B3F0FF"/><stop offset="70%" stop-color="#5ee0ff"/><stop offset="100%" stop-color="#0066a3"/></radialGradient><radialGradient id="lum2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#lum2)" opacity="0.4"/><polygon points="100,10 122,58 172,50 140,90 170,140 122,132 100,190 78,132 30,140 60,90 28,50 78,58" fill="url(#lum1)" stroke="#FFF" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="100" r="34" fill="#FFF" opacity="0.95"/><circle cx="100" cy="100" r="22" fill="url(#lum1)"/><circle cx="100" cy="100" r="10" fill="#FFF"/><path d="M100 60 L106 88 L134 94 L106 100 L100 128 L94 100 L66 94 L94 88 Z" fill="#FFF" opacity="0.9"/></svg>`,
   cb_leaf: `<svg viewBox="0 0 200 200"><defs><linearGradient id="lf1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0F7FA"/><stop offset="45%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#006064"/></linearGradient><linearGradient id="lf2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.8"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></linearGradient></defs><path d="M100 12 Q22 62 34 138 Q54 184 100 194 Q146 184 166 138 Q178 62 100 12 Z" fill="url(#lf1)" stroke="#FFF" stroke-width="2.5"/><path d="M100 26 Q66 66 64 130 Q72 166 100 180 Q128 166 136 130 Q134 66 100 26 Z" fill="url(#lf2)" opacity="0.35"/><path d="M100 24 L100 188" stroke="#FFF" stroke-width="2" opacity="0.7"/><path d="M100 60 Q72 80 66 112 M100 60 Q128 80 134 112 M100 96 Q78 112 74 138 M100 96 Q122 112 126 138" stroke="#FFF" stroke-width="1.8" opacity="0.6" fill="none"/><circle cx="100" cy="104" r="14" fill="#FFF" opacity="0.55"/></svg>`,
@@ -462,7 +491,6 @@ const NFT_SVGS = {
   rb_god: `<svg viewBox="0 0 200 200"><defs><radialGradient id="gd1" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="35%" stop-color="#FFD700"/><stop offset="75%" stop-color="#FF8F00"/><stop offset="100%" stop-color="#4A2800"/></radialGradient><radialGradient id="gd2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#gd2)" opacity="0.4"/><polygon points="100,16 130,72 184,66 146,108 166,170 108,142 100,190 92,142 34,170 54,108 16,66 70,72" fill="url(#gd1)" stroke="#FFF" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="100" r="28" fill="#FFF" opacity="0.92"/><text x="100" y="113" text-anchor="middle" font-size="32" font-weight="900" fill="#FF8F00">◈</text><circle cx="100" cy="16" r="6" fill="#FFF"/><circle cx="16" cy="66" r="5" fill="#FFF"/><circle cx="184" cy="66" r="5" fill="#FFF"/><circle cx="34" cy="170" r="5" fill="#FFF"/><circle cx="166" cy="170" r="5" fill="#FFF"/></svg>`
 };
 
-// ===== NFT =====
 const CASE_BLUE_NFTS = [
   { id: 'cb_lumen', name: 'Люмен', series: 'Lumen', cost: 100000, rarity: 'Редкий', chance: 1.5 },
   { id: 'cb_leaf', name: 'Лист Древа', series: 'Leaf', cost: 150000, rarity: 'Редкий', chance: 1 },
@@ -490,7 +518,6 @@ const ALL_NFTS = [...CASE_BLUE_NFTS, ...CASE_PURPLE_NFTS];
 function getNftById(id) { return ALL_NFTS.find(n => n.id === id) || REBIRTH_NFTS.find(n => n.id === id); }
 function getNftSvg(id) { return NFT_SVGS[id] || ''; }
 
-// ===== КЕЙСЫ =====
 const CASES = [
   {
     id: 'blue', type: 'blue', name: 'Ежедневный кейс', desc: 'Бесплатно раз в день',
@@ -522,7 +549,6 @@ const CASES = [
   }
 ];
 
-// ===== ПОДАРКИ =====
 const GIFTS = [
   { id: 'candy', emoji: '🍭', name: 'Леденец', cost: 1000, rarity: 'Обычный' },
   { id: 'coffee', emoji: '☕', name: 'Кофе', cost: 2000, rarity: 'Обычный' },
@@ -545,7 +571,6 @@ const GIFTS = [
   { id: 'diamond', emoji: '💎', name: 'Алмаз', cost: 5000000, rarity: 'Легендарный' }
 ];
 
-// ===== СОСТОЯНИЕ =====
 const DEFAULT_STATE = {
   balance: 0, perClickLevel: 0, autoLevel: 0, bonusPerClick: 0, bonusPerSecond: 0,
   totalClicks: 0, ownedGifts: {}, ownedNFTs: {},
@@ -580,7 +605,6 @@ function loadState() {
   return { ...DEFAULT_STATE };
 }
 
-// ===== ID =====
 const tgUser = tg?.initDataUnsafe?.user;
 let playerId;
 if (tgUser && tgUser.id) playerId = 'tg_' + tgUser.id;
@@ -591,7 +615,6 @@ else {
 }
 if (!state.myId) state.myId = 'TON-' + Math.random().toString(36).substr(2, 4).toUpperCase();
 
-// ===== СОХРАНЕНИЕ =====
 let saveTimer = null, lastCloudWrite = 0;
 function scheduleSave() {
   try { localStorage.setItem('tonClickerSave', JSON.stringify(state)); } catch(e) {}
@@ -614,7 +637,6 @@ async function saveStateNow() {
   await flushCloudSave();
 }
 
-// ===== ФОРМУЛЫ =====
 function getRebirthMultiplier() { return 1 + REBIRTH_MULT_PER * state.rebirthCount; }
 function getPassiveRebirthMultiplier() { return state.rebirthCount >= 3 ? getRebirthMultiplier() : 1; }
 function getBoostMultiplier() {
@@ -632,6 +654,10 @@ function calcPerSecond() {
 }
 function upgradeCost(u) { return Math.floor(u.baseCost * Math.pow(u.costMult, state[u.levelKey])); }
 function formatNum(n) {
+  n = Number(n);
+  if (!isFinite(n) || isNaN(n) || n < 0) return '0';
+  if (n >= 1e15) return '999T+';
+  if (n >= 1e12) return (n / 1e12).toFixed(2) + 'T';
   if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
   if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
   if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
@@ -647,10 +673,11 @@ function calcAccountValue() {
   let total = state.balance;
   total += Math.floor(UPGRADES[0].baseCost * (Math.pow(UPGRADES[0].costMult, state.perClickLevel) - 1) / (UPGRADES[0].costMult - 1));
   total += Math.floor(UPGRADES[1].baseCost * (Math.pow(UPGRADES[1].costMult, state.autoLevel) - 1) / (UPGRADES[1].costMult - 1));
-  GIFTS.forEach(g => { if (state.ownedGifts[g.id]) total += g.cost; });
+  GIFTS.forEach(g => { if (state.ownedGifts[g.id]) total += g.cost * state.ownedGifts[g.id]; });
   ALL_NFTS.forEach(n => { const count = state.ownedNFTs[n.id] || 0; if (count > 0) total += (n.cost || 0) * count; });
   total += (state.bonusPerClick || 0) * 10;
   total += (state.bonusPerSecond || 0) * 100;
+  if (!isFinite(total) || total < 0) total = 0;
   state.accountValue = total;
   return total;
 }
@@ -666,12 +693,11 @@ function getNextSerial(seriesName) {
 }
 function formatSerial(num) { return '#' + String(num).padStart(4, '0'); }
 
-// ===== UI =====
 function updateUI() {
   document.getElementById('balance').textContent = formatNum(state.balance);
   document.getElementById('perClick').textContent = '+' + formatNum(calcPerClick());
   document.getElementById('perSecond').textContent = formatNum(calcPerSecond());
-  const accVal = calcAccountValue();
+  calcAccountValue();
   document.getElementById('earnedThisRebirth').textContent = formatNum(state.earnedThisRebirth || 0) + ' TON';
   document.getElementById('profileIncome').textContent = formatNum(calcPerSecond()) + '/сек';
   document.getElementById('myIdText').textContent = state.myId;
@@ -692,7 +718,8 @@ function updateUI() {
 window.openPanel = function(panelId) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('panel-' + panelId).classList.add('active');
+  const panel = document.getElementById('panel-' + panelId);
+  if (panel) panel.classList.add('active');
   const navBtn = document.querySelector(`.nav button[data-panel="${panelId}"]`);
   if (navBtn) navBtn.classList.add('active');
   if (panelId === 'profile') {
@@ -701,6 +728,7 @@ window.openPanel = function(panelId) {
   } else if (panelId === 'leaderboard') loadLeaderboard();
   else if (panelId === 'cases') renderCases();
   else if (panelId === 'gifts') renderGiftsShop();
+  else if (panelId === 'market') { switchMarketTab('buy'); loadMarket(); }
 };
 
 window.copyMyId = function() { navigator.clipboard.writeText(state.myId).then(() => showToast("📋 ID скопирован!")); };
@@ -710,13 +738,13 @@ window.saveNick = async function() {
   const val = input.value.trim();
   if (!val) { state.nickname = ''; await saveStateNow(); updateUI(); showToast("Ник сброшен"); return; }
   if (val.length > 20) { showToast("Максимум 20 символов"); return; }
+  if (containsBadWord(val)) { showToast("❌ Недопустимый ник"); return; }
   state.nickname = val;
   await saveStateNow();
   updateUI();
   showToast("✅ Ник сохранён!");
 };
 
-// ===== ПЕРЕРОЖДЕНИЯ =====
 function renderRebirthBox() {
   const box = document.getElementById('rebirthBox');
   const nextTh = getNextRebirthThreshold();
@@ -767,8 +795,7 @@ function addRebirthNft(index) {
   if (index < 0 || index >= REBIRTH_NFTS.length) return;
   const nft = REBIRTH_NFTS[index];
   if (!Array.isArray(state.rebirthNFTs)) state.rebirthNFTs = [];
-  const already = state.rebirthNFTs.find(r => r.id === nft.id);
-  if (already) return;
+  if (state.rebirthNFTs.find(r => r.id === nft.id)) return;
   const serialNum = getNextSerial(nft.series);
   const serialStr = formatSerial(serialNum);
   const now = Date.now();
@@ -777,12 +804,12 @@ function addRebirthNft(index) {
     name: nft.name,
     serial: serialStr,
     obtainedAt: now,
-    mintedAt: now
+    mintedAt: now,
+    instanceId: 'inst_' + now + '_' + Math.random().toString(36).substr(2, 6)
   });
   state.totalMinted[nft.id] = (state.totalMinted[nft.id] || 0) + 1;
 }
 
-// ===== КЕЙСЫ =====
 function getFreeCaseDateStr() {
   const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Yekaterinburg', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false });
   const parts = {};
@@ -845,7 +872,6 @@ function pickReward(caseObj) {
   return caseObj.rewards[caseObj.rewards.length - 1];
 }
 
-// ===== РУЛЕТКА =====
 window.openCase = async function(caseObj) {
   if (caseObj.free) {
     if (!canOpenFreeCase()) { showToast("Кейс уже открыт сегодня. Жди 12:00 (ЕКБ)"); return; }
@@ -940,7 +966,13 @@ async function showCaseResult(reward, caseObj) {
     const serialNum = getNextSerial(nft.series);
     const serialStr = formatSerial(serialNum);
     const now = Date.now();
-    state.nftSerialList.push({ nftId: reward.nftId, serial: serialStr, obtainedAt: now, mintedAt: now });
+    state.nftSerialList.push({
+      nftId: reward.nftId,
+      serial: serialStr,
+      obtainedAt: now,
+      mintedAt: now,
+      instanceId: 'inst_' + now + '_' + Math.random().toString(36).substr(2, 6)
+    });
     state.totalMinted[reward.nftId] = (state.totalMinted[reward.nftId] || 0) + 1;
     content.innerHTML = `
       <button class="modal-close" onclick="closeCaseModal()">×</button>
@@ -961,12 +993,10 @@ async function showCaseResult(reward, caseObj) {
 
 window.closeCaseModal = function() { document.getElementById('caseOpenModal').classList.remove('active'); };
 
-// ===== ДЕТАЛИ NFT =====
 window.openNftDetail = function(nftId, serialStr, obtainedAt) {
   const nft = getNftById(nftId);
   if (!nft) return;
   const totalMinted = state.totalMinted[nftId] || 0;
-  const serialNum = serialStr ? parseInt(serialStr.replace('#', '')) : 0;
   const obtained = obtainedAt || Date.now();
   const content = document.getElementById('nftDetailContent');
   content.innerHTML = `
@@ -985,7 +1015,6 @@ window.openNftDetail = function(nftId, serialStr, obtainedAt) {
 };
 window.closeNftDetail = function() { document.getElementById('nftDetailModal').classList.remove('active'); };
 
-// ===== ЗВЁЗДЫ =====
 window.openStarsModal = function() { renderStarsModal(); document.getElementById('starsModal').classList.add('active'); };
 window.closeStarsModal = function() { document.getElementById('starsModal').classList.remove('active'); };
 window.switchStarsTab = function(tab) {
@@ -1025,9 +1054,7 @@ function renderStarsModal() {
     boostList.appendChild(item);
   });
 }
-window.buyStarPack = function(amount) {
-  showToast('Оплата звёзд настраивается');
-};
+window.buyStarPack = function(amount) { showToast('Оплата звёзд настраивается'); };
 window.buyBoostWithStars = function(type) {
   const cost = BOOST_PRICES[type];
   if ((state.starsBalance || 0) < cost) { showToast("Недостаточно звёзд!"); switchStarsTab('topup'); return; }
@@ -1042,7 +1069,6 @@ window.buyBoostWithStars = function(type) {
   showToast(`✅ Буст «${BOOST_INFO[type].name}» активирован!`);
 };
 
-// ===== МАГАЗИН ПОДАРКОВ =====
 function renderGiftsShop() {
   const list = document.getElementById('giftsShopList');
   if (!list) return;
@@ -1065,7 +1091,6 @@ function renderGiftsShop() {
     list.appendChild(card);
   });
 }
-
 async function buyGift(g) {
   if (state.balance < g.cost) return;
   state.balance -= g.cost;
@@ -1077,7 +1102,6 @@ async function buyGift(g) {
   showToast(`${g.emoji} ${g.name} куплен!`);
 }
 
-// ===== ДРУЗЬЯ =====
 window.addFriend = async function() {
   const input = document.getElementById('friendIdInput');
   const friendId = input.value.trim().toUpperCase();
@@ -1113,7 +1137,8 @@ async function loadFriends() {
       snap.forEach(doc => allDocs.push({ docId: doc.id, data: doc.data() }));
     }
     allDocs.forEach(({ docId, data }) => {
-      const displayName = data.nickname || data.myId || 'Игрок';
+      const rawName = data.nickname || data.myId || 'Игрок';
+      const displayName = containsBadWord(rawName) ? 'Игрок' : rawName;
       const rebirthBadge = (data.rebirthCount || 0) > 0 ? `<span class="rebirth-roman">${ROMAN[data.rebirthCount] || data.rebirthCount}</span>` : '';
       const item = document.createElement('div');
       item.className = 'leader-item';
@@ -1128,7 +1153,8 @@ window.viewFriendProfile = async function(docId) {
     const docSnap = await window.fbGetDoc(docRef);
     if (!docSnap.exists()) return;
     const data = docSnap.data();
-    document.getElementById('fName').textContent = data.nickname || data.myId || 'Игрок';
+    const rawName = data.nickname || data.myId || 'Игрок';
+    document.getElementById('fName').textContent = containsBadWord(rawName) ? 'Игрок' : rawName;
     document.getElementById('fId').textContent = 'ID: ' + (data.myId || '???');
     const fReb = document.getElementById('fRebirth');
     if ((data.rebirthCount || 0) > 0) {
@@ -1156,11 +1182,14 @@ window.viewFriendProfile = async function(docId) {
 };
 window.closeFriendProfile = function() { document.getElementById('friendProfileModal').classList.remove('active'); };
 
-// ===== ЛИДЕРБОРД =====
 async function loadLeaderboard() {
   const list = document.getElementById('leaderboardList');
   if (!list) return;
   list.innerHTML = '<div style="text-align:center; padding:20px;">Загрузка...</div>';
+  if (!window.firebaseDB || !window.fbCollection) {
+    list.innerHTML = '<div style="text-align:center; padding:20px; color:#ff6b6b;">Firebase ещё не загрузился</div>';
+    return;
+  }
   try {
     const playersRef = window.fbCollection(window.firebaseDB, "players");
     const q = window.fbQuery(playersRef, window.fbOrderBy("accountValue", "desc"), window.fbLimit(50));
@@ -1176,7 +1205,8 @@ async function loadLeaderboard() {
     list.innerHTML = '';
     let rank = 1;
     top.forEach(data => {
-      const displayName = data.nickname || data.myId || 'Аноним';
+      const rawName = data.nickname || data.myId || 'Аноним';
+      const displayName = containsBadWord(rawName) ? 'Игрок' : rawName;
       const rbCount = data.rebirthCount || 0;
       const rebirthBadge = rbCount > 0 ? `<span class="rebirth-roman">${ROMAN[rbCount] || rbCount}</span>` : '';
       const item = document.createElement('div');
@@ -1187,10 +1217,12 @@ async function loadLeaderboard() {
       rank++;
     });
     if (list.innerHTML === '') list.innerHTML = '<div style="text-align:center; padding:20px;">Пока нет игроков</div>';
-  } catch(e) { console.error(e); list.innerHTML = '<div style="text-align:center; padding:20px; color:#ff6b6b;">Ошибка загрузки</div>'; }
+  } catch(e) {
+    console.error('Leaderboard error:', e);
+    list.innerHTML = '<div style="text-align:center; padding:20px; color:#ff6b6b;">Ошибка загрузки: ' + (e?.message || e) + '</div>';
+  }
 }
 
-// ===== ИНВЕНТАРЬ =====
 window.switchInvTab = function(tab) {
   document.getElementById('tab-gifts').classList.toggle('active', tab === 'gifts');
   document.getElementById('tab-nft').classList.toggle('active', tab === 'nft');
@@ -1218,7 +1250,6 @@ function renderInventory() {
   gridNft.innerHTML = '';
   let hasNft = false;
 
-  // NFT за перерождения
   (state.rebirthNFTs || []).forEach(r => {
     const tpl = getNftById(r.id);
     if (tpl) {
@@ -1231,7 +1262,6 @@ function renderInventory() {
     }
   });
 
-  // NFT из кейсов — каждый экземпляр отдельной карточкой
   const serialList = state.nftSerialList || [];
   serialList.forEach(s => {
     const nft = getNftById(s.nftId);
@@ -1246,7 +1276,6 @@ function renderInventory() {
   if (!hasNft) gridNft.innerHTML = '<div class="inv-empty">У тебя пока нет NFT. Открой кейс!</div>';
 }
 
-// ===== АПГРЕЙДЫ =====
 function renderUpgrades() {
   const list = document.getElementById('upgradesList');
   list.innerHTML = '';
@@ -1277,7 +1306,6 @@ async function buyUpgrade(u) {
   showToast(`${u.emoji} ${u.name} улучшен до ур.${state[u.levelKey]}!`);
 }
 
-// ===== ЗВУК =====
 let audioCtx = null;
 function playClickSound() {
   try {
@@ -1296,7 +1324,6 @@ function playClickSound() {
   } catch (e) {}
 }
 
-// ===== КЛИК =====
 const coin = document.getElementById('coin');
 const clickerZone = document.getElementById('clickerZone');
 function spawnFloatingText(x, y, text) {
@@ -1320,7 +1347,6 @@ function spawnSparks(x, y) {
     setTimeout(() => s.remove(), 600);
   }
 }
-
 function handleClick(e) {
   const rect = clickerZone.getBoundingClientRect();
   const x = e.clientX - rect.left;
@@ -1338,7 +1364,6 @@ function handleClick(e) {
 }
 coin.addEventListener('pointerdown', (e) => { e.preventDefault(); handleClick(e); });
 
-// ===== ПАССИВ =====
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
   const income = calcPerSecond();
@@ -1363,7 +1388,10 @@ setInterval(() => {
   if (document.getElementById('panel-leaderboard').classList.contains('active')) loadLeaderboard();
 }, 5000);
 
-// ===== ОФЛАЙН =====
+setInterval(() => {
+  if (document.getElementById('panel-market').classList.contains('active')) loadMarket();
+}, 7000);
+
 let pendingOfflineReward = 0;
 function checkOfflineEarnings() {
   const now = Date.now();
@@ -1397,7 +1425,6 @@ window.claimOfflineEarnings = async function() {
   document.getElementById('offlineModal').classList.remove('active');
 };
 
-// ===== WARNING =====
 function maybeShowWarning() {
   if (state.warningDismissed) return;
   setTimeout(() => { document.getElementById('warningModal').classList.add('active'); }, 800);
@@ -1408,7 +1435,6 @@ window.closeWarning = async function() {
   document.getElementById('warningModal').classList.remove('active');
 };
 
-// ===== ТОСТ =====
 let toastTimer = null;
 window.showToast = function(msg) {
   const el = document.getElementById('toast');
@@ -1419,14 +1445,12 @@ window.showToast = function(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 };
 
-// ===== ЗАКРЫТИЕ МОДАЛОК ПО ФОНУ =====
 document.querySelectorAll('.modal-overlay').forEach(modal => {
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.remove('active');
   });
 });
 
-// ===== ЖИЗНЕННЫЙ ЦИКЛ =====
 window.addEventListener('beforeunload', () => {
   state.lastPlayedTime = Date.now();
   try { localStorage.setItem('tonClickerSave', JSON.stringify(state)); } catch(e) {}
@@ -1440,10 +1464,204 @@ document.addEventListener('visibilitychange', () => {
   } else if (document.visibilityState === 'visible') {
     checkOfflineEarnings();
     if (document.getElementById('panel-leaderboard').classList.contains('active')) loadLeaderboard();
+    if (document.getElementById('panel-market').classList.contains('active')) loadMarket();
   }
 });
 
-// ===== ЗАГРУЗКА =====
+// ===== ТОРГОВАЯ ПЛОЩАДКА =====
+function getAllInstanceNfts() {
+  const list = [];
+  (state.nftSerialList || []).forEach(s => {
+    const nft = getNftById(s.nftId);
+    if (nft) list.push({ ...s, nft });
+  });
+  (state.rebirthNFTs || []).forEach(r => {
+    const nft = getNftById(r.id);
+    if (nft) list.push({ nftId: r.id, serial: r.serial, obtainedAt: r.obtainedAt, instanceId: r.instanceId, nft });
+  });
+  return list;
+}
+
+window.switchMarketTab = function(tab) {
+  document.getElementById('tab-market-buy').classList.toggle('active', tab === 'buy');
+  document.getElementById('tab-market-sell').classList.toggle('active', tab === 'sell');
+  document.getElementById('marketBuyList').style.display = tab === 'buy' ? 'flex' : 'none';
+  document.getElementById('marketSellList').style.display = tab === 'sell' ? 'flex' : 'none';
+  if (tab === 'sell') renderMyNftsForSale();
+  else loadMarket();
+};
+
+async function loadMarket() {
+  const list = document.getElementById('marketBuyList');
+  if (!list) return;
+  list.innerHTML = '<div style="text-align:center; padding:20px;">Загрузка...</div>';
+  if (!window.firebaseDB || !window.fbCollection) {
+    list.innerHTML = '<div style="text-align:center; padding:20px; color:#ff6b6b;">Firebase не загрузился</div>';
+    return;
+  }
+  try {
+    const listingsRef = window.fbCollection(window.firebaseDB, "listings");
+    const snap = await window.fbGetDocs(listingsRef);
+    const items = [];
+    snap.forEach(doc => { const d = doc.data(); if (d && d.active) items.push({ docId: doc.id, ...d }); });
+    items.sort((a, b) => (a.price || 0) - (b.price || 0));
+    list.innerHTML = '';
+    if (items.length === 0) {
+      list.innerHTML = '<div style="text-align:center; opacity:0.5; padding:20px;">Пока никто не продаёт NFT</div>';
+      return;
+    }
+    items.forEach(item => {
+      if (item.sellerId === playerId) return;
+      const nft = getNftById(item.nftId);
+      if (!nft) return;
+      const el = document.createElement('div');
+      el.className = 'market-lot';
+      el.innerHTML = `
+        <div class="pic">${getNftSvg(nft.id)}</div>
+        <div class="info">
+          <h4>${nft.name} ${item.serial || ''}</h4>
+          <p>Продавец: ${item.sellerName || 'Игрок'}</p>
+        </div>
+        <div class="price">${formatNum(item.price)} TON</div>
+        <button class="btn" onclick="buyListing('${item.docId}')">Купить</button>
+      `;
+      list.appendChild(el);
+    });
+    if (list.innerHTML === '') list.innerHTML = '<div style="text-align:center; opacity:0.5; padding:20px;">Нет лотов от других игроков</div>';
+  } catch(e) {
+    console.error('Market load error:', e);
+    list.innerHTML = '<div style="text-align:center; padding:20px; color:#ff6b6b;">Ошибка загрузки</div>';
+  }
+}
+
+function renderMyNftsForSale() {
+  const list = document.getElementById('marketSellList');
+  if (!list) return;
+  list.innerHTML = '';
+  const all = getAllInstanceNfts();
+  if (all.length === 0) {
+    list.innerHTML = '<div style="text-align:center; opacity:0.5; padding:20px;">Нет NFT для продажи</div>';
+    return;
+  }
+  all.forEach(inst => {
+    const item = document.createElement('div');
+    item.className = 'market-lot';
+    item.innerHTML = `
+      <div class="pic">${getNftSvg(inst.nft.id)}</div>
+      <div class="info">
+        <h4>${inst.nft.name} ${inst.serial || ''}</h4>
+        <p>${inst.nft.rarity}</p>
+      </div>
+      <input type="number" min="1" placeholder="Цена" id="price_${inst.instanceId}" style="width:90px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:8px 10px;color:#fff;font-size:12px;outline:none;">
+      <button class="btn sell" onclick="sellNft('${inst.instanceId}')">Продать</button>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function removeInstanceFromInventory(inst) {
+  if (!inst.instanceId) return;
+  const idx = (state.nftSerialList || []).findIndex(s => s.instanceId === inst.instanceId);
+  if (idx >= 0) {
+    const s = state.nftSerialList[idx];
+    state.nftSerialList.splice(idx, 1);
+    if (state.ownedNFTs[s.nftId]) {
+      state.ownedNFTs[s.nftId]--;
+      if (state.ownedNFTs[s.nftId] <= 0) delete state.ownedNFTs[s.nftId];
+    }
+  }
+  const ridx = (state.rebirthNFTs || []).findIndex(r => r.instanceId === inst.instanceId);
+  if (ridx >= 0) state.rebirthNFTs.splice(ridx, 1);
+}
+
+window.sellNft = async function(instanceId) {
+  const input = document.getElementById('price_' + instanceId);
+  if (!input) return;
+  const price = Number(input.value);
+  if (!isFinite(price) || price <= 0) { showToast("Введи цену больше 0"); return; }
+  const all = getAllInstanceNfts();
+  const inst = all.find(x => x.instanceId === instanceId);
+  if (!inst) { showToast("NFT не найдена"); return; }
+  if (!window.firebaseDB) { showToast("Нет соединения"); return; }
+  try {
+    const listingsRef = window.fbCollection(window.firebaseDB, "listings");
+    const q = window.fbQuery(listingsRef, window.fbWhere("instanceId", "==", instanceId), window.fbWhere("active", "==", true));
+    const existing = await window.fbGetDocs(q);
+    if (!existing.empty) { showToast("Этот NFT уже на продаже"); return; }
+    removeInstanceFromInventory(inst);
+    const docRef = window.fbDoc(window.fbCollection(window.firebaseDB, "listings"));
+    await window.fbSetDoc(docRef, {
+      instanceId,
+      nftId: inst.nftId,
+      serial: inst.serial || '',
+      price,
+      sellerId: playerId,
+      sellerName: state.nickname || state.myId || 'Игрок',
+      active: true,
+      createdAt: Date.now()
+    });
+    await saveStateNow();
+    updateUI();
+    renderMyNftsForSale();
+    showToast(`💰 Лот выставлен за ${formatNum(price)} TON`);
+  } catch(e) {
+    console.error(e);
+    showToast("Ошибка выставления лота");
+  }
+};
+
+window.buyListing = async function(docId) {
+  if (!window.firebaseDB) { showToast("Нет соединения"); return; }
+  try {
+    const docRef = window.fbDoc(window.firebaseDB, "listings", docId);
+    const snap = await window.fbGetDoc(docRef);
+    if (!snap.exists()) { showToast("Лот не найден"); return; }
+    const data = snap.data();
+    if (!data.active) { showToast("Лот уже продан"); return; }
+    if (data.sellerId === playerId) { showToast("Это твой лот"); return; }
+    if (state.balance < data.price) { showToast("Недостаточно TON"); return; }
+
+    state.balance -= data.price;
+    state.totalSpent = (state.totalSpent || 0) + data.price;
+
+    const nft = getNftById(data.nftId);
+    if (nft) {
+      if (!state.ownedNFTs[data.nftId]) state.ownedNFTs[data.nftId] = 0;
+      state.ownedNFTs[data.nftId]++;
+      const newInstanceId = data.instanceId || ('inst_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6));
+      if (!Array.isArray(state.nftSerialList)) state.nftSerialList = [];
+      state.nftSerialList.push({
+        nftId: data.nftId,
+        serial: data.serial || '',
+        obtainedAt: Date.now(),
+        mintedAt: data.mintedAt || Date.now(),
+        instanceId: newInstanceId
+      });
+    }
+
+    await window.fbSetDoc(docRef, { ...data, active: false, soldAt: Date.now(), buyerId: playerId });
+
+    try {
+      const sellerDoc = window.fbDoc(window.firebaseDB, "players", data.sellerId);
+      const sellerSnap = await window.fbGetDoc(sellerDoc);
+      if (sellerSnap.exists()) {
+        const sellerData = sellerSnap.data();
+        sellerData.balance = (sellerData.balance || 0) + data.price;
+        sellerData.totalEarned = (sellerData.totalEarned || 0) + data.price;
+        await window.fbSetDoc(sellerDoc, sellerData);
+      }
+    } catch(e) { console.error('Seller payout error:', e); }
+
+    await saveStateNow();
+    updateUI();
+    loadMarket();
+    showToast(`🎉 Куплено: ${nft ? nft.name : data.nftId} за ${formatNum(data.price)} TON`);
+  } catch(e) {
+    console.error(e);
+    showToast("Ошибка покупки");
+  }
+};
+
 async function loadCloud() {
   if (!window.firebaseDB) { updateUI(); checkOfflineEarnings(); maybeShowWarning(); return; }
   try {
