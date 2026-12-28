@@ -50,7 +50,7 @@
   @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
 
   .nav { display: flex; gap: 6px; border-radius: 22px; padding: 8px; margin-top: 10px; background: rgba(15, 25, 45, 0.7); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; z-index: 50; position: relative; }
-  .nav button { flex: 1; background: transparent; border: none; color: #fff; font-size: 12px; font-weight: 700; padding: 14px 2px; border-radius: 16px; cursor: pointer; transition: all 0.1s; font-family: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; pointer-events: auto; }
+  .nav button { flex: 1; background: transparent; border: none; color: #fff; font-size: 11px; font-weight: 700; padding: 14px 1px; border-radius: 16px; cursor: pointer; transition: all 0.1s; font-family: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; pointer-events: auto; }
   .nav button:active { transform: scale(0.95); }
   .nav button.active { background: linear-gradient(135deg, #5ee0ff, #0088cc); box-shadow: 0 4px 15px rgba(94, 224, 255, 0.4); color: #030812; }
 
@@ -58,7 +58,7 @@
   .panel.active { display: flex; }
   .panel-title { font-size: 18px; font-weight: 800; margin: 6px 0; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
   .panel-title small { font-size: 12px; opacity: 0.6; font-weight: 400; display: block; }
-  #upgradesList, #casesList { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  #upgradesList, #casesList, #giftsShopList { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 
   .card { border-radius: 16px; padding: 14px; display: flex; align-items: center; gap: 12px; transition: transform 0.1s; background: rgba(15, 25, 45, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); flex-shrink: 0; }
   .card:active { transform: scale(0.96); }
@@ -220,7 +220,6 @@
   .boost-item .price-btn.owned { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; cursor: default; }
   .stars-balance-box { background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.4); border-radius: 16px; padding: 14px; margin-bottom: 15px; text-align: center; }
 
-  /* Тост */
   .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(20px); background: rgba(15, 25, 45, 0.95); color: #fff; padding: 12px 22px; border-radius: 16px; border: 1px solid rgba(94, 224, 255, 0.5); font-size: 14px; font-weight: 700; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(94, 224, 255, 0.25); opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 5000; max-width: 90%; text-align: center; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -265,6 +264,11 @@
     <div id="casesList"></div>
   </div>
 
+  <div class="panel" id="panel-gifts">
+    <div class="panel-title">Магазин подарков <small>Покупай подарки за TON</small></div>
+    <div id="giftsShopList"></div>
+  </div>
+
   <div class="panel" id="panel-inventory">
     <div class="panel-title">Инвентарь <small>Твои сокровища</small></div>
     <div class="inv-tabs">
@@ -287,7 +291,7 @@
     <div class="nick-row"><input type="text" id="nickInput" placeholder="Твой ник..." maxlength="20"><button onclick="saveNick()">Сохранить</button></div>
     <div class="my-id-box">Твой ID (нажми, чтобы скопировать)<span id="myIdText" onclick="copyMyId()">...</span></div>
     <div class="profile-stats">
-      <div class="p-stat"><div class="label">Стоимость аккаунта</div><div class="val" id="accountValue">0</div></div>
+      <div class="p-stat"><div class="label">Заработано за перерождение</div><div class="val" id="earnedThisRebirth">0</div></div>
       <div class="p-stat"><div class="label">Доход в сек.</div><div class="val" id="profileIncome">0</div></div>
     </div>
     <div class="rebirth-box" id="rebirthBox"></div>
@@ -313,7 +317,7 @@
         </div>
       </div>
       <div class="profile-stats">
-        <div class="p-stat"><div class="label">Стоимость</div><div class="val" id="fValue">0</div></div>
+        <div class="p-stat"><div class="label">Заработано</div><div class="val" id="fValue">0</div></div>
         <div class="p-stat"><div class="label">Доход/сек</div><div class="val" id="fIncome">0</div></div>
       </div>
       <div style="text-align:left; font-size:14px; margin-top:15px; color:#5ee0ff;">Инвентарь:</div>
@@ -325,6 +329,7 @@
     <button class="active" data-panel="click">👆 Клик</button>
     <button data-panel="upgrades">⚡ Апгрейды</button>
     <button data-panel="cases">🎁 Кейсы</button>
+    <button data-panel="gifts">🛍️ Подарки</button>
     <button data-panel="inventory">🎒 Инвентарь</button>
   </div>
 </div>
@@ -418,7 +423,6 @@
 const tg = window.Telegram?.WebApp;
 if (tg) { tg.ready(); tg.expand(); }
 
-// ===== КОНСТАНТЫ =====
 const MAX_CLICK_LEVEL = 25;
 const MAX_AUTO_LEVEL = 15;
 const CLICK_MULT = 1.65;
@@ -438,115 +442,53 @@ const BOOST_INFO = {
 };
 const PURPLE_CASE_PRICE = 100000000;
 
-// ===== МОДЕЛИ NFT =====
-const MODELS = [
-  { id: 'drop_blue',   name: 'Голубая капля',   rarity: 'Обычная',     weight: 50, color1: '#E0F7FA', color2: '#8af0ff', color3: '#0088cc', color4: '#003a5c', pattern: 'none' },
-  { id: 'drop_cyan',   name: 'Циановая капля',  rarity: 'Обычная',     weight: 25, color1: '#E0FFFF', color2: '#00E5FF', color3: '#0097A7', color4: '#00363d', pattern: 'none' },
-  { id: 'drop_yellow', name: 'Жёлтая капля',    rarity: 'Необычная',   weight: 12, color1: '#FFFDE7', color2: '#FFEB3B', color3: '#FFC107', color4: '#B8860B', pattern: 'none' },
-  { id: 'drop_red',    name: 'Красная капля',   rarity: 'Необычная',   weight: 7,  color1: '#FFEBEE', color2: '#FF5252', color3: '#D32F2F', color4: '#7B1010', pattern: 'none' },
-  { id: 'drop_rainbow',name: 'Радужная капля',  rarity: 'Редкая',      weight: 3,  color1: '#FFFFFF', color2: '#FF6EC7', color3: '#7C4DFF', color4: '#00E5FF', pattern: 'rainbow' },
-  { id: 'drop_fire',   name: 'Огненная капля',  rarity: 'Редкая',      weight: 2,  color1: '#FFF8E1', color2: '#FFC107', color3: '#FF5722', color4: '#8B0000', pattern: 'fire' },
-  { id: 'drop_ice',    name: 'Ледяная капля',   rarity: 'Редкая',      weight: 1.5,color1: '#FFFFFF', color2: '#B3E5FC', color3: '#4FC3F7', color4: '#0277BD', pattern: 'ice' },
-  { id: 'drop_cosmic', name: 'Космическая капля',rarity: 'Эпическая',  weight: 0.8,color1: '#F3E5F5', color2: '#9C27B0', color3: '#4A148C', color4: '#05001A', pattern: 'cosmic' },
-  { id: 'drop_gold',   name: 'Золотая капля',   rarity: 'Эпическая',   weight: 0.5,color1: '#FFFDE7', color2: '#FFD700', color3: '#FF8F00', color4: '#6D3B00', pattern: 'gold' },
-  { id: 'drop_void',   name: 'Капля Пустоты',   rarity: 'Мифическая',  weight: 0.2,color1: '#EDE7F6', color2: '#7C4DFF', color3: '#311B92', color4: '#05001A', pattern: 'void' }
-];
+// ===== ДЕТАЛИЗИРОВАННЫЕ SVG ДЛЯ ВСЕХ NFT =====
+const NFT_SVGS = {
+  cb_lumen: `<svg viewBox="0 0 200 200"><defs><radialGradient id="lum1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="35%" stop-color="#B3F0FF"/><stop offset="70%" stop-color="#5ee0ff"/><stop offset="100%" stop-color="#0066a3"/></radialGradient><radialGradient id="lum2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#lum2)" opacity="0.4"/><polygon points="100,10 122,58 172,50 140,90 170,140 122,132 100,190 78,132 30,140 60,90 28,50 78,58" fill="url(#lum1)" stroke="#FFF" stroke-width="2.5" stroke-linejoin="round"/><circle cx="100" cy="100" r="34" fill="#FFF" opacity="0.95"/><circle cx="100" cy="100" r="22" fill="url(#lum1)"/><circle cx="100" cy="100" r="10" fill="#FFF"/><path d="M100 60 L106 88 L134 94 L106 100 L100 128 L94 100 L66 94 L94 88 Z" fill="#FFF" opacity="0.9"/></svg>`,
+  cb_leaf: `<svg viewBox="0 0 200 200"><defs><linearGradient id="lf1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0F7FA"/><stop offset="45%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#006064"/></linearGradient><linearGradient id="lf2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.8"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></linearGradient></defs><path d="M100 12 Q22 62 34 138 Q54 184 100 194 Q146 184 166 138 Q178 62 100 12 Z" fill="url(#lf1)" stroke="#FFF" stroke-width="2.5"/><path d="M100 26 Q66 66 64 130 Q72 166 100 180 Q128 166 136 130 Q134 66 100 26 Z" fill="url(#lf2)" opacity="0.35"/><path d="M100 24 L100 188" stroke="#FFF" stroke-width="2" opacity="0.7"/><path d="M100 60 Q72 80 66 112 M100 60 Q128 80 134 112 M100 96 Q78 112 74 138 M100 96 Q122 112 126 138" stroke="#FFF" stroke-width="1.8" opacity="0.6" fill="none"/><circle cx="100" cy="104" r="14" fill="#FFF" opacity="0.55"/></svg>`,
+  cb_drop: `<svg viewBox="0 0 200 200"><defs><radialGradient id="dr1" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="30%" stop-color="#A8F0FF"/><stop offset="70%" stop-color="#00A0D0"/><stop offset="100%" stop-color="#003a5c"/></radialGradient><linearGradient id="dr2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></linearGradient></defs><ellipse cx="100" cy="186" rx="46" ry="8" fill="#000" opacity="0.35"/><path d="M100 18 Q58 74 58 120 Q58 168 100 184 Q142 168 142 120 Q142 74 100 18 Z" fill="url(#dr1)" stroke="#FFF" stroke-width="2.8"/><path d="M100 36 Q76 80 76 118 Q80 148 100 166 Q120 148 124 118 Q124 80 100 36 Z" fill="url(#dr2)" opacity="0.35"/><ellipse cx="84" cy="108" rx="13" ry="20" fill="#FFF" opacity="0.5"/><circle cx="80" cy="98" r="4" fill="#FFF" opacity="0.95"/><circle cx="118" cy="132" r="3" fill="#FFF" opacity="0.7"/><path d="M100 70 L100 160" stroke="#FFF" stroke-width="1.5" opacity="0.35"/></svg>`,
+  cp_crystal: `<svg viewBox="0 0 200 200"><defs><linearGradient id="cr1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F3E5F5"/><stop offset="35%" stop-color="#BA68C8"/><stop offset="70%" stop-color="#6A1B9A"/><stop offset="100%" stop-color="#12002E"/></linearGradient><linearGradient id="cr2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></linearGradient></defs><circle cx="100" cy="100" r="95" fill="#9C27B0" opacity="0.15"/><polygon points="100,8 158,58 132,86 68,86 42,58" fill="#E1BEE7" stroke="#FFF" stroke-width="2.5" stroke-linejoin="round"/><polygon points="42,58 68,86 80,178 24,148" fill="url(#cr1)" stroke="#E1BEE7" stroke-width="2.5" stroke-linejoin="round"/><polygon points="158,58 132,86 120,178 176,148" fill="#4A148C" stroke="#BA68C8" stroke-width="2.5" stroke-linejoin="round"/><polygon points="68,86 132,86 120,178 80,178" fill="url(#cr1)" stroke="#FFF" stroke-width="2.5" stroke-linejoin="round"/><polygon points="100,8 132,86 100,130 68,86" fill="url(#cr2)" opacity="0.55"/><circle cx="100" cy="120" r="14" fill="#E040FB" opacity="0.55"/></svg>`,
+  cp_crown: `<svg viewBox="0 0 200 200"><defs><linearGradient id="cw1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="40%" stop-color="#FFD700"/><stop offset="100%" stop-color="#8B4500"/></linearGradient><radialGradient id="cw2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="92" fill="url(#cw2)" opacity="0.35"/><path d="M32 146 L44 66 L78 102 L100 34 L122 102 L156 66 L168 146 Z" fill="url(#cw1)" stroke="#FFF8DC" stroke-width="3" stroke-linejoin="round"/><ellipse cx="100" cy="154" rx="68" ry="16" fill="url(#cw1)" stroke="#FFF8DC" stroke-width="2.5"/><circle cx="44" cy="66" r="10" fill="#FF1744" stroke="#FFF" stroke-width="2"/><circle cx="100" cy="34" r="13" fill="#00E5FF" stroke="#FFF" stroke-width="2"/><circle cx="156" cy="66" r="10" fill="#FF1744" stroke="#FFF" stroke-width="2"/><circle cx="68" cy="154" r="7" fill="#00E5FF" stroke="#FFF" stroke-width="1.5"/><circle cx="100" cy="154" r="8" fill="#FF1744" stroke="#FFF" stroke-width="1.5"/><circle cx="132" cy="154" r="7" fill="#00E5FF" stroke="#FFF" stroke-width="1.5"/></svg>`,
+  cp_heart: `<svg viewBox="0 0 200 200"><defs><radialGradient id="hr1" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#F8BBD0"/><stop offset="35%" stop-color="#E040FB"/><stop offset="70%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#12002E"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="#E040FB" opacity="0.12"/><path d="M100 178 Q22 126 22 78 Q22 34 66 34 Q88 34 100 56 Q112 34 134 34 Q178 34 178 78 Q178 126 100 178 Z" fill="url(#hr1)" stroke="#FFF" stroke-width="3"/><path d="M100 158 Q44 118 44 84 Q44 54 70 54 Q86 54 100 74 Q114 54 130 54 Q156 54 156 84 Q156 118 100 158 Z" fill="#FFF" opacity="0.18"/><circle cx="74" cy="80" r="10" fill="#FFF" opacity="0.6"/><circle cx="126" cy="80" r="6" fill="#FFF" opacity="0.45"/><path d="M62 108 Q100 138 138 108" fill="none" stroke="#FFF" stroke-width="2" opacity="0.35"/></svg>`,
+  cp_eye: `<svg viewBox="0 0 200 200"><defs><radialGradient id="ey1" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="28%" stop-color="#5ee0ff"/><stop offset="60%" stop-color="#1976D2"/><stop offset="100%" stop-color="#0D1B2A"/></radialGradient><radialGradient id="ey2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.8"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#ey2)" opacity="0.3"/><path d="M14 100 Q100 20 186 100 Q100 180 14 100 Z" fill="#0D1B2A" stroke="#00E5FF" stroke-width="3.5"/><circle cx="100" cy="100" r="50" fill="url(#ey1)" stroke="#FFF" stroke-width="2"/><circle cx="100" cy="100" r="20" fill="#000"/><circle cx="100" cy="100" r="10" fill="#5ee0ff"/><circle cx="92" cy="90" r="5" fill="#FFF" opacity="0.9"/><path d="M100 46 L108 74 L136 66 L116 92 L136 118 L108 110 L100 138 L92 110 L64 118 L84 92 L64 66 L92 74 Z" fill="none" stroke="#00E5FF" stroke-width="1.5" opacity="0.7"/></svg>`,
+  cp_skull: `<svg viewBox="0 0 200 200"><defs><linearGradient id="sk1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0F7FA"/><stop offset="45%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#003A4D"/></linearGradient><radialGradient id="sk2" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.7"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="92" fill="url(#sk2)" opacity="0.3"/><path d="M100 16 Q58 20 48 58 Q42 88 58 110 Q68 122 74 142 L86 174 Q100 186 114 174 L126 142 Q132 122 142 110 Q158 88 152 58 Q142 20 100 16 Z" fill="url(#sk1)" stroke="#FFF" stroke-width="3" stroke-linejoin="round"/><ellipse cx="78" cy="82" rx="16" ry="20" fill="#001a29"/><ellipse cx="122" cy="82" rx="16" ry="20" fill="#001a29"/><circle cx="78" cy="82" r="7" fill="#FF1744"/><circle cx="122" cy="82" r="7" fill="#FF1744"/><circle cx="78" cy="80" r="2.5" fill="#FFF"/><circle cx="122" cy="80" r="2.5" fill="#FFF"/><polygon points="100,104 108,122 92,122" fill="#001a29"/><path d="M82 136 L82 156 M92 134 L92 160 M108 134 L108 160 M118 136 L118 156" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  cp_sword: `<svg viewBox="0 0 200 200"><defs><linearGradient id="sw1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E040FB"/><stop offset="50%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#12002E"/></linearGradient><linearGradient id="sw2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.8"/><stop offset="50%" stop-color="#FFF" stop-opacity="0.2"/><stop offset="100%" stop-color="#FFF" stop-opacity="0.8"/></linearGradient></defs><circle cx="100" cy="100" r="95" fill="#7C4DFF" opacity="0.12"/><polygon points="100,8 118,48 118,132 136,140 136,156 118,162 118,184 82,184 82,162 64,156 64,140 82,132 82,48" fill="url(#sw1)" stroke="#FFF" stroke-width="2.5" stroke-linejoin="round"/><polygon points="100,8 108,48 108,132 100,140 92,132 92,48" fill="url(#sw2)" opacity="0.55"/><circle cx="100" cy="170" r="6" fill="#E040FB" stroke="#FFF" stroke-width="1.5"/><path d="M64 140 L136 140" stroke="#FFF" stroke-width="3"/><path d="M118 162 L136 156 M118 156 L136 140 M118 162 L136 140" stroke="#FFF" stroke-width="1.2" opacity="0.5"/></svg>`,
+  cp_ring: `<svg viewBox="0 0 200 200"><defs><radialGradient id="rg1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF"/><stop offset="40%" stop-color="#FFD700"/><stop offset="100%" stop-color="#FF6F00"/></radialGradient><radialGradient id="rg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.8"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#rg2)" opacity="0.3"/><circle cx="100" cy="126" r="52" fill="none" stroke="url(#rg1)" stroke-width="14"/><circle cx="100" cy="126" r="52" fill="none" stroke="#FFF" stroke-width="2" opacity="0.4"/><polygon points="100,36 130,70 100,104 70,70" fill="url(#rg1)" stroke="#FFF" stroke-width="2.5" stroke-linejoin="round"/><polygon points="100,36 116,70 100,90 84,70" fill="#FFF" opacity="0.45"/><circle cx="100" cy="70" r="9" fill="#FF1744" stroke="#FFF" stroke-width="1.5"/><circle cx="100" cy="70" r="3" fill="#FFF" opacity="0.9"/></svg>`,
+  cp_galaxy: `<svg viewBox="0 0 200 200"><defs><radialGradient id="gx1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF"/><stop offset="22%" stop-color="#00E5FF"/><stop offset="52%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#12002E"/></radialGradient><radialGradient id="gx2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.8"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#gx2)" opacity="0.25"/><ellipse cx="100" cy="100" rx="86" ry="20" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.55" transform="rotate(-30 100 100)"/><ellipse cx="100" cy="100" rx="86" ry="20" fill="none" stroke="#7C4DFF" stroke-width="2" opacity="0.55" transform="rotate(30 100 100)"/><circle cx="100" cy="100" r="46" fill="url(#gx1)" stroke="#FFF" stroke-width="2"/><circle cx="100" cy="100" r="12" fill="#FFF"/><circle cx="100" cy="100" r="22" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.5"/><circle cx="54" cy="70" r="2.5" fill="#FFF"/><circle cx="146" cy="130" r="2.5" fill="#FFF"/><circle cx="150" cy="74" r="1.8" fill="#FFF"/><circle cx="50" cy="128" r="1.8" fill="#FFF"/><circle cx="100" cy="36" r="2" fill="#FFF"/><circle cx="100" cy="164" r="2" fill="#FFF"/></svg>`,
+  rb_phoenix: `<svg viewBox="0 0 200 200"><defs><radialGradient id="ph1" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="#FFF8E1"/><stop offset="35%" stop-color="#FFC107"/><stop offset="70%" stop-color="#FF5722"/><stop offset="100%" stop-color="#7B0000"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="#FF8F00" opacity="0.15"/><path d="M100 14 Q64 58 58 104 Q52 150 100 184 Q148 150 142 104 Q136 58 100 14 Z" fill="url(#ph1)" stroke="#FFEB3B" stroke-width="3"/><path d="M100 52 Q80 84 78 114 Q76 146 100 162 Q124 146 122 114 Q120 84 100 52 Z" fill="#FFF3E0" opacity="0.8"/><circle cx="100" cy="100" r="15" fill="#FFF"/><path d="M38 128 Q68 116 84 142 Q58 162 38 128 Z" fill="#FF8F00" opacity="0.9"/><path d="M162 128 Q132 116 116 142 Q142 162 162 128 Z" fill="#FF8F00" opacity="0.9"/><path d="M100 14 L100 34 M70 26 L84 46 M130 26 L116 46" stroke="#FFEB3B" stroke-width="2" opacity="0.8"/></svg>`,
+  rb_dragon: `<svg viewBox="0 0 200 200"><defs><linearGradient id="drg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8F5E9"/><stop offset="45%" stop-color="#43A047"/><stop offset="100%" stop-color="#0D3B0F"/></linearGradient><radialGradient id="drg2" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.8"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="92" fill="url(#drg2)" opacity="0.3"/><path d="M100 26 Q52 42 42 94 Q36 140 74 168 Q100 184 126 168 Q164 140 158 94 Q148 42 100 26 Z" fill="url(#drg1)" stroke="#C8E6C9" stroke-width="3"/><ellipse cx="78" cy="94" rx="13" ry="16" fill="#000"/><ellipse cx="122" cy="94" rx="13" ry="16" fill="#000"/><circle cx="78" cy="94" r="6" fill="#FFEB3B"/><circle cx="122" cy="94" r="6" fill="#FFEB3B"/><circle cx="78" cy="92" r="2" fill="#FFF"/><circle cx="122" cy="92" r="2" fill="#FFF"/><path d="M80 136 Q100 152 120 136" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round"/><path d="M70 30 Q60 8 84 20 Z" fill="#2E7D32" stroke="#C8E6C9" stroke-width="1.5"/><path d="M130 30 Q140 8 116 20 Z" fill="#2E7D32" stroke="#C8E6C9" stroke-width="1.5"/><path d="M52 150 Q38 162 26 150 M148 150 Q162 162 174 150" stroke="#66BB6A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  rb_angel: `<svg viewBox="0 0 200 200"><defs><radialGradient id="ag1" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FFF"/><stop offset="50%" stop-color="#E1F5FE"/><stop offset="100%" stop-color="#4FC3F7"/></radialGradient><radialGradient id="ag2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#ag2)" opacity="0.35"/><path d="M24 98 Q52 50 84 96 Q52 144 24 98 Z" fill="#E1F5FE" stroke="#FFF" stroke-width="2.5"/><path d="M176 98 Q148 50 116 96 Q148 144 176 98 Z" fill="#E1F5FE" stroke="#FFF" stroke-width="2.5"/><path d="M40 98 Q60 72 76 98 M160 98 Q140 72 124 98" stroke="#81D4FA" stroke-width="2" fill="none" opacity="0.7"/><circle cx="100" cy="100" r="40" fill="url(#ag1)" stroke="#FFF" stroke-width="3"/><circle cx="88" cy="94" r="4.5" fill="#0288D1"/><circle cx="112" cy="94" r="4.5" fill="#0288D1"/><path d="M86 116 Q100 130 114 116" fill="none" stroke="#0288D1" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="100" cy="34" rx="26" ry="8" fill="none" stroke="#FFF" stroke-width="3"/><ellipse cx="100" cy="24" rx="16" ry="5" fill="none" stroke="#FFF" stroke-width="2.5" opacity="0.8"/></svg>`,
+  rb_demon: `<svg viewBox="0 0 200 200"><defs><radialGradient id="dm1" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FFEBEE"/><stop offset="45%" stop-color="#E53935"/><stop offset="100%" stop-color="#4A0000"/></radialGradient><radialGradient id="dm2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.7"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#dm2)" opacity="0.25"/><path d="M58 60 Q40 20 74 44 Z" fill="#B71C1C" stroke="#FFF" stroke-width="2" stroke-linejoin="round"/><path d="M142 60 Q160 20 126 44 Z" fill="#B71C1C" stroke="#FFF" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="108" r="44" fill="url(#dm1)" stroke="#FFCDD2" stroke-width="3"/><ellipse cx="84" cy="100" rx="9" ry="13" fill="#000"/><ellipse cx="116" cy="100" rx="9" ry="13" fill="#000"/><circle cx="84" cy="100" r="4.5" fill="#FFEB3B"/><circle cx="116" cy="100" r="4.5" fill="#FFEB3B"/><circle cx="84" cy="98" r="1.8" fill="#FFF"/><circle cx="116" cy="98" r="1.8" fill="#FFF"/><path d="M78 134 Q100 120 122 134" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round"/><path d="M86 130 L86 138 M100 128 L100 140 M114 130 L114 138" stroke="#FFF" stroke-width="2" opacity="0.85"/></svg>`,
+  rb_god: `<svg viewBox="0 0 200 200"><defs><radialGradient id="gd1" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="35%" stop-color="#FFD700"/><stop offset="75%" stop-color="#FF8F00"/><stop offset="100%" stop-color="#4A2800"/></radialGradient><radialGradient id="gd2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF" stop-opacity="0.9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="95" fill="url(#gd2)" opacity="0.4"/><polygon points="100,16 130,72 184,66 146,108 166,170 108,142 100,190 92,142 34,170 54,108 16,66 70,72" fill="url(#gd1)" stroke="#FFF" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="100" r="28" fill="#FFF" opacity="0.92"/><text x="100" y="113" text-anchor="middle" font-size="32" font-weight="900" fill="#FF8F00">◈</text><circle cx="100" cy="16" r="6" fill="#FFF"/><circle cx="16" cy="66" r="5" fill="#FFF"/><circle cx="184" cy="66" r="5" fill="#FFF"/><circle cx="34" cy="170" r="5" fill="#FFF"/><circle cx="166" cy="170" r="5" fill="#FFF"/></svg>`
+};
 
-// ===== ФОНЫ NFT =====
-const BACKGROUNDS = [
-  { id: 'bg_silver',  name: 'Серебро',  weight: 50, c1: '#ECEFF1', c2: '#90A4AE', c3: '#37474F', c4: '#11161a', border: '#B0BEC5', glow: 'rgba(176,190,197,0.4)' },
-  { id: 'bg_gold',    name: 'Золото',   weight: 25, c1: '#FFFDE7', c2: '#FFD54F', c3: '#FF8F00', c4: '#4A2800', border: '#FFD700', glow: 'rgba(255,215,0,0.4)' },
-  { id: 'bg_emerald', name: 'Изумруд',  weight: 12, c1: '#E8F5E9', c2: '#66BB6A', c3: '#1B5E20', c4: '#0a1f0c', border: '#4CAF50', glow: 'rgba(76,175,80,0.4)' },
-  { id: 'bg_diamond', name: 'Алмаз',    weight: 8,  c1: '#E0F7FA', c2: '#4DD0E1', c3: '#0277BD', c4: '#001a29', border: '#5ee0ff', glow: 'rgba(94,224,255,0.45)' },
-  { id: 'bg_sapphire',name: 'Сапфир',   weight: 4,  c1: '#E3F2FD', c2: '#42A5F5', c3: '#0D47A1', c4: '#001333', border: '#1E88E5', glow: 'rgba(30,136,229,0.45)' },
-  { id: 'bg_ruby',    name: 'Рубин',    weight: 1,  c1: '#FFEBEE', c2: '#EF5350', c3: '#B71C1C', c4: '#3a0505', border: '#FF1744', glow: 'rgba(255,23,68,0.5)' }
-];
-
-// ===== ГЕНЕРАЦИЯ SVG КАПЛИ =====
-function makeDropSVG(model, bg) {
-  const uid = model.id + '_' + (bg ? bg.id : 'nobg') + '_' + Math.random().toString(36).substr(2, 5);
-  const p = model.pattern;
-  let patternContent = '';
-  if (p === 'fire') {
-    patternContent = `<path d="M100 130 Q85 110 92 90 Q96 100 100 95 Q104 100 108 90 Q115 110 100 130 Z" fill="#FFF" opacity="0.55"/><circle cx="86" cy="120" r="3" fill="#FFF" opacity="0.7"/><circle cx="116" cy="128" r="2" fill="#FFEB3B" opacity="0.8"/>`;
-  } else if (p === 'ice') {
-    patternContent = `<path d="M70 100 L130 100 M100 70 L100 150 M80 80 L120 120 M120 80 L80 120" stroke="#FFF" stroke-width="1.5" opacity="0.6"/><circle cx="100" cy="100" r="15" fill="none" stroke="#FFF" stroke-width="1" opacity="0.5"/>`;
-  } else if (p === 'rainbow') {
-    patternContent = `<path d="M60 130 Q100 60 140 130" fill="none" stroke="#FF1744" stroke-width="3" opacity="0.6"/><path d="M68 130 Q100 75 132 130" fill="none" stroke="#FFEB3B" stroke-width="3" opacity="0.6"/><path d="M76 130 Q100 90 124 130" fill="none" stroke="#00E5FF" stroke-width="3" opacity="0.6"/><path d="M84 130 Q100 105 116 130" fill="none" stroke="#7C4DFF" stroke-width="3" opacity="0.6"/>`;
-  } else if (p === 'cosmic') {
-    patternContent = `<circle cx="80" cy="105" r="2" fill="#FFF"/><circle cx="118" cy="115" r="2.5" fill="#FFF"/><circle cx="100" cy="90" r="1.5" fill="#FFF"/><circle cx="90" cy="130" r="1.8" fill="#FFEB3B"/><circle cx="112" cy="95" r="1.2" fill="#FFF"/><path d="M100 100 Q110 110 100 120 Q90 110 100 100 Z" fill="#FFF" opacity="0.4"/>`;
-  } else if (p === 'gold') {
-    patternContent = `<path d="M70 115 L100 85 L130 115 L100 145 Z" fill="none" stroke="#FFF" stroke-width="2" opacity="0.7"/><circle cx="100" cy="115" r="6" fill="#FFF" opacity="0.8"/>`;
-  } else if (p === 'void') {
-    patternContent = `<circle cx="100" cy="115" r="18" fill="#05001A" opacity="0.7"/><circle cx="100" cy="115" r="10" fill="#000" opacity="0.9"/><circle cx="94" cy="108" r="2" fill="#E040FB" opacity="0.8"/><circle cx="106" cy="122" r="1.5" fill="#7C4DFF" opacity="0.8"/>`;
-  }
-
-  let bgContent = '';
-  if (bg) {
-    bgContent = `<defs><radialGradient id="bg_${uid}" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="${bg.c1}"/><stop offset="40%" stop-color="${bg.c2}"/><stop offset="80%" stop-color="${bg.c3}"/><stop offset="100%" stop-color="${bg.c4}"/></radialGradient><radialGradient id="bgglow_${uid}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="${bg.border}" stop-opacity="0.5"/><stop offset="100%" stop-color="${bg.border}" stop-opacity="0"/></radialGradient></defs><rect width="200" height="200" fill="url(#bg_${uid})"/><circle cx="100" cy="100" r="95" fill="url(#bgglow_${uid})"/><rect x="4" y="4" width="192" height="192" rx="20" fill="none" stroke="${bg.border}" stroke-width="3" opacity="0.8"/>`;
-  } else {
-    bgContent = `<rect width="200" height="200" fill="#05070d"/>`;
-  }
-
-  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="drop_${uid}" cx="40%" cy="30%" r="75%">
-        <stop offset="0%" stop-color="${model.color1}"/>
-        <stop offset="30%" stop-color="${model.color2}"/>
-        <stop offset="70%" stop-color="${model.color3}"/>
-        <stop offset="100%" stop-color="${model.color4}"/>
-      </radialGradient>
-      <radialGradient id="dropglow_${uid}" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="${model.color2}" stop-opacity="0.5"/>
-        <stop offset="100%" stop-color="${model.color2}" stop-opacity="0"/>
-      </radialGradient>
-      <filter id="soft_${uid}"><feGaussianBlur stdDeviation="2"/></filter>
-    </defs>
-    ${bgContent}
-    <ellipse cx="100" cy="170" rx="42" ry="6" fill="#000" opacity="0.4" filter="url(#soft_${uid})"/>
-    <circle cx="100" cy="100" r="70" fill="url(#dropglow_${uid})"/>
-    <path d="M100 35 Q65 75 65 115 Q65 155 100 170 Q135 155 135 115 Q135 75 100 35 Z" fill="url(#drop_${uid})" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.8"/>
-    <path d="M100 45 Q80 78 80 112" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
-    <ellipse cx="86" cy="108" rx="12" ry="18" fill="#FFFFFF" opacity="0.35"/>
-    <circle cx="82" cy="100" r="3.5" fill="#FFFFFF" opacity="0.8"/>
-    ${patternContent}
-  </svg>`;
-}
-
-// ===== NFT ДЛЯ КЕЙСОВ (детализированные) =====
+// ===== NFT =====
 const CASE_BLUE_NFTS = [
-  { id: 'cb_lumen', name: 'Люмен', series: 'Lumen', modelId: 'drop_cyan', bgId: 'bg_silver', cost: 100000, rarity: 'Редкий', svg: `<svg viewBox="0 0 200 200"><defs><radialGradient id="lum1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#5ee0ff"/><stop offset="100%" stop-color="#0088cc"/></radialGradient></defs><polygon points="100,20 130,70 170,60 140,100 170,140 130,130 100,180 70,130 30,140 60,100 30,60 70,70" fill="url(#lum1)" stroke="#FFF" stroke-width="2"/><circle cx="100" cy="100" r="24" fill="#FFFFFF"/><circle cx="100" cy="100" r="10" fill="#8af0ff"/></svg>` },
-  { id: 'cb_leaf', name: 'Лист Древа', series: 'Leaf', modelId: 'drop_blue', bgId: 'bg_silver', cost: 150000, rarity: 'Редкий', svg: `<svg viewBox="0 0 200 200"><defs><linearGradient id="lf1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0F7FA"/><stop offset="50%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#006064"/></linearGradient></defs><path d="M100 20 Q30 60 40 140 Q60 180 100 190 Q140 180 160 140 Q170 60 100 20 Z" fill="url(#lf1)" stroke="#FFF" stroke-width="2"/><path d="M100 30 Q60 70 60 130 Q70 160 100 175" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.7"/><path d="M100 30 Q140 70 140 130 Q130 160 100 175" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.7"/><circle cx="100" cy="100" r="18" fill="#FFF" opacity="0.5"/></svg>` },
-  { id: 'cb_drop', name: 'Капля Росы', series: 'Dew', modelId: 'drop_cyan', bgId: 'bg_emerald', cost: 200000, rarity: 'Редкий', svg: makeDropSVG(MODELS.find(m=>m.id==='drop_cyan'), BACKGROUNDS.find(b=>b.id==='bg_emerald')) }
+  { id: 'cb_lumen', name: 'Люмен', series: 'Lumen', cost: 100000, rarity: 'Редкий', chance: 1.5 },
+  { id: 'cb_leaf', name: 'Лист Древа', series: 'Leaf', cost: 150000, rarity: 'Редкий', chance: 1 },
+  { id: 'cb_drop', name: 'Капля Росы', series: 'Dew', cost: 200000, rarity: 'Редкий', chance: 0.5 }
 ];
-
 const CASE_PURPLE_NFTS = [
-  { id: 'cp_crystal', name: 'Кристалл Бездны', series: 'Crystal', modelId: 'drop_cosmic', bgId: 'bg_diamond', cost: 500000, rarity: 'Эпический', svg: `<svg viewBox="0 0 200 200"><defs><linearGradient id="cpc1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E1BEE7"/><stop offset="50%" stop-color="#9C27B0"/><stop offset="100%" stop-color="#12002E"/></linearGradient></defs><polygon points="100,10 160,60 130,90 70,90 40,60" fill="#D1A3FF" stroke="#FFF" stroke-width="2"/><polygon points="40,60 70,90 80,170 30,150" fill="url(#cpc1)" stroke="#E1BEE7" stroke-width="2"/><polygon points="160,60 130,90 120,170 170,150" fill="#4A148C" stroke="#9C27B0" stroke-width="2"/><polygon points="70,90 130,90 120,170 80,170" fill="url(#cpc1)" stroke="#FFF" stroke-width="2"/></svg>` },
-  { id: 'cp_crown', name: 'Корона Падшего', series: 'Crown', modelId: 'drop_gold', bgId: 'bg_gold', cost: 700000, rarity: 'Эпический', svg: `<svg viewBox="0 0 200 200"><defs><linearGradient id="crc1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF8DC"/><stop offset="50%" stop-color="#FFD700"/><stop offset="100%" stop-color="#8B4500"/></linearGradient></defs><path d="M40 140 L50 70 L80 100 L100 40 L120 100 L150 70 L160 140 Z" fill="url(#crc1)" stroke="#FFF8DC" stroke-width="2.5"/><ellipse cx="100" cy="150" rx="65" ry="15" fill="url(#crc1)" stroke="#FFF8DC" stroke-width="2"/><circle cx="50" cy="70" r="8" fill="#FF1744"/><circle cx="100" cy="40" r="10" fill="#00E5FF"/><circle cx="150" cy="70" r="8" fill="#FF1744"/></svg>` },
-  { id: 'cp_heart', name: 'Сердце Пустоты', series: 'Heart', modelId: 'drop_void', bgId: 'bg_sapphire', cost: 900000, rarity: 'Эпический', svg: `<svg viewBox="0 0 200 200"><defs><radialGradient id="hrt1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E040FB"/><stop offset="50%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#12002E"/></radialGradient></defs><path d="M100 170 Q30 120 30 80 Q30 40 70 40 Q90 40 100 60 Q110 40 130 40 Q170 40 170 80 Q170 120 100 170 Z" fill="url(#hrt1)" stroke="#FFF" stroke-width="2.5"/><circle cx="80" cy="80" r="10" fill="#FFF" opacity="0.5"/></svg>` },
-  { id: 'cp_eye', name: 'Око Бури', series: 'StormEye', modelId: 'drop_fire', bgId: 'bg_sapphire', cost: 1100000, rarity: 'Эпический', svg: `<svg viewBox="0 0 200 200"><defs><radialGradient id="eye1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF"/><stop offset="30%" stop-color="#00E5FF"/><stop offset="100%" stop-color="#1A237E"/></radialGradient></defs><path d="M20 100 Q100 30 180 100 Q100 170 20 100 Z" fill="#0D1B2A" stroke="#00E5FF" stroke-width="3"/><circle cx="100" cy="100" r="45" fill="url(#eye1)"/><circle cx="100" cy="100" r="18" fill="#000"/><circle cx="100" cy="100" r="8" fill="#FFF"/></svg>` },
-  { id: 'cp_skull', name: 'Череп Дракона', series: 'DragonSkull', modelId: 'drop_ice', bgId: 'bg_diamond', cost: 2500000, rarity: 'Легендарный', svg: `<svg viewBox="0 0 200 200"><defs><linearGradient id="skl1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E0F7FA"/><stop offset="50%" stop-color="#4DD0E1"/><stop offset="100%" stop-color="#003A4D"/></linearGradient></defs><path d="M100 20 Q60 25 50 60 Q45 90 60 110 Q70 120 75 140 L100 170 L125 140 Q130 120 140 110 Q155 90 150 60 Q140 25 100 20 Z" fill="url(#skl1)" stroke="#FFF" stroke-width="2.5"/><ellipse cx="80" cy="80" rx="15" ry="18" fill="#000"/><ellipse cx="120" cy="80" rx="15" ry="18" fill="#000"/><circle cx="80" cy="80" r="6" fill="#FF1744"/><circle cx="120" cy="80" r="6" fill="#FF1744"/></svg>` },
-  { id: 'cp_sword', name: 'Клинок Тьмы', series: 'Blade', modelId: 'drop_void', bgId: 'bg_sapphire', cost: 3500000, rarity: 'Легендарный', svg: `<svg viewBox="0 0 200 200"><defs><linearGradient id="swd1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E040FB"/><stop offset="50%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#12002E"/></linearGradient></defs><polygon points="100,15 115,40 115,140 130,145 130,160 115,165 115,180 85,180 85,165 70,160 70,145 85,140 85,40" fill="url(#swd1)" stroke="#FFF" stroke-width="2"/><circle cx="100" cy="170" r="5" fill="#E040FB"/></svg>` },
-  { id: 'cp_ring', name: 'Кольцо Власти', series: 'Ring', modelId: 'drop_gold', bgId: 'bg_gold', cost: 8000000, rarity: 'Мифический', svg: `<svg viewBox="0 0 200 200"><defs><radialGradient id="rng1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF"/><stop offset="40%" stop-color="#FFD700"/><stop offset="100%" stop-color="#FF6F00"/></radialGradient></defs><circle cx="100" cy="120" r="55" fill="none" stroke="url(#rng1)" stroke-width="12"/><polygon points="100,40 125,70 100,100 75,70" fill="url(#rng1)" stroke="#FFF" stroke-width="2"/><circle cx="100" cy="70" r="8" fill="#FF1744"/></svg>` },
-  { id: 'cp_galaxy', name: 'Ядро Галактики', series: 'Galaxy', modelId: 'drop_cosmic', bgId: 'bg_ruby', cost: 15000000, rarity: 'Мифический', svg: `<svg viewBox="0 0 200 200"><defs><radialGradient id="gal1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF"/><stop offset="25%" stop-color="#00E5FF"/><stop offset="55%" stop-color="#7C4DFF"/><stop offset="100%" stop-color="#12002E"/></radialGradient></defs><circle cx="100" cy="100" r="45" fill="url(#gal1)"/><ellipse cx="100" cy="100" rx="70" ry="15" fill="none" stroke="#00E5FF" stroke-width="2" transform="rotate(-30 100 100)"/><ellipse cx="100" cy="100" rx="70" ry="15" fill="none" stroke="#7C4DFF" stroke-width="2" transform="rotate(30 100 100)"/><circle cx="100" cy="100" r="10" fill="#FFF"/></svg>` }
+  { id: 'cp_crystal', name: 'Кристалл Бездны', series: 'Crystal', cost: 500000, rarity: 'Эпический', chance: 20 },
+  { id: 'cp_crown', name: 'Корона Падшего', series: 'Crown', cost: 700000, rarity: 'Эпический', chance: 15 },
+  { id: 'cp_heart', name: 'Сердце Пустоты', series: 'Heart', cost: 900000, rarity: 'Эпический', chance: 10 },
+  { id: 'cp_eye', name: 'Око Бури', series: 'StormEye', cost: 1100000, rarity: 'Эпический', chance: 8 },
+  { id: 'cp_skull', name: 'Череп Дракона', series: 'DragonSkull', cost: 2500000, rarity: 'Легендарный', chance: 4 },
+  { id: 'cp_sword', name: 'Клинок Тьмы', series: 'Blade', cost: 3500000, rarity: 'Легендарный', chance: 2 },
+  { id: 'cp_ring', name: 'Кольцо Власти', series: 'Ring', cost: 8000000, rarity: 'Мифический', chance: 0.8 },
+  { id: 'cp_galaxy', name: 'Ядро Галактики', series: 'Galaxy', cost: 15000000, rarity: 'Мифический', chance: 0.2 }
 ];
-
-// ===== NFT ПЕРЕРОЖДЕНИЙ =====
 const REBIRTH_NFTS = [
-  { id: 'rb_phoenix', name: 'Феникс', emoji: '🔥', rarity: 'Перерождение', svg: `<svg viewBox="0 0 200 200"><defs><radialGradient id="ph1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF8E1"/><stop offset="40%" stop-color="#FFC107"/><stop offset="75%" stop-color="#FF5722"/><stop offset="100%" stop-color="#8B0000"/></radialGradient></defs><path d="M100 20 Q60 60 55 105 Q50 150 100 180 Q150 150 145 105 Q140 60 100 20 Z" fill="url(#ph1)" stroke="#FFEB3B" stroke-width="2.5"/><path d="M100 55 Q80 85 78 115 Q76 145 100 160 Q124 145 122 115 Q120 85 100 55 Z" fill="#FFF3E0" opacity="0.8"/><circle cx="100" cy="100" r="14" fill="#FFF"/><path d="M40 130 Q70 120 85 145 Q60 160 40 130 Z" fill="#FF8F00" opacity="0.85"/><path d="M160 130 Q130 120 115 145 Q140 160 160 130 Z" fill="#FF8F00" opacity="0.85"/></svg>` },
-  { id: 'rb_dragon', name: 'Дракон', emoji: '🐉', rarity: 'Перерождение', svg: `<svg viewBox="0 0 200 200"><defs><linearGradient id="dr1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8F5E9"/><stop offset="50%" stop-color="#43A047"/><stop offset="100%" stop-color="#0D3B0F"/></linearGradient></defs><path d="M100 30 Q55 45 45 95 Q40 140 75 165 Q100 180 125 165 Q160 140 155 95 Q145 45 100 30 Z" fill="url(#dr1)" stroke="#C8E6C9" stroke-width="2.5"/><ellipse cx="78" cy="95" rx="12" ry="14" fill="#000"/><ellipse cx="122" cy="95" rx="12" ry="14" fill="#000"/><circle cx="78" cy="95" r="5" fill="#FFEB3B"/><circle cx="122" cy="95" r="5" fill="#FFEB3B"/><path d="M80 135 Q100 150 120 135" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round"/></svg>` },
-  { id: 'rb_angel', name: 'Ангел', emoji: '👼', rarity: 'Перерождение', svg: `<svg viewBox="0 0 200 200"><defs><radialGradient id="ag1" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FFF"/><stop offset="50%" stop-color="#E1F5FE"/><stop offset="100%" stop-color="#4FC3F7"/></radialGradient></defs><path d="M30 100 Q55 60 80 100 Q55 140 30 100 Z" fill="#E1F5FE" stroke="#FFF" stroke-width="2"/><path d="M170 100 Q145 60 120 100 Q145 140 170 100 Z" fill="#E1F5FE" stroke="#FFF" stroke-width="2"/><circle cx="100" cy="100" r="38" fill="url(#ag1)" stroke="#FFF" stroke-width="2.5"/><circle cx="88" cy="95" r="4" fill="#0288D1"/><circle cx="112" cy="95" r="4" fill="#0288D1"/><path d="M86 115 Q100 128 114 115" fill="none" stroke="#0288D1" stroke-width="2.5" stroke-linecap="round"/></svg>` },
-  { id: 'rb_demon', name: 'Демон', emoji: '😈', rarity: 'Перерождение', svg: `<svg viewBox="0 0 200 200"><defs><radialGradient id="dm1" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#FFEBEE"/><stop offset="50%" stop-color="#E53935"/><stop offset="100%" stop-color="#4A0000"/></radialGradient></defs><path d="M60 60 Q45 25 75 45 Z" fill="#B71C1C" stroke="#FFF" stroke-width="1.5"/><path d="M140 60 Q155 25 125 45 Z" fill="#B71C1C" stroke="#FFF" stroke-width="1.5"/><circle cx="100" cy="105" r="42" fill="url(#dm1)" stroke="#FFCDD2" stroke-width="2.5"/><ellipse cx="84" cy="98" rx="9" ry="12" fill="#000"/><ellipse cx="116" cy="98" rx="9" ry="12" fill="#000"/><circle cx="84" cy="98" r="4" fill="#FFEB3B"/><circle cx="116" cy="98" r="4" fill="#FFEB3B"/><path d="M80 130 Q100 118 120 130" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round"/></svg>` },
-  { id: 'rb_god', name: 'Бог TON', emoji: '👑', rarity: 'Перерождение', svg: `<svg viewBox="0 0 200 200"><defs><radialGradient id="gd1" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#FFFDE7"/><stop offset="40%" stop-color="#FFD700"/><stop offset="80%" stop-color="#FF8F00"/><stop offset="100%" stop-color="#4A2800"/></radialGradient></defs><polygon points="100,25 130,75 180,70 145,110 165,165 110,140 100,185 90,140 35,165 55,110 20,70 70,75" fill="url(#gd1)" stroke="#FFF" stroke-width="2.5"/><circle cx="100" cy="100" r="26" fill="#FFF" opacity="0.9"/><text x="100" y="112" text-anchor="middle" font-size="30" font-weight="900" fill="#FF8F00">◈</text></svg>` }
+  { id: 'rb_phoenix', name: 'Феникс', emoji: '🔥', rarity: 'Перерождение', series: 'Phoenix' },
+  { id: 'rb_dragon', name: 'Дракон', emoji: '🐉', rarity: 'Перерождение', series: 'Dragon' },
+  { id: 'rb_angel', name: 'Ангел', emoji: '👼', rarity: 'Перерождение', series: 'Angel' },
+  { id: 'rb_demon', name: 'Демон', emoji: '😈', rarity: 'Перерождение', series: 'Demon' },
+  { id: 'rb_god', name: 'Бог TON', emoji: '👑', rarity: 'Перерождение', series: 'God' }
 ];
-
 const ALL_NFTS = [...CASE_BLUE_NFTS, ...CASE_PURPLE_NFTS];
 
-function getNftById(id) {
-  return ALL_NFTS.find(n => n.id === id) || REBIRTH_NFTS.find(n => n.id === id);
-}
-function getModelById(id) { return MODELS.find(m => m.id === id); }
-function getBgById(id) { return BACKGROUNDS.find(b => b.id === id); }
+function getNftById(id) { return ALL_NFTS.find(n => n.id === id) || REBIRTH_NFTS.find(n => n.id === id); }
+function getNftSvg(id) { return NFT_SVGS[id] || ''; }
 
 // ===== КЕЙСЫ =====
 const CASES = [
@@ -582,12 +524,12 @@ const CASES = [
 
 // ===== ПОДАРКИ =====
 const GIFTS = [
-  { id: 'candy', emoji: '🍭', name: 'Леденец', cost: 250, rarity: 'Обычный' },
-  { id: 'coffee', emoji: '☕', name: 'Кофе', cost: 500, rarity: 'Обычный' },
-  { id: 'heart', emoji: '💝', name: 'Сердечко', cost: 1000, rarity: 'Обычный' },
-  { id: 'pizza', emoji: '🍕', name: 'Пицца', cost: 2000, rarity: 'Обычный' },
-  { id: 'star', emoji: '⭐', name: 'Звезда', cost: 4000, rarity: 'Обычный' },
-  { id: 'rose', emoji: '🌹', name: 'Роза', cost: 8000, rarity: 'Необычный' },
+  { id: 'candy', emoji: '🍭', name: 'Леденец', cost: 1000, rarity: 'Обычный' },
+  { id: 'coffee', emoji: '☕', name: 'Кофе', cost: 2000, rarity: 'Обычный' },
+  { id: 'heart', emoji: '💝', name: 'Сердечко', cost: 3000, rarity: 'Обычный' },
+  { id: 'pizza', emoji: '🍕', name: 'Пицца', cost: 4000, rarity: 'Обычный' },
+  { id: 'star', emoji: '⭐', name: 'Звезда', cost: 5000, rarity: 'Обычный' },
+  { id: 'rose', emoji: '🌹', name: 'Роза', cost: 10000, rarity: 'Необычный' },
   { id: 'balloon', emoji: '🎈', name: 'Воздушный шар', cost: 15000, rarity: 'Необычный' },
   { id: 'bear', emoji: '🧸', name: 'Плюшевый мишка', cost: 30000, rarity: 'Необычный' },
   { id: 'burger', emoji: '🍔', name: 'Бургер', cost: 60000, rarity: 'Необычный' },
@@ -606,18 +548,24 @@ const GIFTS = [
 // ===== СОСТОЯНИЕ =====
 const DEFAULT_STATE = {
   balance: 0, perClickLevel: 0, autoLevel: 0, bonusPerClick: 0, bonusPerSecond: 0,
-  totalClicks: 0, ownedGifts: {}, ownedNFTs: {}, ownedDailyNfts: [],
-  dailyStreak: 0, totalDailyClaims: 0, lastClaimTime: 0, lastPlayedTime: 0,
-  accountValue: 0, friends: [], myId: "", nickname: "",
-  rebirthCount: 0, rebirthNFTs: [], totalEarned: 0, fixVersion: 0,
+  totalClicks: 0, ownedGifts: {}, ownedNFTs: {},
+  lastPlayedTime: 0, accountValue: 0, friends: [], myId: "", nickname: "",
+  rebirthCount: 0, rebirthNFTs: [], totalEarned: 0,
   warningDismissed: false, boostForever: false, boostExpiresAt: 0, boostType: '',
   starsBalance: 0, lastFreeCaseDate: '',
-  nftSerials: {}, nftSerialList: []
+  nftSerials: {}, nftSerialList: [],
+  totalSpent: 0, earnedThisRebirth: 0, totalMinted: {}
 };
 
 let state = loadState();
 if (!state.nftSerials) state.nftSerials = {};
 if (!Array.isArray(state.nftSerialList)) state.nftSerialList = [];
+if (!Array.isArray(state.rebirthNFTs)) state.rebirthNFTs = [];
+if (!state.ownedGifts || typeof state.ownedGifts !== 'object' || Array.isArray(state.ownedGifts)) state.ownedGifts = {};
+if (!state.ownedNFTs || typeof state.ownedNFTs !== 'object' || Array.isArray(state.ownedNFTs)) state.ownedNFTs = {};
+if (typeof state.totalSpent !== 'number') state.totalSpent = 0;
+if (typeof state.earnedThisRebirth !== 'number') state.earnedThisRebirth = 0;
+if (!state.totalMinted || typeof state.totalMinted !== 'object') state.totalMinted = {};
 
 const UPGRADES = [
   { id: 'perClick', emoji: '👆', name: 'Сила клика', desc: `Умножает доход за клик (макс. ${MAX_CLICK_LEVEL})`, baseCost: 70, costMult: 1.9, levelKey: 'perClickLevel', effect: (lvl) => `x${Math.pow(CLICK_MULT, lvl).toFixed(2)} за клик`, maxLevel: MAX_CLICK_LEVEL },
@@ -632,7 +580,7 @@ function loadState() {
   return { ...DEFAULT_STATE };
 }
 
-// ===== ИДЕНТИФИКАТОР ИГРОКА (объявлен ДО любых сохранений) =====
+// ===== ID =====
 const tgUser = tg?.initDataUnsafe?.user;
 let playerId;
 if (tgUser && tgUser.id) playerId = 'tg_' + tgUser.id;
@@ -657,6 +605,7 @@ async function flushCloudSave() {
   lastCloudWrite = now;
   try {
     state.lastPlayedTime = Date.now();
+    state.accountValue = calcAccountValue();
     await window.fbSetDoc(window.fbDoc(window.firebaseDB, "players", playerId), state);
   } catch(e) { console.error(e); }
 }
@@ -688,6 +637,11 @@ function formatNum(n) {
   if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
   return Math.floor(n).toString();
 }
+function formatDate(ts) {
+  if (!ts) return '—';
+  const d = new Date(ts);
+  return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
 
 function calcAccountValue() {
   let total = state.balance;
@@ -704,7 +658,6 @@ function calcAccountValue() {
 function getNextRebirthThreshold() { if (state.rebirthCount >= MAX_REBIRTHS) return null; return REBIRTH_THRESHOLDS[state.rebirthCount]; }
 function canRebirth() { const th = getNextRebirthThreshold(); if (th === null) return false; return calcAccountValue() >= th; }
 
-// ===== УНИКАЛЬНЫЙ НОМЕР NFT =====
 function getNextSerial(seriesName) {
   if (!state.nftSerials) state.nftSerials = {};
   const current = state.nftSerials[seriesName] || 0;
@@ -719,7 +672,7 @@ function updateUI() {
   document.getElementById('perClick').textContent = '+' + formatNum(calcPerClick());
   document.getElementById('perSecond').textContent = formatNum(calcPerSecond());
   const accVal = calcAccountValue();
-  document.getElementById('accountValue').textContent = formatNum(accVal) + ' TON';
+  document.getElementById('earnedThisRebirth').textContent = formatNum(state.earnedThisRebirth || 0) + ' TON';
   document.getElementById('profileIncome').textContent = formatNum(calcPerSecond()) + '/сек';
   document.getElementById('myIdText').textContent = state.myId;
   document.getElementById('profileNick').textContent = state.nickname || 'Игрок';
@@ -731,6 +684,7 @@ function updateUI() {
   } else rebirthEl.style.display = 'none';
   renderUpgrades();
   renderCases();
+  renderGiftsShop();
   renderInventory();
   renderRebirthBox();
 }
@@ -746,6 +700,7 @@ window.openPanel = function(panelId) {
     document.getElementById('nickInput').value = state.nickname || '';
   } else if (panelId === 'leaderboard') loadLeaderboard();
   else if (panelId === 'cases') renderCases();
+  else if (panelId === 'gifts') renderGiftsShop();
 };
 
 window.copyMyId = function() { navigator.clipboard.writeText(state.myId).then(() => showToast("📋 ID скопирован!")); };
@@ -780,10 +735,9 @@ function renderRebirthBox() {
     <div class="mult">×${nextMult.toFixed(1)} к клику</div>
     <div class="req" style="margin-bottom:8px;">${passiveNote}</div>
     <div class="req">Нужно: <b>${formatNum(nextTh)} TON</b><br>У тебя: <b>${formatNum(accVal)} TON</b></div>
-    ${nextNft ? `<div class="next-nft">Награда: уникальный NFT<br><div class="nft-preview">${nextNft.svg || nextNft.emoji}</div><b style="color:#ffd700;">${nextNft.name}</b></div>` : ''}
+    ${nextNft ? `<div class="next-nft">Награда: уникальный NFT<br><div class="nft-preview">${getNftSvg(nextNft.id) || nextNft.emoji}</div><b style="color:#ffd700;">${nextNft.name}</b></div>` : ''}
     <button class="rebirth-btn" ${can ? '' : 'disabled'} onclick="openRebirthConfirm()">${can ? '🔥 Переродиться' : 'Недостаточно стоимости'}</button>`;
 }
-
 window.openRebirthConfirm = function() {
   if (!canRebirth()) return;
   const nextMult = 1 + REBIRTH_MULT_PER * (state.rebirthCount + 1);
@@ -800,25 +754,32 @@ window.confirmRebirth = async function() {
   state.balance = 0; state.perClickLevel = 0; state.autoLevel = 0;
   state.bonusPerClick = 0; state.bonusPerSecond = 0;
   state.ownedGifts = {}; state.ownedNFTs = {};
+  state.earnedThisRebirth = 0;
   state.nftSerialList = [];
-  ensureRebirthNFTs(state);
+  addRebirthNft(state.rebirthCount - 1);
   await saveStateNow();
   updateUI();
   closeRebirthConfirm();
   showToast(`🔥 Перерождение ${ROMAN[state.rebirthCount]}! ×${getRebirthMultiplier().toFixed(1)} к клику`);
 };
 
-function ensureRebirthNFTs(s) {
-  let changed = false;
-  if (!Array.isArray(s.rebirthNFTs)) s.rebirthNFTs = [];
-  for (let i = 0; i < s.rebirthCount && i < REBIRTH_NFTS.length; i++) {
-    const nft = REBIRTH_NFTS[i];
-    if (!s.rebirthNFTs.find(r => r.id === nft.id)) {
-      s.rebirthNFTs.push({ id: nft.id, name: nft.name });
-      changed = true;
-    }
-  }
-  return changed;
+function addRebirthNft(index) {
+  if (index < 0 || index >= REBIRTH_NFTS.length) return;
+  const nft = REBIRTH_NFTS[index];
+  if (!Array.isArray(state.rebirthNFTs)) state.rebirthNFTs = [];
+  const already = state.rebirthNFTs.find(r => r.id === nft.id);
+  if (already) return;
+  const serialNum = getNextSerial(nft.series);
+  const serialStr = formatSerial(serialNum);
+  const now = Date.now();
+  state.rebirthNFTs.push({
+    id: nft.id,
+    name: nft.name,
+    serial: serialStr,
+    obtainedAt: now,
+    mintedAt: now
+  });
+  state.totalMinted[nft.id] = (state.totalMinted[nft.id] || 0) + 1;
 }
 
 // ===== КЕЙСЫ =====
@@ -854,10 +815,7 @@ function renderCases() {
       } else {
         const nft = getNftById(r.nftId);
         if (!nft) return '';
-        const model = getModelById(nft.modelId);
-        const bg = getBgById(nft.bgId);
-        const pic = (nft.modelId && model) ? makeDropSVG(model, bg) : (nft.svg || nft.emoji);
-        return `<div class="case-reward-mini"><div class="pic">${pic}</div><span>${nft.name}</span><span class="ch">${r.chance}%</span></div>`;
+        return `<div class="case-reward-mini"><div class="pic">${getNftSvg(nft.id)}</div><span>${nft.name}</span><span class="ch">${r.chance}%</span></div>`;
       }
     }).join('');
 
@@ -895,8 +853,12 @@ window.openCase = async function(caseObj) {
     if (state.balance < caseObj.price) { showToast("Недостаточно TON!"); return; }
   }
 
-  if (!caseObj.free) state.balance -= caseObj.price;
-  else state.lastFreeCaseDate = getFreeCaseDateStr();
+  if (!caseObj.free) {
+    state.balance -= caseObj.price;
+    state.totalSpent = (state.totalSpent || 0) + caseObj.price;
+  } else {
+    state.lastFreeCaseDate = getFreeCaseDateStr();
+  }
   await saveStateNow();
   updateUI();
 
@@ -915,9 +877,7 @@ window.openCase = async function(caseObj) {
       pic = `<div class="pic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#5ee0ff"/><text x="12" y="16" text-anchor="middle" font-size="12" font-weight="900" fill="#030812">◈</text></svg></div>`;
     } else {
       const nft = getNftById(r.nftId);
-      const model = getModelById(nft.modelId);
-      const bg = getBgById(nft.bgId);
-      pic = `<div class="pic">${(nft.modelId && model) ? makeDropSVG(model, bg) : (nft.svg || nft.emoji)}</div>`;
+      pic = `<div class="pic">${getNftSvg(nft.id)}</div>`;
     }
     trackHtml += `<div class="roulette-item">${pic}<div class="nm">${r.type === 'ton' ? 'TON' : getNftById(r.nftId).name}</div></div>`;
   });
@@ -959,6 +919,7 @@ async function showCaseResult(reward, caseObj) {
     const amount = Math.floor(reward.min + Math.random() * (reward.max - reward.min));
     state.balance += amount;
     state.totalEarned = (state.totalEarned || 0) + amount;
+    state.earnedThisRebirth = (state.earnedThisRebirth || 0) + amount;
     content.innerHTML = `
       <button class="modal-close" onclick="closeCaseModal()">×</button>
       <div class="case-result">
@@ -976,17 +937,16 @@ async function showCaseResult(reward, caseObj) {
   } else if (reward.type === 'nft') {
     state.ownedNFTs[reward.nftId] = (state.ownedNFTs[reward.nftId] || 0) + 1;
     const nft = getNftById(reward.nftId);
-    const model = getModelById(nft.modelId);
-    const bg = getBgById(nft.bgId);
     const serialNum = getNextSerial(nft.series);
     const serialStr = formatSerial(serialNum);
-    state.nftSerialList.push({ nftId: reward.nftId, serial: serialStr });
-    const pic = (nft.modelId && model) ? makeDropSVG(model, bg) : (nft.svg || nft.emoji);
+    const now = Date.now();
+    state.nftSerialList.push({ nftId: reward.nftId, serial: serialStr, obtainedAt: now, mintedAt: now });
+    state.totalMinted[reward.nftId] = (state.totalMinted[reward.nftId] || 0) + 1;
     content.innerHTML = `
       <button class="modal-close" onclick="closeCaseModal()">×</button>
       <div class="case-result">
         <div class="case-result-title">Выпало:</div>
-        <div class="case-result-pic">${pic}</div>
+        <div class="case-result-pic">${getNftSvg(nft.id)}</div>
         <div class="case-result-name">${nft.name}</div>
         <div class="case-result-sub">${nft.rarity} · ${caseObj.name} · ${serialStr}</div>
         <button class="claim-btn" onclick="closeCaseModal()">Забрать</button>
@@ -1002,27 +962,23 @@ async function showCaseResult(reward, caseObj) {
 window.closeCaseModal = function() { document.getElementById('caseOpenModal').classList.remove('active'); };
 
 // ===== ДЕТАЛИ NFT =====
-window.openNftDetail = function(nftId, serialStr) {
+window.openNftDetail = function(nftId, serialStr, obtainedAt) {
   const nft = getNftById(nftId);
   if (!nft) return;
-  const model = getModelById(nft.modelId);
-  const bg = getBgById(nft.bgId);
-  const pic = (nft.modelId && model) ? makeDropSVG(model, bg) : (nft.svg || nft.emoji);
-  const modelChance = model ? ((model.weight / MODELS.reduce((s,m)=>s+m.weight,0)) * 100).toFixed(2) : '—';
-  const bgChance = bg ? ((bg.weight / BACKGROUNDS.reduce((s,b)=>s+b.weight,0)) * 100).toFixed(2) : '—';
-
+  const totalMinted = state.totalMinted[nftId] || 0;
+  const serialNum = serialStr ? parseInt(serialStr.replace('#', '')) : 0;
+  const obtained = obtainedAt || Date.now();
   const content = document.getElementById('nftDetailContent');
   content.innerHTML = `
-    <div class="nft-detail-pic">${pic}</div>
+    <div class="nft-detail-pic">${getNftSvg(nft.id) || nft.emoji || ''}</div>
     <div class="nft-detail-title">${nft.name}</div>
     <div class="nft-detail-num">${serialStr || '—'}</div>
     <div class="nft-detail-rows">
       <div class="nft-detail-row"><span class="l">Редкость</span><span class="v gold">${nft.rarity}</span></div>
-      <div class="nft-detail-row"><span class="l">Модель</span><span class="v">${model ? model.name : '—'}</span></div>
-      <div class="nft-detail-row"><span class="l">Шанс модели</span><span class="v">${modelChance !== '—' ? modelChance + '%' : '—'}</span></div>
-      <div class="nft-detail-row"><span class="l">Фон</span><span class="v">${bg ? bg.name : '—'}</span></div>
-      <div class="nft-detail-row"><span class="l">Шанс фона</span><span class="v">${bgChance !== '—' ? bgChance + '%' : '—'}</span></div>
       <div class="nft-detail-row"><span class="l">Серия</span><span class="v">${nft.series || '—'}</span></div>
+      <div class="nft-detail-row"><span class="l">Шанс выпадения</span><span class="v">${nft.chance ? nft.chance + '%' : '—'}</span></div>
+      <div class="nft-detail-row"><span class="l">Выпущено всего</span><span class="v">${totalMinted}</span></div>
+      <div class="nft-detail-row"><span class="l">Первый раз получен</span><span class="v">${formatDate(obtained)}</span></div>
     </div>
   `;
   document.getElementById('nftDetailModal').classList.add('active');
@@ -1070,25 +1026,8 @@ function renderStarsModal() {
   });
 }
 window.buyStarPack = function(amount) {
-  const WebApp = window.Telegram?.WebApp;
-  if (!WebApp || !WebApp.openInvoice) { showToast("Оплата недоступна: открой игру в Telegram"); return; }
-  // Формируем payload, а ссылку на инвойс должен выдавать бэкенд.
-  // Для локальной демонстрации используем Telegram.WebApp.showAlert.
   showToast('Оплата звёзд настраивается');
 };
-async function reloadFromCloud() {
-  try {
-    const snap = await window.fbGetDoc(window.fbDoc(window.firebaseDB, "players", playerId));
-    if (snap.exists()) {
-      const data = snap.data();
-      if (typeof data.starsBalance === 'number') {
-        state.starsBalance = data.starsBalance;
-        updateUI();
-        if (document.getElementById('starsModal').classList.contains('active')) renderStarsModal();
-      }
-    }
-  } catch (e) { console.error(e); }
-}
 window.buyBoostWithStars = function(type) {
   const cost = BOOST_PRICES[type];
   if ((state.starsBalance || 0) < cost) { showToast("Недостаточно звёзд!"); switchStarsTab('topup'); return; }
@@ -1102,6 +1041,41 @@ window.buyBoostWithStars = function(type) {
   renderStarsModal();
   showToast(`✅ Буст «${BOOST_INFO[type].name}» активирован!`);
 };
+
+// ===== МАГАЗИН ПОДАРКОВ =====
+function renderGiftsShop() {
+  const list = document.getElementById('giftsShopList');
+  if (!list) return;
+  list.innerHTML = '';
+  GIFTS.forEach(g => {
+    const canBuy = state.balance >= g.cost;
+    const owned = state.ownedGifts[g.id] || 0;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="emoji">${g.emoji}</div>
+      <div class="info">
+        <h4>${g.name} ${owned > 0 ? `<span style="color:#5ee0ff">×${owned}</span>` : ''}</h4>
+        <p>${g.rarity} · ${formatNum(g.cost)} TON</p>
+      </div>
+      <button class="buy-btn" ${canBuy ? '' : 'disabled'}>◈ ${formatNum(g.cost)}</button>
+    `;
+    const btn = card.querySelector('.buy-btn');
+    if (canBuy) btn.addEventListener('click', () => buyGift(g));
+    list.appendChild(card);
+  });
+}
+
+async function buyGift(g) {
+  if (state.balance < g.cost) return;
+  state.balance -= g.cost;
+  state.totalSpent = (state.totalSpent || 0) + g.cost;
+  state.ownedGifts[g.id] = (state.ownedGifts[g.id] || 0) + 1;
+  await saveStateNow();
+  updateUI();
+  playClickSound();
+  showToast(`${g.emoji} ${g.name} куплен!`);
+}
 
 // ===== ДРУЗЬЯ =====
 window.addFriend = async function() {
@@ -1161,7 +1135,7 @@ window.viewFriendProfile = async function(docId) {
       fReb.style.display = 'inline-flex';
       fReb.textContent = ROMAN[data.rebirthCount] || data.rebirthCount;
     } else fReb.style.display = 'none';
-    document.getElementById('fValue').textContent = formatNum(data.accountValue || 0);
+    document.getElementById('fValue').textContent = formatNum(data.earnedThisRebirth || data.totalEarned || 0) + ' TON';
     const mult = 1 + REBIRTH_MULT_PER * (data.rebirthCount || 0);
     const passiveMult = (data.rebirthCount || 0) >= 3 ? mult : 1;
     const boostMult = (data.boostForever || (data.boostExpiresAt && data.boostExpiresAt > Date.now())) ? 1.5 : 1;
@@ -1169,12 +1143,12 @@ window.viewFriendProfile = async function(docId) {
     const invGrid = document.getElementById('fInventory');
     invGrid.innerHTML = '';
     (data.rebirthNFTs || []).forEach(r => {
-      const tpl = REBIRTH_NFTS.find(n => n.id === r.id);
-      if (tpl) invGrid.innerHTML += `<div class="friend-inv-item" style="border:2px solid #ffd700;">${tpl.svg || tpl.emoji}</div>`;
+      const tpl = getNftById(r.id);
+      if (tpl) invGrid.innerHTML += `<div class="friend-inv-item" style="border:2px solid #ffd700;">${getNftSvg(tpl.id) || tpl.emoji}</div>`;
     });
     ALL_NFTS.forEach(n => {
       const count = data.ownedNFTs ? (data.ownedNFTs[n.id] || 0) : 0;
-      for (let i = 0; i < count; i++) invGrid.innerHTML += `<div class="friend-inv-item">${n.svg || n.emoji}</div>`;
+      for (let i = 0; i < count; i++) invGrid.innerHTML += `<div class="friend-inv-item">${getNftSvg(n.id)}</div>`;
     });
     if (invGrid.innerHTML === '') invGrid.innerHTML = '<div style="grid-column:span 4; opacity:0.5;">Инвентарь пуст</div>';
     document.getElementById('friendProfileModal').classList.add('active');
@@ -1185,6 +1159,7 @@ window.closeFriendProfile = function() { document.getElementById('friendProfileM
 // ===== ЛИДЕРБОРД =====
 async function loadLeaderboard() {
   const list = document.getElementById('leaderboardList');
+  if (!list) return;
   list.innerHTML = '<div style="text-align:center; padding:20px;">Загрузка...</div>';
   try {
     const playersRef = window.fbCollection(window.firebaseDB, "players");
@@ -1228,44 +1203,44 @@ function renderInventory() {
   gridGifts.innerHTML = '';
   let hasGifts = false;
   GIFTS.forEach(g => {
-    if (state.ownedGifts[g.id]) {
+    const count = state.ownedGifts[g.id] || 0;
+    if (count > 0) {
       hasGifts = true;
       const item = document.createElement('div');
       item.className = 'inv-item';
-      item.innerHTML = `<div class="badge">И</div><div class="emoji">${g.emoji}</div><div class="name">${g.name}</div>`;
+      item.innerHTML = `<div class="badge">И</div><div class="emoji">${g.emoji}</div><div class="name">${g.name}${count > 1 ? ' ×' + count : ''}</div>`;
       gridGifts.appendChild(item);
     }
   });
-  if (!hasGifts) gridGifts.innerHTML = '<div class="inv-empty">У тебя пока нет подарков. Открой кейс!</div>';
+  if (!hasGifts) gridGifts.innerHTML = '<div class="inv-empty">У тебя пока нет подарков. Купи в магазине!</div>';
 
   const gridNft = document.getElementById('invGridNft');
   gridNft.innerHTML = '';
   let hasNft = false;
+
+  // NFT за перерождения
   (state.rebirthNFTs || []).forEach(r => {
-    const tpl = REBIRTH_NFTS.find(n => n.id === r.id);
+    const tpl = getNftById(r.id);
     if (tpl) {
       hasNft = true;
       const item = document.createElement('div');
       item.className = 'inv-item nft rebirth-nft';
-      item.innerHTML = `<div class="badge">🔥</div><div class="emoji svg-emoji">${tpl.svg}</div><div class="name">${tpl.name}</div>`;
-      item.onclick = () => openNftDetail(r.id);
+      item.innerHTML = `<div class="badge">🔥</div><div class="emoji svg-emoji">${getNftSvg(tpl.id)}</div><div class="name">${tpl.name}</div>${r.serial ? `<div class="num">${r.serial}</div>` : ''}`;
+      item.onclick = () => openNftDetail(r.id, r.serial, r.obtainedAt);
       gridNft.appendChild(item);
     }
   });
 
+  // NFT из кейсов — каждый экземпляр отдельной карточкой
   const serialList = state.nftSerialList || [];
-  ALL_NFTS.forEach(n => {
-    const count = state.ownedNFTs[n.id] || 0;
-    if (count <= 0) return;
+  serialList.forEach(s => {
+    const nft = getNftById(s.nftId);
+    if (!nft) return;
     hasNft = true;
-    const model = getModelById(n.modelId);
-    const bg = getBgById(n.bgId);
-    const pic = (n.modelId && model) ? makeDropSVG(model, bg) : (n.svg || n.emoji);
-    const lastSerial = serialList.filter(s => s.nftId === n.id).pop();
     const item = document.createElement('div');
     item.className = 'inv-item nft';
-    item.innerHTML = `<div class="badge gold">₸</div><div class="emoji svg-emoji">${pic}</div><div class="name">${n.name}</div>${lastSerial ? `<div class="num">${lastSerial.serial}</div>` : ''}`;
-    item.onclick = () => openNftDetail(n.id, lastSerial ? lastSerial.serial : '');
+    item.innerHTML = `<div class="badge gold">₸</div><div class="emoji svg-emoji">${getNftSvg(nft.id)}</div><div class="name">${nft.name}</div>${s.serial ? `<div class="num">${s.serial}</div>` : ''}`;
+    item.onclick = () => openNftDetail(nft.id, s.serial, s.obtainedAt);
     gridNft.appendChild(item);
   });
   if (!hasNft) gridNft.innerHTML = '<div class="inv-empty">У тебя пока нет NFT. Открой кейс!</div>';
@@ -1294,6 +1269,7 @@ async function buyUpgrade(u) {
   const cost = upgradeCost(u);
   if (state.balance < cost) return;
   state.balance -= cost;
+  state.totalSpent = (state.totalSpent || 0) + cost;
   state[u.levelKey]++;
   await saveStateNow();
   updateUI();
@@ -1345,49 +1321,15 @@ function spawnSparks(x, y) {
   }
 }
 
-const clickLog = [];
-const MAX_CPS = 20;
-const INTERVAL_STD_MIN = 3;
-const COORD_SPREAD_MIN = 2;
-const LOG_SIZE = 12;
-let lastWarnTs = 0;
-function warnFast() {
-  const now = Date.now();
-  if (now - lastWarnTs < 3000) return;
-  lastWarnTs = now;
-  showToast("⚠️ Слишком быстро!");
-}
-function isAutoClicker(e, x, y) {
-  if (!e.isTrusted) return 'untrusted';
-  const now = Date.now();
-  clickLog.push({ ts: now, x, y });
-  if (clickLog.length > LOG_SIZE) clickLog.shift();
-  const lastSec = clickLog.filter(c => c.ts > now - 1000);
-  if (lastSec.length > MAX_CPS) return 'too_fast';
-  if (clickLog.length >= 6) {
-    const intervals = [];
-    for (let i = 1; i < clickLog.length; i++) intervals.push(clickLog[i].ts - clickLog[i-1].ts);
-    const avg = intervals.reduce((a,b) => a+b, 0) / intervals.length;
-    const variance = intervals.reduce((a,b) => a + Math.pow(b-avg, 2), 0) / intervals.length;
-    if (Math.sqrt(variance) < INTERVAL_STD_MIN && avg < 300) return 'uniform';
-  }
-  if (clickLog.length >= 6) {
-    const xs = clickLog.map(c => c.x);
-    const ys = clickLog.map(c => c.y);
-    if (Math.max(...xs) - Math.min(...xs) < COORD_SPREAD_MIN && Math.max(...ys) - Math.min(...ys) < COORD_SPREAD_MIN) return 'same_coord';
-  }
-  return null;
-}
 function handleClick(e) {
   const rect = clickerZone.getBoundingClientRect();
   const x = e.clientX - rect.left;
   const y = e.clientY - rect.top;
-  const suspicious = isAutoClicker(e, x, y);
-  if (suspicious) { console.warn('🛡️ Автокликер:', suspicious); warnFast(); return; }
   const gain = calcPerClick();
   state.balance += gain;
-  state.totalClicks++;
   state.totalEarned = (state.totalEarned || 0) + gain;
+  state.earnedThisRebirth = (state.earnedThisRebirth || 0) + gain;
+  state.totalClicks++;
   scheduleSave();
   playClickSound();
   spawnFloatingText(x - 20, y - 20, '+' + formatNum(gain));
@@ -1403,6 +1345,7 @@ setInterval(() => {
   if (income > 0) {
     state.balance += income;
     state.totalEarned = (state.totalEarned || 0) + income;
+    state.earnedThisRebirth = (state.earnedThisRebirth || 0) + income;
     scheduleSave();
     updateUI();
   }
@@ -1418,7 +1361,7 @@ setInterval(() => {
 
 setInterval(() => {
   if (document.getElementById('panel-leaderboard').classList.contains('active')) loadLeaderboard();
-}, 10000);
+}, 5000);
 
 // ===== ОФЛАЙН =====
 let pendingOfflineReward = 0;
@@ -1445,6 +1388,7 @@ window.claimOfflineEarnings = async function() {
   if (pendingOfflineReward > 0) {
     state.balance += pendingOfflineReward;
     state.totalEarned = (state.totalEarned || 0) + pendingOfflineReward;
+    state.earnedThisRebirth = (state.earnedThisRebirth || 0) + pendingOfflineReward;
     pendingOfflineReward = 0;
     await saveStateNow();
     updateUI();
@@ -1495,6 +1439,7 @@ document.addEventListener('visibilitychange', () => {
     flushCloudSave();
   } else if (document.visibilityState === 'visible') {
     checkOfflineEarnings();
+    if (document.getElementById('panel-leaderboard').classList.contains('active')) loadLeaderboard();
   }
 });
 
@@ -1516,9 +1461,11 @@ async function loadCloud() {
       if (typeof cloudData.lastFreeCaseDate !== 'string') cloudData.lastFreeCaseDate = '';
       if (!cloudData.nftSerials) cloudData.nftSerials = {};
       if (!Array.isArray(cloudData.nftSerialList)) cloudData.nftSerialList = [];
+      if (typeof cloudData.totalSpent !== 'number') cloudData.totalSpent = 0;
+      if (typeof cloudData.earnedThisRebirth !== 'number') cloudData.earnedThisRebirth = 0;
+      if (!cloudData.totalMinted || typeof cloudData.totalMinted !== 'object') cloudData.totalMinted = {};
       state = { ...DEFAULT_STATE, ...cloudData };
       if (!state.myId) state.myId = 'TON-' + Math.random().toString(36).substr(2, 4).toUpperCase();
-      if (ensureRebirthNFTs(state)) await saveStateNow();
     }
   } catch(e) { console.error(e); }
   updateUI();
@@ -1528,7 +1475,6 @@ async function loadCloud() {
 
 loadCloud();
 
-// клики по нижней панели
 document.querySelectorAll('.nav button').forEach(btn => {
   btn.addEventListener('click', () => openPanel(btn.dataset.panel));
 });
